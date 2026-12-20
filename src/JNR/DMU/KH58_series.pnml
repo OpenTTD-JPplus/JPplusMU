@@ -63,17 +63,83 @@ alternative_sprites(spriteset_KH28_revflip_jnr,   ZOOM_LEVEL_NORMAL, BIT_DEPTH_3
 
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //KH58 JNR Vermillion no AC
+/*---DRIVING BACKWARDS HEADLIGHT CHECKS---*/
+switch(FEAT_TRAINS, PARENT, sw_KH58_jnr_ac_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH58_rev_jnr_ac;
+  default: spriteset_KH58_jnr_ac;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH58_frontflip_jnr_ac_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH58_revflip_jnr_ac;
+  default: spriteset_KH58_frontflip_jnr_ac;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH58_rev_jnr_ac_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH58_jnr_ac;
+  default: spriteset_KH58_rev_jnr_ac;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH58_revflip_jnr_ac_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH58_frontflip_jnr_ac;
+  default: spriteset_KH58_revflip_jnr_ac;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH28_jnr_ac_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH28_rev_jnr_ac;
+  default: spriteset_KH28_jnr_ac;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH28_frontflip_jnr_ac_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH28_revflip_jnr_ac;
+  default: spriteset_KH28_frontflip_jnr_ac;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH28_rev_jnr_ac_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH28_jnr_ac;
+  default: spriteset_KH28_rev_jnr_ac;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH28_revflip_jnr_ac_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH28_frontflip_jnr_ac;
+  default: spriteset_KH28_revflip_jnr_ac;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH58_jnr_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH58_rev_jnr;
+  default: spriteset_KH58_jnr;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH58_frontflip_jnr_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH58_revflip_jnr;
+  default: spriteset_KH58_frontflip_jnr;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH58_rev_jnr_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH58_jnr;
+  default: spriteset_KH58_rev_jnr;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH58_revflip_jnr_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH58_frontflip_jnr;
+  default: spriteset_KH58_revflip_jnr;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH28_jnr_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH28_rev_jnr;
+  default: spriteset_KH28_jnr;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH28_frontflip_jnr_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH28_revflip_jnr;
+  default: spriteset_KH28_frontflip_jnr;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH28_rev_jnr_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH28_jnr;
+  default: spriteset_KH28_rev_jnr;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH28_revflip_jnr_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH28_frontflip_jnr;
+  default: spriteset_KH28_revflip_jnr;
+}
+/*---END OF SECTION---*/
 switch(FEAT_TRAINS, SELF, sw_KH58_jnr_gfx_frontback_flipcheck_posback, vehicle_is_flipped){
- 0: spriteset_KH58_revflip_jnr;
- default: spriteset_KH58_rev_jnr;
+ 0: sw_KH58_revflip_jnr_hlcheck;
+ default: sw_KH58_rev_jnr_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH58_jnr_gfx_frontback_flipcheck_posfront, vehicle_is_flipped){
- 0: spriteset_KH58_jnr;
- default: spriteset_KH58_frontflip_jnr;
+ 0: sw_KH58_jnr_hlcheck;
+ default: sw_KH58_frontflip_jnr_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH58_jnr_gfx_frontback_revcheck_posback, position_in_consist_from_end){
  0: sw_KH58_jnr_gfx_frontback_flipcheck_posback;
- default: spriteset_KH58_rev_jnr;
+ default: sw_KH58_rev_jnr_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH58_jnr_gfx_frontback_revcheck_posfront, position_in_consist){
  0: sw_KH58_jnr_gfx_frontback_flipcheck_posfront;
@@ -81,16 +147,16 @@ switch(FEAT_TRAINS, SELF, sw_KH58_jnr_gfx_frontback_revcheck_posfront, position_
 }
 //KH28 JNR Vermillion no AC
 switch(FEAT_TRAINS, SELF, sw_KH28_jnr_gfx_frontback_flipcheck_posback, vehicle_is_flipped){
- 0: spriteset_KH28_revflip_jnr;
- default: spriteset_KH28_rev_jnr;
+ 0: sw_KH28_revflip_jnr_hlcheck;
+ default: sw_KH28_rev_jnr_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH28_jnr_gfx_frontback_flipcheck_posfront, vehicle_is_flipped){
- 0: spriteset_KH28_jnr;
- default: spriteset_KH28_frontflip_jnr;
+ 0: sw_KH28_jnr_hlcheck;
+ default: sw_KH28_frontflip_jnr_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH28_jnr_gfx_frontback_revcheck_posback, position_in_consist_from_end){
  0: sw_KH28_jnr_gfx_frontback_flipcheck_posback;
- default: spriteset_KH28_rev_jnr;
+ default: sw_KH28_rev_jnr_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH28_jnr_gfx_frontback_revcheck_posfront, position_in_consist){
  0: sw_KH28_jnr_gfx_frontback_flipcheck_posfront;
@@ -98,16 +164,16 @@ switch(FEAT_TRAINS, SELF, sw_KH28_jnr_gfx_frontback_revcheck_posfront, position_
 }
 //KH28 JNR Vermillion AC
 switch(FEAT_TRAINS, SELF, sw_KH28_jnr_ac_gfx_frontback_flipcheck_posback, vehicle_is_flipped){
- 0: spriteset_KH28_revflip_jnr_ac;
- default: spriteset_KH28_rev_jnr_ac;
+ 0: sw_KH28_revflip_jnr_ac_hlcheck;
+ default: sw_KH28_rev_jnr_ac_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH28_jnr_ac_gfx_frontback_flipcheck_posfront, vehicle_is_flipped){
- 0: spriteset_KH28_jnr_ac;
- default: spriteset_KH28_frontflip_jnr_ac;
+ 0: sw_KH28_jnr_ac_hlcheck;
+ default: sw_KH28_frontflip_jnr_ac_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH28_jnr_ac_gfx_frontback_revcheck_posback, position_in_consist_from_end){
  0: sw_KH28_jnr_ac_gfx_frontback_flipcheck_posback;
- default: spriteset_KH28_rev_jnr_ac;
+ default: sw_KH28_rev_jnr_ac_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH28_jnr_ac_gfx_frontback_revcheck_posfront, position_in_consist){
  0: sw_KH28_jnr_ac_gfx_frontback_flipcheck_posfront;
@@ -115,16 +181,16 @@ switch(FEAT_TRAINS, SELF, sw_KH28_jnr_ac_gfx_frontback_revcheck_posfront, positi
 }
 //KH58 JNR Vermillion AC
 switch(FEAT_TRAINS, SELF, sw_KH58_jnr_ac_gfx_frontback_flipcheck_posback, vehicle_is_flipped){
- 0: spriteset_KH58_revflip_jnr_ac;
- default: spriteset_KH58_rev_jnr_ac;
+ 0: sw_KH58_revflip_jnr_ac_hlcheck;
+ default: sw_KH58_rev_jnr_ac_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH58_jnr_ac_gfx_frontback_flipcheck_posfront, vehicle_is_flipped){
- 0: spriteset_KH58_jnr_ac;
- default: spriteset_KH58_frontflip_jnr_ac;
+ 0: sw_KH58_jnr_ac_hlcheck;
+ default: sw_KH58_frontflip_jnr_ac_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH58_jnr_ac_gfx_frontback_revcheck_posback, position_in_consist_from_end){
  0: sw_KH58_jnr_ac_gfx_frontback_flipcheck_posback;
- default: spriteset_KH58_rev_jnr_ac;
+ default: sw_KH58_rev_jnr_ac_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH58_jnr_ac_gfx_frontback_revcheck_posfront, position_in_consist){
  0: sw_KH58_jnr_ac_gfx_frontback_flipcheck_posfront;

@@ -13,13 +13,22 @@ spriteset(spriteset_E353_mid_dualpanto_b_azusa,     "gfx/OTHER/mucar.png")      
 spriteset(spriteset_E353_back_panto_azusa,     "gfx/OTHER/mucar.png")      {tmpl_std(0, 0)}
 
 alternative_sprites(spriteset_E353_front_azusa,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE353/E353.png")      {tmpl_std(0, 1)}
+
+spriteset(spriteset_E353_redlights_front_azusa,     "gfx/OTHER/mucar.png")      {tmpl_std(0, 0)}
+alternative_sprites(spriteset_E353_redlights_front_azusa,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE353/E353.png")      {tmpl_std_rev(0, 26)}
 alternative_sprites(spriteset_E353_back_azusa,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE353/E353.png")      {tmpl_std_rev(0, 76)}
+
+spriteset(spriteset_E353_redlights_back_azusa,     "gfx/OTHER/mucar.png")      {tmpl_std(0, 0)}
+alternative_sprites(spriteset_E353_redlights_back_azusa,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE353/E353.png")      {tmpl_std(0, 51)}
 alternative_sprites(spriteset_E353_mid_azusa,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE353/E353.png")      {tmpl_std_rev(0, 101)}
 alternative_sprites(spriteset_E353_mid_gr_azusa,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE353/E353.png")      {tmpl_std_rev(0, 201)}
 alternative_sprites(spriteset_E353_mid_singlepanto_azusa,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE353/E353.png")      {tmpl_std_rev(0, 151)}
 alternative_sprites(spriteset_E353_mid_dualpanto_a_azusa,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE353/E353.png")      {tmpl_std_rev(0, 301)}
 alternative_sprites(spriteset_E353_mid_dualpanto_b_azusa,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE353/E353.png")      {tmpl_std_rev(0, 251)}
 alternative_sprites(spriteset_E353_back_panto_azusa,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE353/E353P.png")      {tmpl_std_rev(0, 76)}
+
+spriteset(spriteset_E353_redlights_back_panto_azusa,     "gfx/OTHER/mucar.png")      {tmpl_std(0, 0)}
+alternative_sprites(spriteset_E353_redlights_back_panto_azusa,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE353/E353P.png")      {tmpl_std(0, 51)}
 
 /*---END OF SECTION---*/
 
@@ -40,13 +49,28 @@ switch(FEAT_TRAINS, SELF, sw_E353_gfx_pantograph_pos_azusa, num_vehs_in_vehid_ch
   default : sw_E353_gfx_pantograph_pos_azusa_sw2;
 }
 /*---END OF SECTION---*/
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_E353_gfx_headlightcheck_front_azusa, train_is_driving_backwards) {
+  1: spriteset_E353_redlights_front_azusa;
+  default: spriteset_E353_front_azusa;
+}
+switch(FEAT_TRAINS, PARENT, sw_E353_gfx_headlightcheck_back_azusa, train_is_driving_backwards) {
+  1: spriteset_E353_redlights_back_azusa;
+  default: spriteset_E353_back_azusa;
+}
+switch(FEAT_TRAINS, PARENT, sw_E353_gfx_headlightcheck_back_panto_azusa, train_is_driving_backwards) {
+  1: spriteset_E353_redlights_back_panto_azusa;
+  default: spriteset_E353_back_panto_azusa;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches---*/
 switch(FEAT_TRAINS, SELF, sw_E353_gfx_pantocheck_azusa, position_in_vehid_chain){
- 0: spriteset_E353_back_azusa;
-default: spriteset_E353_back_panto_azusa;
+ 0: sw_E353_gfx_headlightcheck_back_azusa;
+default: sw_E353_gfx_headlightcheck_back_panto_azusa;
 }
 switch(FEAT_TRAINS, SELF, sw_E353_gfx_frontback_flipcheck_azusa, vehicle_is_flipped){
- 0: spriteset_E353_front_azusa;
+ 0: sw_E353_gfx_headlightcheck_front_azusa;
  default: sw_E353_gfx_pantocheck_azusa;
 }
 /*---END OF SECTION---*/

@@ -17,22 +17,49 @@ spriteset (spriteset_KHE131_back_hachi,    	      	"gfx/OTHER/mucar.png")      	
 
 alternative_sprites(spriteset_KHE131_front_hachi,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKHE131/KihaE131-kihaE132.png")           {tmpl_std(0, 125)}
 alternative_sprites(spriteset_KHE131_back_hachi,          ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKHE131/KihaE131-kihaE132.png")           {tmpl_std(0, 175)}
- 
+
+//KHE131 Redlights
+spriteset (spriteset_KHE131_redlights_front_suigun,  "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_KHE131_redlights_back_suigun,   "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_KHE131_redlights_front_suigun, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/dmuKHE131/KihaE131-kihaE132.png")  {tmpl_std_rev(0, 0)}
+alternative_sprites(spriteset_KHE131_redlights_back_suigun,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/dmuKHE131/KihaE131-kihaE132.png")  {tmpl_std_rev(0, 50)}
+
+spriteset (spriteset_KHE131_redlights_front_hachi,   "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_KHE131_redlights_back_hachi,    "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_KHE131_redlights_front_hachi,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/dmuKHE131/KihaE131-kihaE132.png")  {tmpl_std_rev(0, 100)}
+alternative_sprites(spriteset_KHE131_redlights_back_hachi,   ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/dmuKHE131/KihaE131-kihaE132.png")  {tmpl_std_rev(0, 150)}
 
 /*---END OF SECTION---*/
 
-
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_KHE131_gfx_headlightcheck_front_suigun, train_is_driving_backwards) {
+  1: spriteset_KHE131_redlights_front_suigun;
+  default: spriteset_KHE131_front_suigun;
+}
+switch(FEAT_TRAINS, PARENT, sw_KHE131_gfx_headlightcheck_back_suigun, train_is_driving_backwards) {
+  1: spriteset_KHE131_redlights_back_suigun;
+  default: spriteset_KHE131_back_suigun;
+}
+switch(FEAT_TRAINS, PARENT, sw_KHE131_gfx_headlightcheck_front_hachi, train_is_driving_backwards) {
+  1: spriteset_KHE131_redlights_front_hachi;
+  default: spriteset_KHE131_front_hachi;
+}
+switch(FEAT_TRAINS, PARENT, sw_KHE131_gfx_headlightcheck_back_hachi, train_is_driving_backwards) {
+  1: spriteset_KHE131_redlights_back_hachi;
+  default: spriteset_KHE131_back_hachi;
+}
+/*---END OF SECTION---*/
 
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //KHE131 Suigun
 switch(FEAT_TRAINS, SELF, sw_KHE131_suigun_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_KHE131_front_suigun;
- default: spriteset_KHE131_back_suigun;
+ 0: sw_KHE131_gfx_headlightcheck_front_suigun;
+ default: sw_KHE131_gfx_headlightcheck_back_suigun;
 }
 //KHE131 Hachi
 switch(FEAT_TRAINS, SELF, sw_KHE131_hachi_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_KHE131_front_hachi;
- default: spriteset_KHE131_back_hachi;
+ 0: sw_KHE131_gfx_headlightcheck_front_hachi;
+ default: sw_KHE131_gfx_headlightcheck_back_hachi;
 }
 /*---END OF SECTION---*/
 

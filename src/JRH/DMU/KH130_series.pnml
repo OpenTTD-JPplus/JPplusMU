@@ -7,16 +7,22 @@ alternative_sprites(spriteset_KH130_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP
 spriteset (spriteset_KH130_jrhgreen,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH130_jrhgreen,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRH/dmuKH130/KIHA130-1.png")           {tmpl_7l(0, 0)}
+spriteset (spriteset_KH130_jrhgreen_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH130_jrhgreen_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRH/dmuKH130/KIHA130-1.png")           {tmpl_7l(0, 25)}
 
 //KH130 JRH
 spriteset (spriteset_KH130_jrh,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH130_jrh,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRH/dmuKH130/KIHA130-2.png")           {tmpl_7l(0, 0)}
+spriteset (spriteset_KH130_jrh_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH130_jrh_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRH/dmuKH130/KIHA130-2.png")           {tmpl_7l(0, 25)}
 
 //KH130 CR70/CR75 Chihoku Kogen Railway
 spriteset (spriteset_KH130_cr,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH130_cr,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRH/dmuKH130/KIHA130-3.png")           {tmpl_7l(0, 0)}
+spriteset (spriteset_KH130_cr_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH130_cr_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRH/dmuKH130/KIHA130-3.png")           {tmpl_7l(0, 25)}
 
 /*---END OF SECTION---*/
 
@@ -26,10 +32,24 @@ alternative_sprites(spriteset_KH130_cr,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32B
 
 /*---GFX: Livery Refitting Switches---*/
 //Main Switches
+/*---DRIVING BACKWARDS HEADLIGHT CHECKS---*/
+switch(FEAT_TRAINS, PARENT, sw_KH130_jrhgreen_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH130_jrhgreen_drvback;
+  default: spriteset_KH130_jrhgreen;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH130_jrh_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH130_jrh_drvback;
+  default: spriteset_KH130_jrh;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH130_cr_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH130_cr_drvback;
+  default: spriteset_KH130_cr;
+}
+/*---END OF SECTION---*/
 switch(FEAT_TRAINS, SELF, sw_KH130_gfx_main, cargo_subtype) {
-  2: spriteset_KH130_cr;
-  1: spriteset_KH130_jrh;
-  0: spriteset_KH130_jrhgreen;
+  2: sw_KH130_cr_hlcheck;
+  1: sw_KH130_jrh_hlcheck;
+  0: sw_KH130_jrhgreen_hlcheck;
 }
 
 //Menu Switches

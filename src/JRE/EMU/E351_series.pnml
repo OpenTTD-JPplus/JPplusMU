@@ -11,13 +11,22 @@ spriteset (spriteset_E351_front_azusa,      "gfx/OTHER/mucar.png")     { tmpl_st
 
 alternative_sprites (spriteset_E351_front_azusa,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE351/E351.png")     { tmpl_std(0, 0) }
 
+spriteset (spriteset_E351_redlights_front_azusa,      "gfx/OTHER/mucar.png")     { tmpl_std_rev(0, 0) }
+alternative_sprites (spriteset_E351_redlights_front_azusa,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE351/E351.png")     { tmpl_std(0, 25) }
+
 spriteset (spriteset_E351_back_azusa,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
 
 alternative_sprites (spriteset_E351_back_azusa,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE351/E351.png")     { tmpl_std(0, 25) }
 
+spriteset (spriteset_E351_redlights_back_azusa,      "gfx/OTHER/mucar.png")     { tmpl_std_rev(0, 0) }
+alternative_sprites (spriteset_E351_redlights_back_azusa,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE351/E351.png")     { tmpl_std(0, 0) }
+
 spriteset (spriteset_E351_back_panto_azusa,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
 
 alternative_sprites (spriteset_E351_back_panto_azusa,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE351/E351.png")     { tmpl_std(0, 200) }
+
+spriteset (spriteset_E351_redlights_back_panto_azusa,      "gfx/OTHER/mucar.png")     { tmpl_std_rev(0, 0) }
+alternative_sprites (spriteset_E351_redlights_back_panto_azusa,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE351/E351.png")     { tmpl_std(0, 175) }
 
 spriteset (spriteset_E351_mid_azusa,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
 
@@ -48,13 +57,28 @@ switch(FEAT_TRAINS, SELF, sw_E351_gfx_pantograph_pos_azusa, position_in_vehid_ch
 
 /*---END OF SECTION---*/
 
-/*---FRONT/BACK CAR SWITCH BLOCK---*/
-switch(FEAT_TRAINS, SELF, sw_E351_gfx_pantocheck_azusa, position_in_vehid_chain){
-  0: spriteset_E351_back_azusa;
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_E351_gfx_headlightcheck_front_azusa, train_is_driving_backwards) {
+  1: spriteset_E351_redlights_front_azusa;
+  default: spriteset_E351_front_azusa;
+}
+switch(FEAT_TRAINS, PARENT, sw_E351_gfx_headlightcheck_back_azusa, train_is_driving_backwards) {
+  1: spriteset_E351_redlights_back_azusa;
+  default: spriteset_E351_back_azusa;
+}
+switch(FEAT_TRAINS, PARENT, sw_E351_gfx_headlightcheck_back_panto_azusa, train_is_driving_backwards) {
+  1: spriteset_E351_redlights_back_panto_azusa;
   default: spriteset_E351_back_panto_azusa;
 }
+/*---END OF SECTION---*/
+
+/*---FRONT/BACK CAR SWITCH BLOCK---*/
+switch(FEAT_TRAINS, SELF, sw_E351_gfx_pantocheck_azusa, position_in_vehid_chain){
+  0: sw_E351_gfx_headlightcheck_back_azusa;
+  default: sw_E351_gfx_headlightcheck_back_panto_azusa;
+}
 switch(FEAT_TRAINS, SELF, sw_E351_gfx_frontback_flipcheck_azusa, vehicle_is_flipped){
-  0: spriteset_E351_front_azusa;
+  0: sw_E351_gfx_headlightcheck_front_azusa;
   default: sw_E351_gfx_pantocheck_azusa;
 }
 /*---END OF SECTION---*/

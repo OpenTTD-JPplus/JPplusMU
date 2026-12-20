@@ -11,26 +11,36 @@ alternative_sprites(spriteset_KH54_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,
 spriteset (spriteset_KH54_500_inital,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH54_500_inital,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH54/54_500_Initial.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH54_500_inital_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH54_500_inital_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH54/54_500_Initial.png")           {tmpl_std(0, 25)}
 
 //KH54 JNR -500 Express  
 spriteset (spriteset_KH54_500_exp,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH54_500_exp,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH54/54_500_Express.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH54_500_exp_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH54_500_exp_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH54/54_500_Express.png")           {tmpl_std(0, 25)}
 
 //KH54 JNR -500 Hanasaki Line (Nemuro Line)
 spriteset (spriteset_KH54_500_hanasaki,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH54_500_hanasaki,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH54/54_500_Hanasaki.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH54_500_hanasaki_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH54_500_hanasaki_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH54/54_500_Hanasaki.png")           {tmpl_std(0, 25)}
 
 //KH54 -500 Ryuhyo Monogatari
 spriteset (spriteset_KH54_500_7,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH54_500_7,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH54/54_500_RM507.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH54_500_7_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH54_500_7_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH54/54_500_RM507.png")           {tmpl_std(0, 25)}
 
 //KH54 -500 Ryuhyo Monogatari
 spriteset (spriteset_KH54_500_8,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH54_500_8,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH54/54_500_RM508.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH54_500_8_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH54_500_8_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH54/54_500_RM508.png")           {tmpl_std(0, 25)}
 /*---END OF SECTION---*/
 
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
@@ -39,12 +49,34 @@ alternative_sprites(spriteset_KH54_500_8,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_3
 
 /*---GFX: Livery Refitting Switches---*/
 //Main Switches
+/*---DRIVING BACKWARDS HEADLIGHT CHECKS---*/
+switch(FEAT_TRAINS, PARENT, sw_KH54_500_inital_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH54_500_inital_drvback;
+  default: spriteset_KH54_500_inital;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH54_500_exp_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH54_500_exp_drvback;
+  default: spriteset_KH54_500_exp;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH54_500_hanasaki_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH54_500_hanasaki_drvback;
+  default: spriteset_KH54_500_hanasaki;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH54_500_7_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH54_500_7_drvback;
+  default: spriteset_KH54_500_7;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH54_500_8_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH54_500_8_drvback;
+  default: spriteset_KH54_500_8;
+}
+/*---END OF SECTION---*/
 switch(FEAT_TRAINS, SELF, sw_KH54_gfx_main, cargo_subtype) {
-  0: spriteset_KH54_500_inital;
-  1: spriteset_KH54_500_exp;
-  2: spriteset_KH54_500_hanasaki;
-  3: spriteset_KH54_500_7;
-  4: spriteset_KH54_500_8;
+  0: sw_KH54_500_inital_hlcheck;
+  1: sw_KH54_500_exp_hlcheck;
+  2: sw_KH54_500_hanasaki_hlcheck;
+  3: sw_KH54_500_7_hlcheck;
+  4: sw_KH54_500_8_hlcheck;
 }
 //Menu Switches
 switch(FEAT_TRAINS, SELF, sw_KH54_subtypetext_main, cargo_subtype) {

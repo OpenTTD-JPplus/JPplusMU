@@ -23,13 +23,22 @@ spriteset (spriteset_583_front_JNR,      "gfx/OTHER/mucar.png")     { tmpl_std(0
 
 alternative_sprites (spriteset_583_front_JNR,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu583/583-1-1.png")     { tmpl_std(0, 1) }
 
+spriteset (spriteset_583_redlights_front_JNR,      "gfx/OTHER/mucar.png")     { tmpl_std_rev(0, 0) }
+alternative_sprites (spriteset_583_redlights_front_JNR,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu583/583-1-1.png")     { tmpl_std_rev(0, 27) }
+
 spriteset (spriteset_583_back_JNR,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
 
 alternative_sprites (spriteset_583_back_JNR,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu583/583-1-1.png")     { tmpl_std_rev(0, 27) }
 
+spriteset (spriteset_583_redlights_back_JNR,      "gfx/OTHER/mucar.png")     { tmpl_std_rev(0, 0) }
+alternative_sprites (spriteset_583_redlights_back_JNR,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu583/583-1-1.png")     { tmpl_std(0, 1) }
+
 spriteset (spriteset_583_back_panto_JNR,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
 
 alternative_sprites (spriteset_583_back_panto_JNR,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu583/583-1-1.png")     { tmpl_std_rev(0, 27) }
+
+spriteset (spriteset_583_redlights_back_panto_JNR,      "gfx/OTHER/mucar.png")     { tmpl_std_rev(0, 0) }
+alternative_sprites (spriteset_583_redlights_back_panto_JNR,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu583/583-1-1.png")     { tmpl_std(0, 1) }
 
 spriteset (spriteset_583_mid_JNR,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
 
@@ -115,13 +124,28 @@ switch(FEAT_TRAINS, SELF, sw_583_gfx_pantograph_pos_JNR, num_vehs_in_vehid_chain
 }
 /*---END OF SECTION---*/
 
-/*---FRONT/BACK CAR SWITCH BLOCK---*/
-switch(FEAT_TRAINS, SELF, sw_583_gfx_pantocheck_JNR, position_in_vehid_chain){
-  0: spriteset_583_back_JNR;
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_583_gfx_headlightcheck_front_JNR, train_is_driving_backwards) {
+  1: spriteset_583_redlights_front_JNR;
+  default: spriteset_583_front_JNR;
+}
+switch(FEAT_TRAINS, PARENT, sw_583_gfx_headlightcheck_back_JNR, train_is_driving_backwards) {
+  1: spriteset_583_redlights_back_JNR;
+  default: spriteset_583_back_JNR;
+}
+switch(FEAT_TRAINS, PARENT, sw_583_gfx_headlightcheck_back_panto_JNR, train_is_driving_backwards) {
+  1: spriteset_583_redlights_back_panto_JNR;
   default: spriteset_583_back_panto_JNR;
 }
+/*---END OF SECTION---*/
+
+/*---FRONT/BACK CAR SWITCH BLOCK---*/
+switch(FEAT_TRAINS, SELF, sw_583_gfx_pantocheck_JNR, position_in_vehid_chain){
+  0: sw_583_gfx_headlightcheck_back_JNR;
+  default: sw_583_gfx_headlightcheck_back_panto_JNR;
+}
 switch(FEAT_TRAINS, SELF, sw_583_gfx_frontback_flipcheck_JNR, vehicle_is_flipped){
-  0: spriteset_583_front_JNR;
+  0: sw_583_gfx_headlightcheck_front_JNR;
   default: sw_583_gfx_pantocheck_JNR;
 }
 //581heads

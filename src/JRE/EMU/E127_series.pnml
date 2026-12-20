@@ -22,28 +22,71 @@ alternative_sprites(spriteset_E127_front_matsum,              ZOOM_LEVEL_NORMAL,
 alternative_sprites(spriteset_E127_back_matsum,               ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRE/emuE127/E127_100.png")           {tmpl_std_rev(0, 75)}
 alternative_sprites(spriteset_E127_frontpan_matsum,           ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRE/emuE127/E127_100.png")           {tmpl_std(0, 100)}
 
+//E127-0 Niigata Redlights
+spriteset (spriteset_E127_redlights_front_niigata,    "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_E127_redlights_back_niigata,     "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_E127_redlights_frontpan_niigata, "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_E127_redlights_front_niigata,    ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/emuE127/E127_0.png")   {tmpl_std_rev(0, 25)}
+alternative_sprites(spriteset_E127_redlights_back_niigata,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/emuE127/E127_0.png")   {tmpl_std(0, 50)}
+alternative_sprites(spriteset_E127_redlights_frontpan_niigata, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/emuE127/E127_0.png")   {tmpl_std_rev(0, 125)}
+
+//E127-100 Matsumoto Redlights
+spriteset (spriteset_E127_redlights_front_matsum,     "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_E127_redlights_back_matsum,      "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_E127_redlights_frontpan_matsum,  "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_E127_redlights_front_matsum,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/emuE127/E127_100.png") {tmpl_std_rev(0, 25)}
+alternative_sprites(spriteset_E127_redlights_back_matsum,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/emuE127/E127_100.png") {tmpl_std(0, 50)}
+alternative_sprites(spriteset_E127_redlights_frontpan_matsum,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/emuE127/E127_100.png") {tmpl_std_rev(0, 125)}
+
+/*---END OF SECTION---*/
+
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_E127_gfx_headlightcheck_front_niigata, train_is_driving_backwards) {
+  1: spriteset_E127_redlights_front_niigata;
+  default: spriteset_E127_front_niigata;
+}
+switch(FEAT_TRAINS, PARENT, sw_E127_gfx_headlightcheck_back_niigata, train_is_driving_backwards) {
+  1: spriteset_E127_redlights_back_niigata;
+  default: spriteset_E127_back_niigata;
+}
+switch(FEAT_TRAINS, PARENT, sw_E127_gfx_headlightcheck_frontpan_niigata, train_is_driving_backwards) {
+  1: spriteset_E127_redlights_frontpan_niigata;
+  default: spriteset_E127_frontpan_niigata;
+}
+switch(FEAT_TRAINS, PARENT, sw_E127_gfx_headlightcheck_front_matsum, train_is_driving_backwards) {
+  1: spriteset_E127_redlights_front_matsum;
+  default: spriteset_E127_front_matsum;
+}
+switch(FEAT_TRAINS, PARENT, sw_E127_gfx_headlightcheck_back_matsum, train_is_driving_backwards) {
+  1: spriteset_E127_redlights_back_matsum;
+  default: spriteset_E127_back_matsum;
+}
+switch(FEAT_TRAINS, PARENT, sw_E127_gfx_headlightcheck_frontpan_matsum, train_is_driving_backwards) {
+  1: spriteset_E127_redlights_frontpan_matsum;
+  default: spriteset_E127_frontpan_matsum;
+}
 /*---END OF SECTION---*/
 
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //E127-0 Niigata
 switch(FEAT_TRAINS, SELF, sw_E127_niigata_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_E127_front_niigata;
- default: spriteset_E127_back_niigata;
+ 0: sw_E127_gfx_headlightcheck_front_niigata;
+ default: sw_E127_gfx_headlightcheck_back_niigata;
 }
 //E127-0 Niigata Extra Pantogaph
 switch(FEAT_TRAINS, SELF, sw_E127_niigata2_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_E127_frontpan_niigata;
- default: spriteset_E127_back_niigata;
+ 0: sw_E127_gfx_headlightcheck_frontpan_niigata;
+ default: sw_E127_gfx_headlightcheck_back_niigata;
 }
 //E127-100 Matsumoto
 switch(FEAT_TRAINS, SELF, sw_E127_matsum_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_E127_front_matsum;
- default: spriteset_E127_back_matsum;
+ 0: sw_E127_gfx_headlightcheck_front_matsum;
+ default: sw_E127_gfx_headlightcheck_back_matsum;
 }
 //E127-100 Matsumoto Extra Pantogaph
 switch(FEAT_TRAINS, SELF, sw_E127_matsum2_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_E127_frontpan_matsum;
- default: spriteset_E127_back_matsum;
+ 0: sw_E127_gfx_headlightcheck_frontpan_matsum;
+ default: sw_E127_gfx_headlightcheck_back_matsum;
 }
 /*---END OF SECTION---*/
 

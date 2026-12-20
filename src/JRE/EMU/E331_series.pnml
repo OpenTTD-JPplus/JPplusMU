@@ -6,7 +6,9 @@ alternative_sprites(spriteset_E331_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,
 
 //E331-0
 spriteset (spriteset_E331_front,	       	"gfx/JRE/emuE331/E331.png")          	{ tmpl_dh_28px_7l(0, 0) }
+spriteset (spriteset_E331_front_flip,	       	"gfx/JRE/emuE331/E331.png")          	{ tmpl_dh_28px_7l_rev(0, 0) }
 spriteset (spriteset_E331_back,	        	"gfx/JRE/emuE331/E331.png")            { tmpl_dh_28px_7l(0, 24) }
+spriteset (spriteset_E331_back_flip,	        	"gfx/JRE/emuE331/E331.png")            { tmpl_dh_28px_7l_rev(0, 24) }
 spriteset (spriteset_E331_mid_nonartic,	  "gfx/JRE/emuE331/E331.png")          	{ tmpl_dh_28px_7l(0, 48) }
 spriteset (spriteset_E331_mid_artic,	  	"gfx/JRE/emuE331/E331.png")          	{ tmpl_20px_5l(0, 72) }
 spriteset (spriteset_E331_mid_articpan,		"gfx/JRE/emuE331/E331.png") 	          { tmpl_20px_5l(0, 92) }
@@ -46,14 +48,29 @@ switch(FEAT_TRAINS, SELF, sw_E331_gfx_pantograph_pos, num_vehs_in_consist) {
 
 /*---END OF SECTION---*/
 
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_E331_gfx_headlightcheck_front, train_is_driving_backwards) {
+  1: spriteset_E331_back_flip;
+  default: spriteset_E331_front;
+}
+switch(FEAT_TRAINS, PARENT, sw_E331_gfx_headlightcheck_back, train_is_driving_backwards) {
+  1: spriteset_E331_front_flip;
+  default: spriteset_E331_back;
+}
+switch(FEAT_TRAINS, PARENT, sw_E331_gfx_headlightcheck_back_panto, train_is_driving_backwards) {
+  1: spriteset_E331_front;
+  default: spriteset_E331_back_panto;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //E331-0 Keto
 switch(FEAT_TRAINS, SELF, sw_E331_gfx_pantocheck, position_in_vehid_chain){
- 0: spriteset_E331_back;
- default: spriteset_E331_back_panto;
+ 0: sw_E331_gfx_headlightcheck_back;
+ default: sw_E331_gfx_headlightcheck_back_panto;
 }
 switch(FEAT_TRAINS, SELF, sw_E331_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_E331_front;
+ 0: sw_E331_gfx_headlightcheck_front;
  default: sw_E331_gfx_pantocheck;
 }
 /*---END OF SECTION---*/

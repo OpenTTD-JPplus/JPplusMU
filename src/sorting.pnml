@@ -147,6 +147,7 @@ emu_227,
 /*JRW Limited Express DC EMU*/
 emu_271,
 emu_281,
+emu_287,
 /*JRW Limited Express DC_AC EMU*/
 /*JRW General DMU*/
 dmu_KH33,

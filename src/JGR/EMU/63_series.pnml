@@ -15,6 +15,14 @@ alternative_sprites(spriteset_EMU63_std_mid,           ZOOM_LEVEL_NORMAL, BIT_DE
 
 spriteset (spriteset_EMU63_std_mid_panto,    	      	    "gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 alternative_sprites(spriteset_EMU63_std_mid_panto,           ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JGR/emu63/standard/mucar_p.png")           {tmpl_std(0, 0)}
+
+//63 series standard Redlights
+spriteset (spriteset_EMU63_redlights_std_mufront, "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_EMU63_redlights_std_muback,  "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_EMU63_redlights_std_mufront, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JGR/emu63/standard/basic_cab.png")   {tmpl_std(0, 25)}
+spriteset (spriteset_EMU63_redlights_std_mufront_flip, "gfx/OTHER/mucar.png") { tmpl_std_rev(0, 0) }
+alternative_sprites(spriteset_EMU63_redlights_std_mufront_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JGR/emu63/standard/basic_cab.png")   {tmpl_std_rev(0, 25)}
+alternative_sprites(spriteset_EMU63_redlights_std_muback,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JGR/emu63/standard/basic_cab_p.png") {tmpl_std(0, 0)}
 /*---END OF SECTION---*/
 
 /*---GFX: Pantograph Positions---*/
@@ -24,12 +32,23 @@ switch(FEAT_TRAINS,SELF, sw_EMU63_gfx_std_pantograph_pos, position_in_vehid_chai
 }
 /*---END OF SECTION---*/
 
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_EMU63_gfx_headlightcheck_std_front, train_is_driving_backwards) {
+  1: spriteset_EMU63_redlights_std_mufront_flip;
+  default: spriteset_EMU63_std_mufront;
+}
+switch(FEAT_TRAINS, PARENT, sw_EMU63_gfx_headlightcheck_std_back, train_is_driving_backwards) {
+  1: spriteset_EMU63_redlights_std_muback;
+  default: spriteset_EMU63_std_muback;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 
 //standard normal type
 switch(FEAT_TRAINS, SELF, sw_EMU63_gfx_std_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_EMU63_std_mufront;
- default: spriteset_EMU63_std_muback;
+ 0: sw_EMU63_gfx_headlightcheck_std_front;
+ default: sw_EMU63_gfx_headlightcheck_std_back;
 }
 /*---END OF SECTION---*/
 

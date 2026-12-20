@@ -10,10 +10,23 @@ spriteset(spriteset_207900_mid_panto_std,     "gfx/OTHER/mucar.png")      {tmpl_
 spriteset(spriteset_207900_back_panto_std,     "gfx/OTHER/mucar.png")      {tmpl_std(0, 0)}
 
 alternative_sprites(spriteset_207900_front_std,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu207900/207.png")      {tmpl_std(0, 0)}
+
+spriteset(spriteset_207900_redlights_front_std,     "gfx/OTHER/mucar.png")      {tmpl_std(0, 0)}
+alternative_sprites(spriteset_207900_redlights_front_std,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu207900/207.png")      {tmpl_std_rev(0, 25)}
 alternative_sprites(spriteset_207900_back_std,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu207900/207.png")      {tmpl_std_rev(0, 25)}
+
+spriteset(spriteset_207900_redlights_back_std,     "gfx/OTHER/mucar.png")      {tmpl_std(0, 0)}
+alternative_sprites(spriteset_207900_redlights_back_std,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu207900/207.png")      {tmpl_std_rev(0, 0)}
+spriteset(spriteset_207900_redlights_back_std_flip,     "gfx/OTHER/mucar.png")      {tmpl_std_rev(0, 0)}
+alternative_sprites(spriteset_207900_redlights_back_std_flip,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu207900/207.png")      {tmpl_std(0, 0)}
 alternative_sprites(spriteset_207900_mid_std,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu207900/207.png")      {tmpl_std(0, 50)}
 alternative_sprites(spriteset_207900_mid_panto_std,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu207900/207.png")      {tmpl_std_rev(0, 75)}
 alternative_sprites(spriteset_207900_back_panto_std,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu207900/207.png")      {tmpl_std_rev(0, 125)}
+
+spriteset(spriteset_207900_redlights_back_panto_std,     "gfx/OTHER/mucar.png")      {tmpl_std(0, 0)}
+alternative_sprites(spriteset_207900_redlights_back_panto_std,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu207900/207.png")      {tmpl_std_rev(0, 100)}
+spriteset(spriteset_207900_redlights_back_panto_std_flip,     "gfx/OTHER/mucar.png")      {tmpl_std_rev(0, 0)}
+alternative_sprites(spriteset_207900_redlights_back_panto_std_flip,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu207900/207.png")      {tmpl_std(0, 100)}
 
 /*---END OF SECTION---*/
 
@@ -33,13 +46,28 @@ switch(FEAT_TRAINS, SELF, sw_207900_gfx_pantograph_pos_std, num_vehs_in_vehid_ch
   default : sw_207900_gfx_pantograph_pos_std_sw2;
 }
 /*---END OF SECTION---*/
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_207900_gfx_headlightcheck_front_std, train_is_driving_backwards) {
+  1: spriteset_207900_redlights_front_std;
+  default: spriteset_207900_front_std;
+}
+switch(FEAT_TRAINS, PARENT, sw_207900_gfx_headlightcheck_back_std, train_is_driving_backwards) {
+  1: spriteset_207900_redlights_back_std_flip;
+  default: spriteset_207900_back_std;
+}
+switch(FEAT_TRAINS, PARENT, sw_207900_gfx_headlightcheck_back_panto_std, train_is_driving_backwards) {
+  1: spriteset_207900_redlights_back_panto_std_flip;
+  default: spriteset_207900_back_panto_std;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches---*/
 switch(FEAT_TRAINS, SELF, sw_207900_gfx_pantocheck_std, position_in_vehid_chain){
- 0: spriteset_207900_back_std;
-default: spriteset_207900_back_panto_std;
+ 0: sw_207900_gfx_headlightcheck_back_std;
+default: sw_207900_gfx_headlightcheck_back_panto_std;
 }
 switch(FEAT_TRAINS, SELF, sw_207900_gfx_frontback_flipcheck_std, vehicle_is_flipped){
- 0: spriteset_207900_front_std;
+ 0: sw_207900_gfx_headlightcheck_front_std;
  default: sw_207900_gfx_pantocheck_std;
 }
 /*---END OF SECTION---*/

@@ -70,17 +70,99 @@ alternative_sprites(spriteset_KH143_revflip_JRH,   ZOOM_LEVEL_NORMAL, BIT_DEPTH_
 
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //KH141 Green
+/*---DRIVING BACKWARDS HEADLIGHT CHECKS---*/
+switch(FEAT_TRAINS, PARENT, sw_KH141_GREEN_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH141_rev_GREEN;
+  default: spriteset_KH141_GREEN;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH141_frontflip_GREEN_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH141_revflip_GREEN;
+  default: spriteset_KH141_frontflip_GREEN;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH141_rev_GREEN_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH141_GREEN;
+  default: spriteset_KH141_rev_GREEN;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH141_revflip_GREEN_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH141_frontflip_GREEN;
+  default: spriteset_KH141_revflip_GREEN;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH142_GREEN_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH142_rev_GREEN;
+  default: spriteset_KH142_GREEN;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH142_frontflip_GREEN_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH142_revflip_GREEN;
+  default: spriteset_KH142_frontflip_GREEN;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH142_rev_GREEN_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH142_GREEN;
+  default: spriteset_KH142_rev_GREEN;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH142_revflip_GREEN_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH142_frontflip_GREEN;
+  default: spriteset_KH142_revflip_GREEN;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH141_JRH_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH141_rev_JRH;
+  default: spriteset_KH141_JRH;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH141_frontflip_JRH_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH141_revflip_JRH;
+  default: spriteset_KH141_frontflip_JRH;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH141_rev_JRH_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH141_JRH;
+  default: spriteset_KH141_rev_JRH;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH141_revflip_JRH_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH141_frontflip_JRH;
+  default: spriteset_KH141_revflip_JRH;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH142_JRH_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH142_rev_JRH;
+  default: spriteset_KH142_JRH;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH142_frontflip_JRH_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH142_revflip_JRH;
+  default: spriteset_KH142_frontflip_JRH;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH142_rev_JRH_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH142_JRH;
+  default: spriteset_KH142_rev_JRH;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH142_revflip_JRH_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH142_frontflip_JRH;
+  default: spriteset_KH142_revflip_JRH;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH143_JRH_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH143_rev_JRH;
+  default: spriteset_KH143_JRH;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH143_frontflip_JRH_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH143_revflip_JRH;
+  default: spriteset_KH143_frontflip_JRH;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH143_rev_JRH_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH143_JRH;
+  default: spriteset_KH143_rev_JRH;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH143_revflip_JRH_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH143_frontflip_JRH;
+  default: spriteset_KH143_revflip_JRH;
+}
+/*---END OF SECTION---*/
 switch(FEAT_TRAINS, SELF, sw_KH141_GREEN_gfx_frontback_flipcheck_posback, vehicle_is_flipped){
- 0: spriteset_KH142_revflip_GREEN;
- default: spriteset_KH142_rev_GREEN;
+ 0: sw_KH142_revflip_GREEN_hlcheck;
+ default: sw_KH142_rev_GREEN_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH141_GREEN_gfx_frontback_flipcheck_posfront, vehicle_is_flipped){
- 0: spriteset_KH141_GREEN;
- default: spriteset_KH141_frontflip_GREEN;
+ 0: sw_KH141_GREEN_hlcheck;
+ default: sw_KH141_frontflip_GREEN_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH141_GREEN_gfx_frontback_revcheck_posback, position_in_consist_from_end){
  0: sw_KH141_GREEN_gfx_frontback_flipcheck_posback;
- default: spriteset_KH141_rev_GREEN;
+ default: sw_KH141_rev_GREEN_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH141_GREEN_gfx_frontback_revcheck_posfront, position_in_consist){
  0: sw_KH141_GREEN_gfx_frontback_flipcheck_posfront;
@@ -88,16 +170,16 @@ switch(FEAT_TRAINS, SELF, sw_KH141_GREEN_gfx_frontback_revcheck_posfront, positi
 }
 //KH141 JRH
 switch(FEAT_TRAINS, SELF, sw_KH141_JRH_gfx_frontback_flipcheck_posback, vehicle_is_flipped){
- 0: spriteset_KH142_revflip_JRH;
- default: spriteset_KH142_rev_JRH;
+ 0: sw_KH142_revflip_JRH_hlcheck;
+ default: sw_KH142_rev_JRH_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH141_JRH_gfx_frontback_flipcheck_posfront, vehicle_is_flipped){
- 0: spriteset_KH141_JRH;
- default: spriteset_KH141_frontflip_JRH;
+ 0: sw_KH141_JRH_hlcheck;
+ default: sw_KH141_frontflip_JRH_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH141_JRH_gfx_frontback_revcheck_posback, position_in_consist_from_end){
  0: sw_KH141_JRH_gfx_frontback_flipcheck_posback;
- default: spriteset_KH141_rev_JRH;
+ default: sw_KH141_rev_JRH_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH141_JRH_gfx_frontback_revcheck_posfront, position_in_consist){
  0: sw_KH141_JRH_gfx_frontback_flipcheck_posfront;
@@ -105,16 +187,16 @@ switch(FEAT_TRAINS, SELF, sw_KH141_JRH_gfx_frontback_revcheck_posfront, position
 }
 //KH143 JRH
 switch(FEAT_TRAINS, SELF, sw_KH143_JRH_gfx_frontback_flipcheck_posback, vehicle_is_flipped){
- 0: spriteset_KH143_revflip_JRH;
- default: spriteset_KH143_rev_JRH;
+ 0: sw_KH143_revflip_JRH_hlcheck;
+ default: sw_KH143_rev_JRH_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH143_JRH_gfx_frontback_flipcheck_posfront, vehicle_is_flipped){
- 0: spriteset_KH143_JRH;
- default: spriteset_KH143_frontflip_JRH;
+ 0: sw_KH143_JRH_hlcheck;
+ default: sw_KH143_frontflip_JRH_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH143_JRH_gfx_frontback_revcheck_posback, position_in_consist_from_end){
  0: sw_KH143_JRH_gfx_frontback_flipcheck_posback;
- default: spriteset_KH143_rev_JRH;
+ default: sw_KH143_rev_JRH_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH143_JRH_gfx_frontback_revcheck_posfront, position_in_consist){
  0: sw_KH143_JRH_gfx_frontback_flipcheck_posfront;

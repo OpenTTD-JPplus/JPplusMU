@@ -45,6 +45,27 @@ alternative_sprites(spriteset_80_mid_panto_kansai,               ZOOM_LEVEL_NORM
 
 alternative_sprites(spriteset_80_back_panto_kansai,                    ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JNR/emu80/80_kansai-cabpantographs.png")             {tmpl_std_rev(0, 25)}
 
+spriteset (spriteset_80_redlights_front_1,           "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_80_redlights_front_1,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/emu80/80.png") {tmpl_std_rev(0, 25)}
+spriteset (spriteset_80_redlights_back_1,            "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_80_redlights_back_1,   ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/emu80/80.png") {tmpl_std(0, 0)}
+spriteset (spriteset_80_redlights_back_panto1,       "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_80_redlights_back_panto1, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/emu80/80-cabpantographs.png") {tmpl_std(0, 0)}
+spriteset (spriteset_80_redlights_front_2,           "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_80_redlights_front_2,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/emu80/80.png") {tmpl_std_rev(0, 150)}
+spriteset (spriteset_80_redlights_back_2,            "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_80_redlights_back_2,   ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/emu80/80.png") {tmpl_std(0, 125)}
+spriteset (spriteset_80_redlights_back_panto2,       "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_80_redlights_back_panto2, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/emu80/80-cabpantographs.png") {tmpl_std(0, 50)}
+spriteset (spriteset_80_redlights_front_3,           "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_80_redlights_front_3,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/emu80/80.png") {tmpl_std_rev(0, 200)}
+spriteset (spriteset_80_redlights_front_kansai,      "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_80_redlights_front_kansai, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/emu80/80_kansai.png") {tmpl_std_rev(0, 25)}
+spriteset (spriteset_80_redlights_back_kansai,       "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_80_redlights_back_kansai, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/emu80/80_kansai.png") {tmpl_std(0, 0)}
+spriteset (spriteset_80_redlights_back_panto_kansai, "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_80_redlights_back_panto_kansai, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/emu80/80_kansai-cabpantographs.png") {tmpl_std(0, 0)}
+
 /*---END OF SECTION---*/
 
 /*---GFX: Pantograph Positions---*/
@@ -99,54 +120,97 @@ switch(FEAT_TRAINS,SELF, sw_80_gfx_kansai_pantograph_pos, num_vehs_in_vehid_chai
 }
 /*---END OF SECTION---*/
 
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_80_gfx_headlightcheck_front_1, train_is_driving_backwards) {
+  1: spriteset_80_redlights_front_1;
+  default: spriteset_80_front_1;
+}
+switch(FEAT_TRAINS, PARENT, sw_80_gfx_headlightcheck_back_1, train_is_driving_backwards) {
+  1: spriteset_80_redlights_back_1;
+  default: spriteset_80_back_1;
+}
+switch(FEAT_TRAINS, PARENT, sw_80_gfx_headlightcheck_back_panto_1, train_is_driving_backwards) {
+  1: spriteset_80_redlights_back_panto1;
+  default: spriteset_80_back_panto1;
+}
+switch(FEAT_TRAINS, PARENT, sw_80_gfx_headlightcheck_front_2, train_is_driving_backwards) {
+  1: spriteset_80_redlights_front_2;
+  default: spriteset_80_front_2;
+}
+switch(FEAT_TRAINS, PARENT, sw_80_gfx_headlightcheck_back_2, train_is_driving_backwards) {
+  1: spriteset_80_redlights_back_2;
+  default: spriteset_80_back_2;
+}
+switch(FEAT_TRAINS, PARENT, sw_80_gfx_headlightcheck_back_panto_2, train_is_driving_backwards) {
+  1: spriteset_80_redlights_back_panto2;
+  default: spriteset_80_back_panto2;
+}
+switch(FEAT_TRAINS, PARENT, sw_80_gfx_headlightcheck_front_3, train_is_driving_backwards) {
+  1: spriteset_80_redlights_front_3;
+  default: spriteset_80_front_3;
+}
+switch(FEAT_TRAINS, PARENT, sw_80_gfx_headlightcheck_front_kansai, train_is_driving_backwards) {
+  1: spriteset_80_redlights_front_kansai;
+  default: spriteset_80_front_kansai;
+}
+switch(FEAT_TRAINS, PARENT, sw_80_gfx_headlightcheck_back_kansai, train_is_driving_backwards) {
+  1: spriteset_80_redlights_back_kansai;
+  default: spriteset_80_back_kansai;
+}
+switch(FEAT_TRAINS, PARENT, sw_80_gfx_headlightcheck_back_panto_kansai, train_is_driving_backwards) {
+  1: spriteset_80_redlights_back_panto_kansai;
+  default: spriteset_80_back_panto_kansai;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //80 series 86-1 front
 switch(FEAT_TRAINS, SELF, sw_80_gfx_861_pantocheck, position_in_vehid_chain){
- 0: spriteset_80_back_1;
- default: spriteset_80_back_panto1;
+ 0: sw_80_gfx_headlightcheck_back_1;
+ default: sw_80_gfx_headlightcheck_back_panto_1;
 }
 switch(FEAT_TRAINS, SELF, sw_80_gfx_861_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_80_front_1;
+ 0: sw_80_gfx_headlightcheck_front_1;
  default: sw_80_gfx_861_pantocheck;
 }
 
 //80 series 86-2 front
 switch(FEAT_TRAINS, SELF, sw_80_gfx_862_pantocheck, position_in_vehid_chain){
- 0: spriteset_80_back_2;
- default: spriteset_80_back_panto2;
+ 0: sw_80_gfx_headlightcheck_back_2;
+ default: sw_80_gfx_headlightcheck_back_panto_2;
 }
 switch(FEAT_TRAINS, SELF, sw_80_gfx_862_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_80_front_2;
+ 0: sw_80_gfx_headlightcheck_front_2;
  default: sw_80_gfx_862_pantocheck;
 }
 
 //80 series 85 front with 86 type kansai
 switch(FEAT_TRAINS, SELF, sw_80_gfx_85_pantocheck, position_in_vehid_chain){
- 0: spriteset_80_back_2;
- default: spriteset_80_back_panto2;
+ 0: sw_80_gfx_headlightcheck_back_2;
+ default: sw_80_gfx_headlightcheck_back_panto_2;
 }
 switch(FEAT_TRAINS, SELF, sw_80_gfx_85_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_80_front_3;
+ 0: sw_80_gfx_headlightcheck_front_3;
  default: sw_80_gfx_85_pantocheck;
 }
 
 //80 series 85 front with 86 type initial
 switch(FEAT_TRAINS, SELF, sw_80_gfx_852_pantocheck, position_in_vehid_chain){
- 0: spriteset_80_back_1;
- default: spriteset_80_back_panto1;
+ 0: sw_80_gfx_headlightcheck_back_1;
+ default: sw_80_gfx_headlightcheck_back_panto_1;
 }
 switch(FEAT_TRAINS, SELF, sw_80_gfx_852_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_80_front_3;
+ 0: sw_80_gfx_headlightcheck_front_3;
  default: sw_80_gfx_852_pantocheck;
 }
 
 //80 series kansai 86-2 front
 switch(FEAT_TRAINS, SELF, sw_80_gfx_862_kansai_pantocheck, position_in_vehid_chain){
- 0: spriteset_80_back_kansai;
- default: spriteset_80_back_panto_kansai;
+ 0: sw_80_gfx_headlightcheck_back_kansai;
+ default: sw_80_gfx_headlightcheck_back_panto_kansai;
 }
 switch(FEAT_TRAINS, SELF, sw_80_gfx_862_kansai_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_80_front_kansai;
+ 0: sw_80_gfx_headlightcheck_front_kansai;
  default: sw_80_gfx_862_kansai_pantocheck;
 }
 /*---END OF SECTION---*/

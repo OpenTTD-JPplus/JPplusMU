@@ -25,12 +25,23 @@ switch(FEAT_TRAINS, SELF, sw_21156_gfx_year_back_pantograph, current_year){
 }
 /*---END OF SECTION---*/
 
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_21156_gfx_headlightcheck_front, train_is_driving_backwards) {
+  1: sw_21156_gfx_year_back_pantograph;
+  default: spriteset_21156_front;
+}
+switch(FEAT_TRAINS, PARENT, sw_21156_gfx_headlightcheck_back, train_is_driving_backwards) {
+  1: spriteset_21156_front;
+  default: sw_21156_gfx_year_back_pantograph;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 
 //211-56 Tokai
 switch(FEAT_TRAINS, SELF, sw_21156_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_21156_front;
- default: sw_21156_gfx_year_back_pantograph;
+ 0: sw_21156_gfx_headlightcheck_front;
+ default: sw_21156_gfx_headlightcheck_back;
 }
 /*---END OF SECTION---*/
 

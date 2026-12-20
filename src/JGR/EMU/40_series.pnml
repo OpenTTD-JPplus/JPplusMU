@@ -53,6 +53,35 @@ alternative_sprites(spriteset_EMU40_ube_mid,           ZOOM_LEVEL_NORMAL, BIT_DE
 spriteset (spriteset_EMU40_ube_mid_panto,    	      	    "gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 alternative_sprites(spriteset_EMU40_ube_mid_panto,           ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JGR/emu40/ube_onoda/mucar_p.png")           {tmpl_std_rev(0, 0)}
 
+//40 series Redlights
+spriteset (spriteset_EMU40_redlights_std_mufront,      "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_EMU40_redlights_std_muback,       "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_EMU40_redlights_std_mufront,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JGR/emu40/standard/basic_cab.png")       {tmpl_std(0, 25)}
+spriteset (spriteset_EMU40_redlights_std_mufront_flip,      "gfx/OTHER/mucar.png") { tmpl_std_rev(0, 0) }
+alternative_sprites(spriteset_EMU40_redlights_std_mufront_flip,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JGR/emu40/standard/basic_cab.png")       {tmpl_std_rev(0, 25)}
+alternative_sprites(spriteset_EMU40_redlights_std_muback,       ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JGR/emu40/standard/basic_cab_p.png")     {tmpl_std(0, 0)}
+
+spriteset (spriteset_EMU40_redlights_std_gable_mufront, "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_EMU40_redlights_std_gable_muback,  "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_EMU40_redlights_std_gable_mufront, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JGR/emu40/standard/gable_cab.png")     {tmpl_std(0, 25)}
+spriteset (spriteset_EMU40_redlights_std_gable_mufront_flip, "gfx/OTHER/mucar.png") { tmpl_std_rev(0, 0) }
+alternative_sprites(spriteset_EMU40_redlights_std_gable_mufront_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JGR/emu40/standard/gable_cab.png")     {tmpl_std_rev(0, 25)}
+alternative_sprites(spriteset_EMU40_redlights_std_gable_muback,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JGR/emu40/standard/gable_cab_p.png")   {tmpl_std(0, 0)}
+
+spriteset (spriteset_EMU40_redlights_ube_mufront,      "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_EMU40_redlights_ube_muback,       "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_EMU40_redlights_ube_mufront,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JGR/emu40/ube_onoda/basic_cab.png")     {tmpl_std(0, 25)}
+spriteset (spriteset_EMU40_redlights_ube_mufront_flip,      "gfx/OTHER/mucar.png") { tmpl_std_rev(0, 0) }
+alternative_sprites(spriteset_EMU40_redlights_ube_mufront_flip,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JGR/emu40/ube_onoda/basic_cab.png")     {tmpl_std_rev(0, 25)}
+alternative_sprites(spriteset_EMU40_redlights_ube_muback,       ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JGR/emu40/ube_onoda/basic_cab_p.png")   {tmpl_std(0, 0)}
+
+spriteset (spriteset_EMU40_redlights_ube_gable_mufront, "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_EMU40_redlights_ube_gable_muback,  "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_EMU40_redlights_ube_gable_mufront, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JGR/emu40/ube_onoda/gable_cab.png")   {tmpl_std(0, 25)}
+spriteset (spriteset_EMU40_redlights_ube_gable_mufront_flip, "gfx/OTHER/mucar.png") { tmpl_std_rev(0, 0) }
+alternative_sprites(spriteset_EMU40_redlights_ube_gable_mufront_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JGR/emu40/ube_onoda/gable_cab.png")   {tmpl_std_rev(0, 25)}
+alternative_sprites(spriteset_EMU40_redlights_ube_gable_muback,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JGR/emu40/ube_onoda/gable_cab_p.png") {tmpl_std(0, 0)}
+
 /*---END OF SECTION---*/
 
 /*---GFX: Pantograph Positions---*/
@@ -66,33 +95,68 @@ switch(FEAT_TRAINS,SELF, sw_EMU40_gfx_ube_pantograph_pos, position_in_vehid_chai
 }
 /*---END OF SECTION---*/
 
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_EMU40_gfx_headlightcheck_std_front, train_is_driving_backwards) {
+  1: spriteset_EMU40_redlights_std_mufront_flip;
+  default: spriteset_EMU40_std_mufront;
+}
+switch(FEAT_TRAINS, PARENT, sw_EMU40_gfx_headlightcheck_std_back, train_is_driving_backwards) {
+  1: spriteset_EMU40_redlights_std_muback;
+  default: spriteset_EMU40_std_muback;
+}
+switch(FEAT_TRAINS, PARENT, sw_EMU40_gfx_headlightcheck_std_gable_front, train_is_driving_backwards) {
+  1: spriteset_EMU40_redlights_std_gable_mufront_flip;
+  default: spriteset_EMU40_std_gable_mufront;
+}
+switch(FEAT_TRAINS, PARENT, sw_EMU40_gfx_headlightcheck_std_gable_back, train_is_driving_backwards) {
+  1: spriteset_EMU40_redlights_std_gable_muback;
+  default: spriteset_EMU40_std_gable_muback;
+}
+switch(FEAT_TRAINS, PARENT, sw_EMU40_gfx_headlightcheck_ube_front, train_is_driving_backwards) {
+  1: spriteset_EMU40_redlights_ube_mufront_flip;
+  default: spriteset_EMU40_ube_mufront;
+}
+switch(FEAT_TRAINS, PARENT, sw_EMU40_gfx_headlightcheck_ube_back, train_is_driving_backwards) {
+  1: spriteset_EMU40_redlights_ube_muback;
+  default: spriteset_EMU40_ube_muback;
+}
+switch(FEAT_TRAINS, PARENT, sw_EMU40_gfx_headlightcheck_ube_gable_front, train_is_driving_backwards) {
+  1: spriteset_EMU40_redlights_ube_gable_mufront_flip;
+  default: spriteset_EMU40_ube_gable_mufront;
+}
+switch(FEAT_TRAINS, PARENT, sw_EMU40_gfx_headlightcheck_ube_gable_back, train_is_driving_backwards) {
+  1: spriteset_EMU40_redlights_ube_gable_muback;
+  default: spriteset_EMU40_ube_gable_muback;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 
 //standard normal type
 switch(FEAT_TRAINS, SELF, sw_EMU40_gfx_std_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_EMU40_std_mufront;
- default: spriteset_EMU40_std_muback;
+ 0: sw_EMU40_gfx_headlightcheck_std_front;
+ default: sw_EMU40_gfx_headlightcheck_std_back;
 }
 //single ver
 
 //standard gable type
 switch(FEAT_TRAINS, SELF, sw_EMU40_gfx_std_gable_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_EMU40_std_gable_mufront;
- default: spriteset_EMU40_std_gable_muback;
+ 0: sw_EMU40_gfx_headlightcheck_std_gable_front;
+ default: sw_EMU40_gfx_headlightcheck_std_gable_back;
 }
 //single ver
 
 //ube normal type
 switch(FEAT_TRAINS, SELF, sw_EMU40_gfx_ube_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_EMU40_ube_mufront;
- default: spriteset_EMU40_ube_muback;
+ 0: sw_EMU40_gfx_headlightcheck_ube_front;
+ default: sw_EMU40_gfx_headlightcheck_ube_back;
 }
 //single ver
 
 //ube gable type
 switch(FEAT_TRAINS, SELF, sw_EMU40_gfx_ube_gable_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_EMU40_ube_gable_mufront;
- default: spriteset_EMU40_ube_gable_muback;
+ 0: sw_EMU40_gfx_headlightcheck_ube_gable_front;
+ default: sw_EMU40_gfx_headlightcheck_ube_gable_back;
 }
 //single ver
 

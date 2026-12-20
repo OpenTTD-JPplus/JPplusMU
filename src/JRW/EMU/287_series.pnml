@@ -1,0 +1,216 @@
+/*---287 SPRITESHEETS BLOCK---*/
+
+/*-Purchase Sprites-*/
+spriteset (spriteset_287_purchase,     "gfx/JRW/emu281/purchase.png")     { tmpl_purchase(0, 0) }
+alternative_sprites (spriteset_287_purchase,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,      "gfx/JRW/emu287/purchase_32bpp.png")     { tmpl_purchase_dh_32bpp(0, 0) }
+
+/*-Livery: red-*/
+spriteset (spriteset_287_front_red,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
+alternative_sprites (spriteset_287_front_red,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu287/287_red.png")     { tmpl_std(0, 0) }
+
+spriteset (spriteset_287_redlights_front_red,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
+alternative_sprites (spriteset_287_redlights_front_red,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu287/287_red.png")     { tmpl_std(0, 25) }
+
+spriteset (spriteset_287_back_panto_red,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
+alternative_sprites (spriteset_287_back_panto_red,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu287/287_red.png")     { tmpl_std(0, 75) }
+
+spriteset (spriteset_287_redlights_back_panto_red,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
+alternative_sprites (spriteset_287_redlights_back_panto_red,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu287/287_red.png")     { tmpl_std(0, 50) }
+
+spriteset (spriteset_287_mid_red,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
+alternative_sprites (spriteset_287_mid_red,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu287/287_red.png")     { tmpl_std(0, 125) }
+
+spriteset (spriteset_287_mid_panto_red,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
+alternative_sprites (spriteset_287_mid_panto_red,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu287/287_red.png")     { tmpl_std(0, 100) }
+
+/*-Livery: blue-*/
+spriteset (spriteset_287_front_blue,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
+alternative_sprites (spriteset_287_front_blue,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu287/287_blue.png")     { tmpl_std(0, 0) }
+
+spriteset (spriteset_287_redlights_front_blue,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
+alternative_sprites (spriteset_287_redlights_front_blue,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu287/287_blue.png")     { tmpl_std(0, 25) }
+
+spriteset (spriteset_287_back_panto_blue,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
+alternative_sprites (spriteset_287_back_panto_blue,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu287/287_blue.png")     { tmpl_std(0, 75) }
+
+spriteset (spriteset_287_redlights_back_panto_blue,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
+alternative_sprites (spriteset_287_redlights_back_panto_blue,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu287/287_blue.png")     { tmpl_std(0, 50) }
+
+spriteset (spriteset_287_mid_blue,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
+alternative_sprites (spriteset_287_mid_blue,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu287/287_blue.png")     { tmpl_std(0, 125) }
+
+spriteset (spriteset_287_mid_panto_blue,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
+alternative_sprites (spriteset_287_mid_panto_blue,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu287/287_blue.png")     { tmpl_std(0, 100) }
+
+/*---END OF SECTION---*/
+
+/*---CONSIST SWITCH BLOCK---*/
+//Middle cars: 3-car = plain; 4-car = 1st middle car has pantograph; 5/6-car = 2nd; longer = repeats every 6 cars
+switch(FEAT_TRAINS, SELF, sw_287_gfx_pantograph_pos_red_sw1, position_in_vehid_chain){
+  default: spriteset_287_mid_red;
+}
+switch(FEAT_TRAINS, SELF, sw_287_gfx_pantograph_pos_red_sw2, position_in_vehid_chain){
+  0: spriteset_287_mid_panto_red;
+  default: spriteset_287_mid_red;
+}
+switch(FEAT_TRAINS, SELF, sw_287_gfx_pantograph_pos_red_sw3, position_in_vehid_chain){
+  1: spriteset_287_mid_panto_red;
+  default: spriteset_287_mid_red;
+}
+switch(FEAT_TRAINS, SELF, sw_287_gfx_pantograph_pos_red_sw4, position_in_vehid_chain%6){
+  1: spriteset_287_mid_panto_red;
+  4: spriteset_287_mid_panto_red;
+  default: spriteset_287_mid_red;
+}
+switch(FEAT_TRAINS, SELF, sw_287_gfx_pantograph_pos_red, num_vehs_in_vehid_chain){
+  0..1: sw_287_gfx_pantograph_pos_red_sw1;
+  2: sw_287_gfx_pantograph_pos_red_sw2;
+  3..4: sw_287_gfx_pantograph_pos_red_sw3;
+  default: sw_287_gfx_pantograph_pos_red_sw4;
+}
+
+switch(FEAT_TRAINS, SELF, sw_287_gfx_pantograph_pos_blue_sw1, position_in_vehid_chain){
+  default: spriteset_287_mid_blue;
+}
+switch(FEAT_TRAINS, SELF, sw_287_gfx_pantograph_pos_blue_sw2, position_in_vehid_chain){
+  0: spriteset_287_mid_panto_blue;
+  default: spriteset_287_mid_blue;
+}
+switch(FEAT_TRAINS, SELF, sw_287_gfx_pantograph_pos_blue_sw3, position_in_vehid_chain){
+  1: spriteset_287_mid_panto_blue;
+  default: spriteset_287_mid_blue;
+}
+switch(FEAT_TRAINS, SELF, sw_287_gfx_pantograph_pos_blue_sw4, position_in_vehid_chain%6){
+  1: spriteset_287_mid_panto_blue;
+  4: spriteset_287_mid_panto_blue;
+  default: spriteset_287_mid_blue;
+}
+switch(FEAT_TRAINS, SELF, sw_287_gfx_pantograph_pos_blue, num_vehs_in_vehid_chain){
+  0..1: sw_287_gfx_pantograph_pos_blue_sw1;
+  2: sw_287_gfx_pantograph_pos_blue_sw2;
+  3..4: sw_287_gfx_pantograph_pos_blue_sw3;
+  default: sw_287_gfx_pantograph_pos_blue_sw4;
+}
+
+/*---END OF SECTION---*/
+
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_287_gfx_headlightcheck_front_red, train_is_driving_backwards) {
+  1: spriteset_287_redlights_front_red;
+  default: spriteset_287_front_red;
+}
+switch(FEAT_TRAINS, PARENT, sw_287_gfx_headlightcheck_back_panto_red, train_is_driving_backwards) {
+  1: spriteset_287_redlights_back_panto_red;
+  default: spriteset_287_back_panto_red;
+}
+switch(FEAT_TRAINS, SELF, sw_287_gfx_frontback_flipcheck_red, vehicle_is_flipped){
+  0: sw_287_gfx_headlightcheck_front_red;
+  default: sw_287_gfx_headlightcheck_back_panto_red;
+}
+
+switch(FEAT_TRAINS, PARENT, sw_287_gfx_headlightcheck_front_blue, train_is_driving_backwards) {
+  1: spriteset_287_redlights_front_blue;
+  default: spriteset_287_front_blue;
+}
+switch(FEAT_TRAINS, PARENT, sw_287_gfx_headlightcheck_back_panto_blue, train_is_driving_backwards) {
+  1: spriteset_287_redlights_back_panto_blue;
+  default: spriteset_287_back_panto_blue;
+}
+switch(FEAT_TRAINS, SELF, sw_287_gfx_frontback_flipcheck_blue, vehicle_is_flipped){
+  0: sw_287_gfx_headlightcheck_front_blue;
+  default: sw_287_gfx_headlightcheck_back_panto_blue;
+}
+
+/*---END OF SECTION---*/
+
+/*---LIVERY REFIT BLOCK---*/
+switch(FEAT_TRAINS, SELF, sw_287_gfx_mucar,  cargo_subtype) {
+  1: sw_287_gfx_pantograph_pos_blue;
+  default: sw_287_gfx_pantograph_pos_red;
+}
+switch(FEAT_TRAINS, SELF, sw_287_gfx_main,  cargo_subtype) {
+  1: sw_287_gfx_frontback_flipcheck_blue;
+  default: sw_287_gfx_frontback_flipcheck_red;
+}
+/*---END OF SECTION---*/
+
+/*---LIVERY MENU BLOCK---*/
+switch(FEAT_TRAINS, SELF, sw_287_subtypetext_mucar, cargo_subtype) {
+  1: string(JRW287_blue_LV);
+  0: string(JRW287_red_LV);
+}
+switch(FEAT_TRAINS, SELF, sw_287_subtypetext_main, cargo_subtype) {
+  1: string(JRW287_blue_LV);
+  0: string(JRW287_red_LV);
+}
+/*---END OF SECTION---*/
+
+/*---COUPLING BLOCK---*/
+switch(FEAT_TRAINS, SELF, sw_287_attach_vehid, [vehicle_type_id == emu_287 || vehicle_type_id == emu_281 || vehicle_type_id == emu_271 || vehicle_type_id == mu_car]) {
+  0: return string(MU_UNIQUE);
+}
+/*---END OF SECTION---*/
+
+/*---PROPERTY BLOCK---*/
+item(FEAT_TRAINS, emu_287) {
+    property {
+        name:                         string(JRW_287);
+        introduction_date:            date(2011, 03, 12);
+        model_life:                   2;
+        vehicle_life:                 40;
+        reliability_decay:            20;
+        cargo_capacity:               param_capacity_express;
+        loading_speed:                param_loading_2D;
+        cargo_age_period:             param_decay_express;
+
+        cost_factor:                  22;
+        running_cost_factor:          48;
+        speed:                        130 km/h;
+        track_type:                   TR_1067_DC;
+        power:                        1080 kW;
+        weight:                       42 ton;
+        climates_available:           ALL_CLIMATES;
+        ai_special_flag:              AI_FLAG_PASSENGER;
+        sprite_id:                    SPRITE_ID_NEW_TRAIN;
+        misc_flags:                   bitmask(TRAIN_FLAG_MU);
+        refittable_cargo_classes:     bitmask(CC_PASSENGERS);
+        non_refittable_cargo_classes: bitmask();
+        refit_cost:                   0;
+        dual_headed:                  1;
+        ai_engine_rank:               0;
+        running_cost_base:            RUNNING_COST_ELECTRIC;
+        engine_class:                 ENGINE_CLASS_ELECTRIC;
+        visual_effect_and_powered:    visual_effect_and_powered(VISUAL_EFFECT_ELECTRIC, 4, ENABLE_WAGON_POWER);
+        tractive_effort_coefficient:  0.2;
+        air_drag_coefficient:         0.06;
+        bitmask_vehicle_info:         0;
+        length: 8;
+    }
+    /*Graphics and Callbacks*/
+      graphics {
+        default:                      sw_287_gfx_main;
+        purchase:                     spriteset_287_purchase;
+        additional_text:
+        string(STR_TRAIN_DESC,
+        string(STR_NARROWGAUGE),
+        string(STR_DENKI, string(STR_DC_N, 1500)),
+        string(STR_LOAD_SPEED, string(STR_DOORS, 2)),
+        string(STR_USAGE, string(STR_USE_LTDEXPRESS)),
+        string(STR_OPERATOR,string(STR_JR,string(STR_JR_WEST))));
+
+        cargo_subtype_text:           sw_287_subtypetext_main;
+        purchase_cargo_capacity:      param_capacity_express - param_capacity_express;
+        can_attach_wagon:             sw_287_attach_vehid;
+    }
+    /*Multiple Unit Car*/
+      livery_override(mu_car){
+        default:                      sw_287_gfx_mucar;
+        cargo_capacity:               param_capacity_express;
+        loading_speed:                param_loading_2D;
+        cargo_age_period:             param_decay_express;
+        cargo_subtype_text:           sw_287_subtypetext_mucar;
+        power: 540;
+        weight: 36;
+      }
+}
+/*---END OF SECTION---*/

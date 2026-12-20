@@ -7,13 +7,28 @@ spriteset (spriteset_KH25_purchase,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,    
 spriteset (spriteset_KH25_front,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRC/dmuKH25/kh25-1-1_32bpp.png")     { tmpl_std(0, 0) }
 
 spriteset (spriteset_KH25_back,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRC/dmuKH25/kh25-1-1_32bpp.png")     { tmpl_std_rev(0, 25) }
+
+//KH25 Redlights
+spriteset (spriteset_KH25_redlights_front, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRC/dmuKH25/kh25-1-1_32bpp.png") { tmpl_std_rev(0, 25) }
+spriteset (spriteset_KH25_redlights_back,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRC/dmuKH25/kh25-1-1_32bpp.png") { tmpl_std(0, 0) }
+/*---END OF SECTION---*/
+
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_KH25_gfx_headlightcheck_front, train_is_driving_backwards) {
+  1: spriteset_KH25_redlights_front;
+  default: spriteset_KH25_front;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH25_gfx_headlightcheck_back, train_is_driving_backwards) {
+  1: spriteset_KH25_redlights_back;
+  default: spriteset_KH25_back;
+}
 /*---END OF SECTION---*/
 
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //KH25 JRC
 switch(FEAT_TRAINS, SELF, sw_KH25_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_KH25_front;
- default: spriteset_KH25_back;
+ 0: sw_KH25_gfx_headlightcheck_front;
+ default: sw_KH25_gfx_headlightcheck_back;
 }
 /*---END OF SECTION---*/
 

@@ -38,17 +38,51 @@ alternative_sprites(spriteset_KH85_mid_rev_JRC,           ZOOM_LEVEL_NORMAL, BIT
 
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //KH85 Cab JRC
+/*---DRIVING BACKWARDS HEADLIGHT CHECKS---*/
+switch(FEAT_TRAINS, PARENT, sw_KH85_JRC_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH85_rev_JRC;
+  default: spriteset_KH85_JRC;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH85_frontflip_JRC_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH85_revflip_JRC;
+  default: spriteset_KH85_frontflip_JRC;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH85_rev_JRC_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH85_JRC;
+  default: spriteset_KH85_rev_JRC;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH85_revflip_JRC_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH85_frontflip_JRC;
+  default: spriteset_KH85_revflip_JRC;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH85_widev_JRC_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH85_widev_rev_JRC;
+  default: spriteset_KH85_widev_JRC;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH85_widev_frontflip_JRC_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH85_widev_revflip_JRC;
+  default: spriteset_KH85_widev_frontflip_JRC;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH85_widev_rev_JRC_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH85_widev_JRC;
+  default: spriteset_KH85_widev_rev_JRC;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH85_widev_revflip_JRC_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH85_widev_frontflip_JRC;
+  default: spriteset_KH85_widev_revflip_JRC;
+}
+/*---END OF SECTION---*/
 switch(FEAT_TRAINS, SELF, sw_KH85_JRC_gfx_frontback_flipcheck_posback, vehicle_is_flipped){
- 0: spriteset_KH85_revflip_JRC;
- default: spriteset_KH85_rev_JRC;
+ 0: sw_KH85_revflip_JRC_hlcheck;
+ default: sw_KH85_rev_JRC_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH85_JRC_gfx_frontback_flipcheck_posfront, vehicle_is_flipped){
- 0: spriteset_KH85_JRC;
- default: spriteset_KH85_frontflip_JRC;
+ 0: sw_KH85_JRC_hlcheck;
+ default: sw_KH85_frontflip_JRC_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH85_JRC_gfx_frontback_revcheck_posback, position_in_consist_from_end){
  0: sw_KH85_JRC_gfx_frontback_flipcheck_posback;
- default: spriteset_KH85_rev_JRC;
+ default: sw_KH85_rev_JRC_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH85_JRC_gfx_frontback_revcheck_posfront, position_in_consist){
  0: sw_KH85_JRC_gfx_frontback_flipcheck_posfront;
@@ -56,16 +90,16 @@ switch(FEAT_TRAINS, SELF, sw_KH85_JRC_gfx_frontback_revcheck_posfront, position_
 }
 //KH85 Wideview Cab JRC
 switch(FEAT_TRAINS, SELF, sw_KH85_widev_JRC_gfx_frontback_flipcheck_posback, vehicle_is_flipped){
- 0: spriteset_KH85_widev_revflip_JRC;
- default: spriteset_KH85_widev_rev_JRC;
+ 0: sw_KH85_widev_revflip_JRC_hlcheck;
+ default: sw_KH85_widev_rev_JRC_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH85_widev_JRC_gfx_frontback_flipcheck_posfront, vehicle_is_flipped){
- 0: spriteset_KH85_widev_JRC;
- default: spriteset_KH85_widev_frontflip_JRC;
+ 0: sw_KH85_widev_JRC_hlcheck;
+ default: sw_KH85_widev_frontflip_JRC_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH85_widev_JRC_gfx_frontback_revcheck_posback, position_in_consist_from_end){
  0: sw_KH85_widev_JRC_gfx_frontback_flipcheck_posback;
- default: spriteset_KH85_widev_rev_JRC;
+ default: sw_KH85_widev_rev_JRC_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH85_widev_JRC_gfx_frontback_revcheck_posfront, position_in_consist){
  0: sw_KH85_widev_JRC_gfx_frontback_flipcheck_posfront;

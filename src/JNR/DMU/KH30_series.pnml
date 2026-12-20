@@ -8,6 +8,16 @@ alternative_sprites(spriteset_KH58_midgr_jnr,           ZOOM_LEVEL_NORMAL, BIT_D
 spriteset (spriteset_KH143_mid_jnr,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 alternative_sprites(spriteset_KH143_mid_jnr,           ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRH/dmuKH141/143_144_std.png")           {tmpl_std(0, 100)}
 
+/*---DRIVING BACKWARDS HEADLIGHT CHECKS---*/
+switch(FEAT_TRAINS, PARENT, sw_KH30_orangecream_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH30_orangecream_drvback;
+  default: spriteset_KH30_orangecream;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH30_orange_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH30_orange_drvback;
+  default: spriteset_KH30_orange;
+}
+/*---END OF SECTION---*/
 switch(FEAT_TRAINS, PARENT, sw_JNR_KH_startstop3, [STORE_TEMP(position_in_consist_from_end, 0x10F), var[0x61, 0, 0x0000FFFF, 0xC6]]){
   1000: return string(STR_STARTSTOP_JNRKH_MU);
 }
@@ -75,11 +85,15 @@ alternative_sprites(spriteset_KH30_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,
 spriteset (spriteset_KH30_orangecream,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH30_orangecream,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH30/KIHA30-1.png")           {tmpl_std(0, 1)}
+spriteset (spriteset_KH30_orangecream_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH30_orangecream_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH30/KIHA30-1.png")           {tmpl_std(0, 26)}
 
 //KH30 JNR Orange Vermillion
 spriteset (spriteset_KH30_orange,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH30_orange,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH30/KIHA30-2.png")           {tmpl_std(0, 1)}
+spriteset (spriteset_KH30_orange_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH30_orange_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH30/KIHA30-2.png")           {tmpl_std(0, 26)}
 
 /*---END OF SECTION---*/
 
@@ -90,8 +104,8 @@ alternative_sprites(spriteset_KH30_orange,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_
 /*---GFX: Livery Refitting Switches---*/
 //Main Switches
 switch(FEAT_TRAINS, SELF, sw_KH30_gfx_main, cargo_subtype) {
-  1: spriteset_KH30_orange;
-  0: spriteset_KH30_orangecream;
+  1: sw_KH30_orange_hlcheck;
+  0: sw_KH30_orangecream_hlcheck;
 }
 
 //Menu Switches

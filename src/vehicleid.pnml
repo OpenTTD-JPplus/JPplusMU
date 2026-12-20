@@ -96,6 +96,7 @@ item(FEAT_TRAINS, emu_63, 2063) {} //107emu 0x7E2
 item(FEAT_TRAINS, emu_6310, 2064) {} //107emu 0x7E2
 item(FEAT_TRAINS, emu_271, 2065) {} //107emu 0x7E2
 item(FEAT_TRAINS, emu_281, 2066) {} //107emu 0x7E2
+item(FEAT_TRAINS, emu_287, 2081) {} //107emu 0x7E2
 item(FEAT_TRAINS, emu_413, 2067) {} //107emu 0x7E2
 item(FEAT_TRAINS, emu_215, 2068) {} //107emu 0x7E2
 item(FEAT_TRAINS, emu_52, 2069) {} //107emu 0x7E2

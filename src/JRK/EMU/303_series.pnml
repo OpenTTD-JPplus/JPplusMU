@@ -18,6 +18,14 @@ spriteset (spriteset_303_back_panto,                     "gfx/OTHER/mucar.png") 
 
 alternative_sprites(spriteset_303_back_panto,                 ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRK/emu303/303-1-extra.png")             {tmpl_std_rev(0, 26)}
 
+//303 Redlights
+spriteset (spriteset_303_redlights_front,      "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_303_redlights_back,       "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_303_redlights_back_panto, "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_303_redlights_front,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRK/emu303/303-1-1.png")     {tmpl_std_rev(0, 26)}
+alternative_sprites(spriteset_303_redlights_back,       ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRK/emu303/303-1-1.png")     {tmpl_std(0, 1)}
+alternative_sprites(spriteset_303_redlights_back_panto, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRK/emu303/303-1-extra.png") {tmpl_std(0, 1)}
+
 /*---END OF SECTION---*/
 
 /*---GFX: Pantograph Positions---*/
@@ -28,14 +36,29 @@ switch(FEAT_TRAINS,SELF, sw_303_gfx_pantograph_pos, position_in_vehid_chain%6){
 }
 /*---END OF SECTION---*/
 
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_303_gfx_headlightcheck_front, train_is_driving_backwards) {
+  1: spriteset_303_redlights_front;
+  default: spriteset_303_front;
+}
+switch(FEAT_TRAINS, PARENT, sw_303_gfx_headlightcheck_back, train_is_driving_backwards) {
+  1: spriteset_303_redlights_back;
+  default: spriteset_303_back;
+}
+switch(FEAT_TRAINS, PARENT, sw_303_gfx_headlightcheck_back_panto, train_is_driving_backwards) {
+  1: spriteset_303_redlights_back_panto;
+  default: spriteset_303_back_panto;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //303 Standard
 switch(FEAT_TRAINS, SELF, sw_303_gfx_pantocheck, position_in_vehid_chain){
- 0: spriteset_303_back;
- default: spriteset_303_back_panto;
+ 0: sw_303_gfx_headlightcheck_back;
+ default: sw_303_gfx_headlightcheck_back_panto;
 }
 switch(FEAT_TRAINS, SELF, sw_303_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_303_front;
+ 0: sw_303_gfx_headlightcheck_front;
  default: sw_303_gfx_pantocheck;
 }
 /*---END OF SECTION---*/

@@ -7,6 +7,8 @@ alternative_sprites(spriteset_KH1000_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BP
 spriteset (spriteset_KH1000_inital,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH1000_inital,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRS/dmuKH1000/1000-1-1.png")           {tmpl_std(0, 1)}
+spriteset (spriteset_KH1000_inital_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH1000_inital_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRS/dmuKH1000/1000-1-1.png")           {tmpl_std_rev(0, 26)}
 
 /*---END OF SECTION---*/
 
@@ -16,8 +18,14 @@ alternative_sprites(spriteset_KH1000_inital,         ZOOM_LEVEL_NORMAL, BIT_DEPT
 
 /*---GFX: Livery Refitting Switches---*/
 //Main Switches
+/*---DRIVING BACKWARDS HEADLIGHT CHECKS---*/
+switch(FEAT_TRAINS, PARENT, sw_KH1000_inital_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH1000_inital_drvback;
+  default: spriteset_KH1000_inital;
+}
+/*---END OF SECTION---*/
 switch(FEAT_TRAINS, SELF, sw_KH1000_gfx_main, cargo_subtype) {
-  0: spriteset_KH1000_inital;
+  0: sw_KH1000_inital_hlcheck;
 }
 
 //Menu Switches

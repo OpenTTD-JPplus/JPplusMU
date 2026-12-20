@@ -39,6 +39,30 @@ alternative_sprites(spriteset_813_midtype_front_fuku,         ZOOM_LEVEL_NORMAL,
 alternative_sprites(spriteset_813_midtype_back_fuku,          ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRK/emu813/FukuhokuYutaka/813-4-2.png")        {tmpl_std_rev(0, 26)}
 alternative_sprites(spriteset_813_midtype_mid_fuku,           ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRK/emu813/FukuhokuYutaka/813-4-3.png")           {tmpl_std_rev(0, 1)}
 
+//813 Standard Redlights
+spriteset (spriteset_813_redlights_front,             "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_813_redlights_back,              "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_813_redlights_front,    ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRK/emu813/Standard/813-1-1.png")         {tmpl_std_rev(0, 26)}
+alternative_sprites(spriteset_813_redlights_back,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRK/emu813/Standard/813-1-2.png")          {tmpl_std(0, 1)}
+
+//813 Standard 2 Redlights
+spriteset (spriteset_813_redlights_midtype_front,     "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_813_redlights_midtype_back,      "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_813_redlights_midtype_front,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRK/emu813/Standard/813-2-1.png")    {tmpl_std_rev(0, 26)}
+alternative_sprites(spriteset_813_redlights_midtype_back,   ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRK/emu813/Standard/813-2-2.png")     {tmpl_std(0, 1)}
+
+//813 Fukuhoku Yutaka Redlights
+spriteset (spriteset_813_redlights_front_fuku,        "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_813_redlights_back_fuku,         "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_813_redlights_front_fuku,   ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRK/emu813/FukuhokuYutaka/813-3-1.png")  {tmpl_std_rev(0, 26)}
+alternative_sprites(spriteset_813_redlights_back_fuku,    ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRK/emu813/FukuhokuYutaka/813-3-2.png")  {tmpl_std(0, 1)}
+
+//813 Fukuhoku Yutaka 2 Redlights
+spriteset (spriteset_813_redlights_midtype_front_fuku,    "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_813_redlights_midtype_back_fuku,     "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_813_redlights_midtype_front_fuku,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRK/emu813/FukuhokuYutaka/813-4-1.png")  {tmpl_std_rev(0, 26)}
+alternative_sprites(spriteset_813_redlights_midtype_back_fuku,   ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRK/emu813/FukuhokuYutaka/813-4-2.png")  {tmpl_std(0, 1)}
+
 /*---END OF SECTION---*/
 
 /*---GFX: Pantograph Positions---*/
@@ -53,26 +77,61 @@ switch(FEAT_TRAINS,SELF, sw_813_gfx_pantograph_pos_fuku, position_in_vehid_chain
 }
 /*---END OF SECTION---*/
 
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_813_gfx_headlightcheck_front, train_is_driving_backwards) {
+  1: spriteset_813_redlights_front;
+  default: spriteset_813_front;
+}
+switch(FEAT_TRAINS, PARENT, sw_813_gfx_headlightcheck_back, train_is_driving_backwards) {
+  1: spriteset_813_redlights_back;
+  default: spriteset_813_back;
+}
+switch(FEAT_TRAINS, PARENT, sw_813_gfx_headlightcheck_midtype_front, train_is_driving_backwards) {
+  1: spriteset_813_redlights_midtype_front;
+  default: spriteset_813_midtype_front;
+}
+switch(FEAT_TRAINS, PARENT, sw_813_gfx_headlightcheck_midtype_back, train_is_driving_backwards) {
+  1: spriteset_813_redlights_midtype_back;
+  default: spriteset_813_midtype_back;
+}
+switch(FEAT_TRAINS, PARENT, sw_813_gfx_headlightcheck_front_fuku, train_is_driving_backwards) {
+  1: spriteset_813_redlights_front_fuku;
+  default: spriteset_813_front_fuku;
+}
+switch(FEAT_TRAINS, PARENT, sw_813_gfx_headlightcheck_back_fuku, train_is_driving_backwards) {
+  1: spriteset_813_redlights_back_fuku;
+  default: spriteset_813_back_fuku;
+}
+switch(FEAT_TRAINS, PARENT, sw_813_gfx_headlightcheck_midtype_front_fuku, train_is_driving_backwards) {
+  1: spriteset_813_redlights_midtype_front_fuku;
+  default: spriteset_813_midtype_front_fuku;
+}
+switch(FEAT_TRAINS, PARENT, sw_813_gfx_headlightcheck_midtype_back_fuku, train_is_driving_backwards) {
+  1: spriteset_813_redlights_midtype_back_fuku;
+  default: spriteset_813_midtype_back_fuku;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //813 Standard
 switch(FEAT_TRAINS, SELF, sw_813_std_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_813_front;
- default: spriteset_813_back;
+ 0: sw_813_gfx_headlightcheck_front;
+ default: sw_813_gfx_headlightcheck_back;
 }
 //813 Standard 2
 switch(FEAT_TRAINS, SELF, sw_813_std2_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_813_midtype_front;
- default: spriteset_813_midtype_back;
+ 0: sw_813_gfx_headlightcheck_midtype_front;
+ default: sw_813_gfx_headlightcheck_midtype_back;
 }
 //813 Fukuhoku Yutaka
 switch(FEAT_TRAINS, SELF, sw_813_fuku_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_813_front_fuku;
- default: spriteset_813_back_fuku;
+ 0: sw_813_gfx_headlightcheck_front_fuku;
+ default: sw_813_gfx_headlightcheck_back_fuku;
 }
 //813 Fukuhoku Yutaka 2
 switch(FEAT_TRAINS, SELF, sw_813_fuku2_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_813_midtype_front_fuku;
- default: spriteset_813_midtype_back_fuku;
+ 0: sw_813_gfx_headlightcheck_midtype_front_fuku;
+ default: sw_813_gfx_headlightcheck_midtype_back_fuku;
 }
 /*---END OF SECTION---*/
 

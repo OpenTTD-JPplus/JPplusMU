@@ -7,11 +7,15 @@ alternative_sprites(spriteset_KH33_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,
 spriteset (spriteset_KH33_inital,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH33_inital,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRW/dmuKH33/KIHA33-1.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH33_inital_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH33_inital_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRW/dmuKH33/KIHA33-1.png")           {tmpl_std(0, 25)}
 
 //KH33 JRW Orange Vermillion
 spriteset (spriteset_KH33_orange,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH33_orange,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRW/dmuKH33/KIHA33-2.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH33_orange_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH33_orange_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRW/dmuKH33/KIHA33-2.png")           {tmpl_std(0, 25)}
 
 /*---END OF SECTION---*/
 
@@ -21,9 +25,19 @@ alternative_sprites(spriteset_KH33_orange,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_
 
 /*---GFX: Livery Refitting Switches---*/
 //Main Switches
+/*---DRIVING BACKWARDS HEADLIGHT CHECKS---*/
+switch(FEAT_TRAINS, PARENT, sw_KH33_inital_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH33_inital_drvback;
+  default: spriteset_KH33_inital;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH33_orange_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH33_orange_drvback;
+  default: spriteset_KH33_orange;
+}
+/*---END OF SECTION---*/
 switch(FEAT_TRAINS, SELF, sw_KH33_gfx_main, cargo_subtype) {
-  1: spriteset_KH33_orange;
-  0: spriteset_KH33_inital;
+  1: sw_KH33_orange_hlcheck;
+  0: sw_KH33_inital_hlcheck;
 }
 
 //Menu Switches

@@ -10,12 +10,29 @@ spriteset(spriteset_7200_back,     "gfx/OTHER/mucar.png")      {tmpl_std(0, 0)}
 alternative_sprites(spriteset_7200_front,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRS/emu7200/7200-1-1.png")      {tmpl_std(0, 1)}
 alternative_sprites(spriteset_7200_back,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRS/emu7200/7200-1-2.png")      {tmpl_std_rev(0, 26)}
 
+//7200 Redlights
+spriteset (spriteset_7200_redlights_front, "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_7200_redlights_back,  "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_7200_redlights_front, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRS/emu7200/7200-1-1.png") {tmpl_std_rev(0, 26)}
+alternative_sprites(spriteset_7200_redlights_back,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRS/emu7200/7200-1-2.png") {tmpl_std(0, 1)}
+
+/*---END OF SECTION---*/
+
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_7200_gfx_headlightcheck_front, train_is_driving_backwards) {
+  1: spriteset_7200_redlights_front;
+  default: spriteset_7200_front;
+}
+switch(FEAT_TRAINS, PARENT, sw_7200_gfx_headlightcheck_back, train_is_driving_backwards) {
+  1: spriteset_7200_redlights_back;
+  default: spriteset_7200_back;
+}
 /*---END OF SECTION---*/
 
 /*---GFX: Front/Back Cab Car Switches---*/
 switch(FEAT_TRAINS, SELF, sw_7200_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_7200_front;
- default: spriteset_7200_back;
+ 0: sw_7200_gfx_headlightcheck_front;
+ default: sw_7200_gfx_headlightcheck_back;
 }
 /*---END OF SECTION---*/
 /*---GFX: Livery Refitting Switches---*/

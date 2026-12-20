@@ -6,10 +6,18 @@ alternative_sprites(spriteset_227_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, 
 spriteset(spriteset_227_front_0type,     "gfx/JRW/EMU227/227_0.png")      {tmpl_rpstd_rev(1, 92)}
 spriteset(spriteset_227_back_0type,     "gfx/JRW/EMU227/227_0.png")      {tmpl_rpstd_panto25_rev(1, 32)}
 spriteset(spriteset_227_mid_0type,     "gfx/JRW/EMU227/227_0.png")      {tmpl_rpstd(1, 62)}
+spriteset(spriteset_227_redlights_front_0type,     "gfx/JRW/EMU227/227_0.png")      {tmpl_rpstd_rev(1, 122)}
+spriteset(spriteset_227_redlights_back_0type,     "gfx/JRW/EMU227/227_0.png")      {tmpl_rpstd_panto25_rev(1, 2)}
 
 /*
 alternative_sprites(spriteset_227_front_0type,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/COMPANY_REF/emu227/LIVERY_REF/227-REF_LV-REF_CR.png")      {tmpl_std(1, 1)}
+
+spriteset(spriteset_227_redlights_front_0type,     "gfx/JRW/EMU227/227_0.png")      {tmpl_rpstd_rev(1, 122)}
+alternative_sprites(spriteset_227_redlights_front_0type,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/COMPANY_REF/emu227/LIVERY_REF/227-REF_LV-REF_CR.png")      {tmpl_std_rev(1, 26)}
 alternative_sprites(spriteset_227_back_0type,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/COMPANY_REF/emu227/LIVERY_REF/227-REF_LV-REF_CR.png")      {tmpl_std_rev(1, 26)}
+
+spriteset(spriteset_227_redlights_back_0type,     "gfx/JRW/EMU227/227_0.png")      {tmpl_rpstd_panto25_rev(1, 2)}
+alternative_sprites(spriteset_227_redlights_back_0type,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/COMPANY_REF/emu227/LIVERY_REF/227-REF_LV-REF_CR.png")      {tmpl_std_rev(1, 1)}
 alternative_sprites(spriteset_227_mid_0type,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/COMPANY_REF/emu227/LIVERY_REF/227-REF_LV-REF_CR.png")      {tmpl_std(1, 1)}
 
 */
@@ -17,10 +25,18 @@ alternative_sprites(spriteset_227_mid_0type,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32
 spriteset(spriteset_227_front_1000type,     "gfx/JRW/EMU227/227_1000.png")      {tmpl_rpstd_rev(1, 92)}
 spriteset(spriteset_227_back_1000type,     "gfx/JRW/EMU227/227_1000.png")      {tmpl_rpstd_panto25_rev(1, 32)}
 spriteset(spriteset_227_mid_1000type,     "gfx/JRW/EMU227/227_1000.png")      {tmpl_rpstd(1, 62)}
+spriteset(spriteset_227_redlights_front_1000type,     "gfx/JRW/EMU227/227_1000.png")      {tmpl_rpstd_rev(1, 122)}
+spriteset(spriteset_227_redlights_back_1000type,     "gfx/JRW/EMU227/227_1000.png")      {tmpl_rpstd_panto25_rev(1, 2)}
 
 /*
 alternative_sprites(spriteset_227_front_1000type,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/COMPANY_REF/emu227/LIVERY_REF/227-REF_LV-REF_CR.png")      {tmpl_std(1, 1)}
+
+spriteset(spriteset_227_redlights_front_1000type,     "gfx/JRW/EMU227/227_1000.png")      {tmpl_rpstd_rev(1, 122)}
+alternative_sprites(spriteset_227_redlights_front_1000type,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/COMPANY_REF/emu227/LIVERY_REF/227-REF_LV-REF_CR.png")      {tmpl_std_rev(1, 26)}
 alternative_sprites(spriteset_227_back_1000type,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/COMPANY_REF/emu227/LIVERY_REF/227-REF_LV-REF_CR.png")      {tmpl_std_rev(1, 26)}
+
+spriteset(spriteset_227_redlights_back_1000type,     "gfx/JRW/EMU227/227_1000.png")      {tmpl_rpstd_panto25_rev(1, 2)}
+alternative_sprites(spriteset_227_redlights_back_1000type,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/COMPANY_REF/emu227/LIVERY_REF/227-REF_LV-REF_CR.png")      {tmpl_std_rev(1, 1)}
 alternative_sprites(spriteset_227_mid_1000type,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/COMPANY_REF/emu227/LIVERY_REF/227-REF_LV-REF_CR.png")      {tmpl_std(1, 1)}
 
 */
@@ -40,21 +56,40 @@ switch(FEAT_TRAINS, SELF, sw_227_gfx_pantograph_pos_1000type, num_vehs_in_vehid_
   default : sw_227_gfx_pantograph_pos_1000type_sw1;
 }
 /*---END OF SECTION---*/
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_227_gfx_headlightcheck_front_0type, train_is_driving_backwards) {
+  1: spriteset_227_redlights_front_0type;
+  default: spriteset_227_front_0type;
+}
+switch(FEAT_TRAINS, PARENT, sw_227_gfx_headlightcheck_back_0type, train_is_driving_backwards) {
+  1: spriteset_227_redlights_back_0type;
+  default: spriteset_227_back_0type;
+}
+switch(FEAT_TRAINS, PARENT, sw_227_gfx_headlightcheck_front_1000type, train_is_driving_backwards) {
+  1: spriteset_227_redlights_front_1000type;
+  default: spriteset_227_front_1000type;
+}
+switch(FEAT_TRAINS, PARENT, sw_227_gfx_headlightcheck_back_1000type, train_is_driving_backwards) {
+  1: spriteset_227_redlights_back_1000type;
+  default: spriteset_227_back_1000type;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches---*/
 switch(FEAT_TRAINS, SELF, sw_227_gfx_pantocheck_0type, position_in_vehid_chain){
- 0: spriteset_227_back_0type;
-default: spriteset_227_back_0type;
+ 0: sw_227_gfx_headlightcheck_back_0type;
+default: sw_227_gfx_headlightcheck_back_0type;
 }
 switch(FEAT_TRAINS, SELF, sw_227_gfx_frontback_flipcheck_0type, vehicle_is_flipped){
- 0: spriteset_227_front_0type;
+ 0: sw_227_gfx_headlightcheck_front_0type;
  default: sw_227_gfx_pantocheck_0type;
 }
 switch(FEAT_TRAINS, SELF, sw_227_gfx_pantocheck_1000type, position_in_vehid_chain){
- 0: spriteset_227_back_1000type;
-default: spriteset_227_back_1000type;
+ 0: sw_227_gfx_headlightcheck_back_1000type;
+default: sw_227_gfx_headlightcheck_back_1000type;
 }
 switch(FEAT_TRAINS, SELF, sw_227_gfx_frontback_flipcheck_1000type, vehicle_is_flipped){
- 0: spriteset_227_front_1000type;
+ 0: sw_227_gfx_headlightcheck_front_1000type;
  default: sw_227_gfx_pantocheck_1000type;
 }
 /*---END OF SECTION---*/

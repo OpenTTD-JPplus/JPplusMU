@@ -47,6 +47,22 @@ spriteset(spriteset_KH80_mid_gr_new_kiha82,     "gfx/OTHER/mucar.png")      {tmp
 
 alternative_sprites(spriteset_KH80_mid_gr_new_kiha82,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/dmuKH80/KIHA82/KIHA82-1-4.png")      {tmpl_std(0, 1)}
 
+//KH80 kiha81 Redlights
+spriteset (spriteset_KH80_redlights_front_kiha81, "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_KH80_redlights_back_kiha81,  "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH80_redlights_front_kiha81, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/dmuKH80/KIHA81/KIHA81-1-1.png") {tmpl_std_rev(0, 26)}
+alternative_sprites(spriteset_KH80_redlights_back_kiha81,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/dmuKH80/KIHA81/KIHA81-1-1.png") {tmpl_std_rev(0, 1)}
+spriteset (spriteset_KH80_redlights_back_kiha81_flip,  "gfx/OTHER/mucar.png") { tmpl_std_rev(0, 0) }
+alternative_sprites(spriteset_KH80_redlights_back_kiha81_flip,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/dmuKH80/KIHA81/KIHA81-1-1.png") {tmpl_std(0, 1)}
+
+//KH80 kiha82 Redlights
+spriteset (spriteset_KH80_redlights_front_kiha82, "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_KH80_redlights_back_kiha82,  "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH80_redlights_front_kiha82, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/dmuKH80/KIHA82/KIHA82-1-1.png") {tmpl_std_rev(0, 26)}
+alternative_sprites(spriteset_KH80_redlights_back_kiha82,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/dmuKH80/KIHA82/KIHA82-1-1.png") {tmpl_std_rev(0, 1)}
+spriteset (spriteset_KH80_redlights_back_kiha82_flip,  "gfx/OTHER/mucar.png") { tmpl_std_rev(0, 0) }
+alternative_sprites(spriteset_KH80_redlights_back_kiha82_flip,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/dmuKH80/KIHA82/KIHA82-1-1.png") {tmpl_std(0, 1)}
+
 /*---END OF SECTION---*/
 
 /*---GFX: Override Spriteset Switches---*/
@@ -134,14 +150,33 @@ switch(FEAT_TRAINS, SELF, sw_KH80_gfx_pantograph_pos_kiha82, num_vehs_in_vehid_c
   default : sw_KH80_gfx_pantograph_pos_kiha82_sw6;
 }
 /*---END OF SECTION---*/
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_KH80_gfx_headlightcheck_front_kiha81, train_is_driving_backwards) {
+  1: spriteset_KH80_redlights_front_kiha81;
+  default: spriteset_KH80_front_kiha81;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH80_gfx_headlightcheck_back_kiha81, train_is_driving_backwards) {
+  1: spriteset_KH80_redlights_back_kiha81_flip;
+  default: spriteset_KH80_back_kiha81;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH80_gfx_headlightcheck_front_kiha82, train_is_driving_backwards) {
+  1: spriteset_KH80_redlights_front_kiha82;
+  default: spriteset_KH80_front_kiha82;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH80_gfx_headlightcheck_back_kiha82, train_is_driving_backwards) {
+  1: spriteset_KH80_redlights_back_kiha82_flip;
+  default: spriteset_KH80_back_kiha82;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches---*/
 switch(FEAT_TRAINS, SELF, sw_KH80_gfx_frontback_flipcheck_kiha81, vehicle_is_flipped){
- 0: spriteset_KH80_front_kiha81;
- default: spriteset_KH80_back_kiha81;
+ 0: sw_KH80_gfx_headlightcheck_front_kiha81;
+ default: sw_KH80_gfx_headlightcheck_back_kiha81;
 }
 switch(FEAT_TRAINS, SELF, sw_KH80_gfx_frontback_flipcheck_kiha82, vehicle_is_flipped){
- 0: spriteset_KH80_front_kiha82;
- default: spriteset_KH80_back_kiha82;
+ 0: sw_KH80_gfx_headlightcheck_front_kiha82;
+ default: sw_KH80_gfx_headlightcheck_back_kiha82;
 }
 /*---END OF SECTION---*/
 /*---GFX: Livery Refitting Switches---*/

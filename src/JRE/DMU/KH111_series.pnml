@@ -42,33 +42,100 @@ spriteset (spriteset_KH111_back_koumi,    	      	"gfx/OTHER/mucar.png")      	{
 alternative_sprites(spriteset_KH111_front_koumi,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKH111/kiha111_32bpp.png")           {tmpl_std(0, 200)}
 alternative_sprites(spriteset_KH111_back_koumi,          ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKH111/kiha111_32bpp.png")           {tmpl_std_rev(0, 225)}
 
+//KH111 Redlights
+spriteset (spriteset_KH111_redlights_front_green,    "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_KH111_redlights_back_green,     "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH111_redlights_front_green,   ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/dmuKH111/kiha111_32bpp.png")  {tmpl_std_rev(0, 25)}
+alternative_sprites(spriteset_KH111_redlights_back_green,    ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/dmuKH111/kiha111_32bpp.png")  {tmpl_std(0, 0)}
 
+spriteset (spriteset_KH111_redlights_front_hachiko,  "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_KH111_redlights_back_hachiko,   "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH111_redlights_front_hachiko, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/dmuKH111/kiha111_32bpp.png")  {tmpl_std_rev(0, 75)}
+alternative_sprites(spriteset_KH111_redlights_back_hachiko,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/dmuKH111/kiha111_32bpp.png")  {tmpl_std(0, 50)}
+
+spriteset (spriteset_KH111_redlights_front_rikuu,    "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_KH111_redlights_back_rikuu,     "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH111_redlights_front_rikuu,   ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/dmuKH111/kiha111_32bpp.png")  {tmpl_std_rev(0, 125)}
+alternative_sprites(spriteset_KH111_redlights_back_rikuu,    ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/dmuKH111/kiha111_32bpp.png")  {tmpl_std(0, 100)}
+
+spriteset (spriteset_KH111_redlights_front_akita,    "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_KH111_redlights_back_akita,     "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH111_redlights_front_akita,   ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/dmuKH111/kiha111_32bpp.png")  {tmpl_std_rev(0, 175)}
+alternative_sprites(spriteset_KH111_redlights_back_akita,    ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/dmuKH111/kiha111_32bpp.png")  {tmpl_std(0, 150)}
+
+spriteset (spriteset_KH111_redlights_front_koumi,    "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_KH111_redlights_back_koumi,     "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH111_redlights_front_koumi,   ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/dmuKH111/kiha111_32bpp.png")  {tmpl_std_rev(0, 225)}
+alternative_sprites(spriteset_KH111_redlights_back_koumi,    ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JRE/dmuKH111/kiha111_32bpp.png")  {tmpl_std(0, 200)}
+
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_KH111_gfx_headlightcheck_front_green, train_is_driving_backwards) {
+  1: spriteset_KH111_redlights_front_green;
+  default: spriteset_KH111_front_green;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH111_gfx_headlightcheck_back_green, train_is_driving_backwards) {
+  1: spriteset_KH111_redlights_back_green;
+  default: spriteset_KH111_back_green;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH111_gfx_headlightcheck_front_hachiko, train_is_driving_backwards) {
+  1: spriteset_KH111_redlights_front_hachiko;
+  default: spriteset_KH111_front_hachiko;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH111_gfx_headlightcheck_back_hachiko, train_is_driving_backwards) {
+  1: spriteset_KH111_redlights_back_hachiko;
+  default: spriteset_KH111_back_hachiko;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH111_gfx_headlightcheck_front_rikuu, train_is_driving_backwards) {
+  1: spriteset_KH111_redlights_front_rikuu;
+  default: spriteset_KH111_front_rikuu;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH111_gfx_headlightcheck_back_rikuu, train_is_driving_backwards) {
+  1: spriteset_KH111_redlights_back_rikuu;
+  default: spriteset_KH111_back_rikuu;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH111_gfx_headlightcheck_front_akita, train_is_driving_backwards) {
+  1: spriteset_KH111_redlights_front_akita;
+  default: spriteset_KH111_front_akita;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH111_gfx_headlightcheck_back_akita, train_is_driving_backwards) {
+  1: spriteset_KH111_redlights_back_akita;
+  default: spriteset_KH111_back_akita;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH111_gfx_headlightcheck_front_koumi, train_is_driving_backwards) {
+  1: spriteset_KH111_redlights_front_koumi;
+  default: spriteset_KH111_front_koumi;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH111_gfx_headlightcheck_back_koumi, train_is_driving_backwards) {
+  1: spriteset_KH111_redlights_back_koumi;
+  default: spriteset_KH111_back_koumi;
+}
+/*---END OF SECTION---*/
 
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //KH111 Green
 switch(FEAT_TRAINS, SELF, sw_KH111_green_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_KH111_front_green;
- default: spriteset_KH111_back_green;
+ 0: sw_KH111_gfx_headlightcheck_front_green;
+ default: sw_KH111_gfx_headlightcheck_back_green;
 }
 //KH111 Hachiko Line
 switch(FEAT_TRAINS, SELF, sw_KH111_hachiko_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_KH111_front_hachiko;
- default: spriteset_KH111_back_hachiko;
+ 0: sw_KH111_gfx_headlightcheck_front_hachiko;
+ default: sw_KH111_gfx_headlightcheck_back_hachiko;
 }
 //KH111 Rikuu Line
 switch(FEAT_TRAINS, SELF, sw_KH111_rikuu_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_KH111_front_rikuu;
- default: spriteset_KH111_back_rikuu;
+ 0: sw_KH111_gfx_headlightcheck_front_rikuu;
+ default: sw_KH111_gfx_headlightcheck_back_rikuu;
 }
 //KH111 Akita Relay
 switch(FEAT_TRAINS, SELF, sw_KH111_akita_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_KH111_front_akita;
- default: spriteset_KH111_back_akita;
+ 0: sw_KH111_gfx_headlightcheck_front_akita;
+ default: sw_KH111_gfx_headlightcheck_back_akita;
 }
 //KH111 Express Koumi Line Special
 switch(FEAT_TRAINS, SELF, sw_KH111_koumi_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_KH111_front_koumi;
- default: spriteset_KH111_back_koumi;
+ 0: sw_KH111_gfx_headlightcheck_front_koumi;
+ default: sw_KH111_gfx_headlightcheck_back_koumi;
 }
 /*---END OF SECTION---*/
 

@@ -64,25 +64,52 @@ switch(FEAT_TRAINS,SELF, sw_E217_gfx_pantograph_pos_tk, num_vehs_in_vehid_chain)
 }
 /*---END OF SECTION---*/
 
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_E217_gfx_headlightcheck_front_yk, train_is_driving_backwards) {
+  1: spriteset_E217_back_yk;
+  default: spriteset_E217_front_yk;
+}
+switch(FEAT_TRAINS, PARENT, sw_E217_gfx_headlightcheck_back_yk, train_is_driving_backwards) {
+  1: spriteset_E217_front_yk;
+  default: spriteset_E217_back_yk;
+}
+switch(FEAT_TRAINS, PARENT, sw_E217_gfx_headlightcheck_back_panto_yk, train_is_driving_backwards) {
+  1: spriteset_E217_front_yk;
+  default: spriteset_E217_backpan_yk;
+}
+switch(FEAT_TRAINS, PARENT, sw_E217_gfx_headlightcheck_front_tk, train_is_driving_backwards) {
+  1: spriteset_E217_back_tk;
+  default: spriteset_E217_front_tk;
+}
+switch(FEAT_TRAINS, PARENT, sw_E217_gfx_headlightcheck_back_tk, train_is_driving_backwards) {
+  1: spriteset_E217_front_tk;
+  default: spriteset_E217_back_tk;
+}
+switch(FEAT_TRAINS, PARENT, sw_E217_gfx_headlightcheck_back_panto_tk, train_is_driving_backwards) {
+  1: spriteset_E217_front_tk;
+  default: spriteset_E217_backpan_tk;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 
 //E217 Yokosuka
 switch(FEAT_TRAINS, SELF, sw_E217_gfx_pantocheck_yk, position_in_vehid_chain){
- 0: spriteset_E217_back_yk;
- default: spriteset_E217_backpan_yk;
+ 0: sw_E217_gfx_headlightcheck_back_yk;
+ default: sw_E217_gfx_headlightcheck_back_panto_yk;
 }
 switch(FEAT_TRAINS, SELF, sw_E217_gfx_frontback_flipcheck_yk, vehicle_is_flipped){
- 0: spriteset_E217_front_yk;
+ 0: sw_E217_gfx_headlightcheck_front_yk;
  default: sw_E217_gfx_pantocheck_yk;
 }
 
 //E217 Tokadio
 switch(FEAT_TRAINS, SELF, sw_E217_gfx_pantocheck_tk, position_in_vehid_chain){
- 0: spriteset_E217_back_tk;
- default: spriteset_E217_backpan_tk;
+ 0: sw_E217_gfx_headlightcheck_back_tk;
+ default: sw_E217_gfx_headlightcheck_back_panto_tk;
 }
 switch(FEAT_TRAINS, SELF, sw_E217_gfx_frontback_flipcheck_tk, vehicle_is_flipped){
- 0: spriteset_E217_front_tk;
+ 0: sw_E217_gfx_headlightcheck_front_tk;
  default: sw_E217_gfx_pantocheck_tk;
 }
 /*---END OF SECTION---*/

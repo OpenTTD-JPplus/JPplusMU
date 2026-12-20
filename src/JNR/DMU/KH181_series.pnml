@@ -42,17 +42,35 @@ alternative_sprites(spriteset_KH181_midgr_rev_JNR,           ZOOM_LEVEL_NORMAL, 
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 
 //KH181 JNR
+/*---DRIVING BACKWARDS HEADLIGHT CHECKS---*/
+switch(FEAT_TRAINS, PARENT, sw_KH181_JNR_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH181_rev_JNR;
+  default: spriteset_KH181_JNR;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH181_frontflip_JNR_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH181_revflip_JNR;
+  default: spriteset_KH181_frontflip_JNR;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH181_rev_JNR_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH181_JNR;
+  default: spriteset_KH181_rev_JNR;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH181_revflip_JNR_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH181_frontflip_JNR;
+  default: spriteset_KH181_revflip_JNR;
+}
+/*---END OF SECTION---*/
 switch(FEAT_TRAINS, SELF, sw_KH181_JNR_gfx_frontback_flipcheck_posback, vehicle_is_flipped){
- 0: spriteset_KH181_revflip_JNR;
- default: spriteset_KH181_rev_JNR;
+ 0: sw_KH181_revflip_JNR_hlcheck;
+ default: sw_KH181_rev_JNR_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH181_JNR_gfx_frontback_flipcheck_posfront, vehicle_is_flipped){
- 0: spriteset_KH181_JNR;
- default: spriteset_KH181_frontflip_JNR;
+ 0: sw_KH181_JNR_hlcheck;
+ default: sw_KH181_frontflip_JNR_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH181_JNR_gfx_frontback_revcheck_posback, position_in_consist_from_end){
  0: sw_KH181_JNR_gfx_frontback_flipcheck_posback;
- default: spriteset_KH181_rev_JNR;
+ default: sw_KH181_rev_JNR_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH181_JNR_gfx_frontback_revcheck_posfront, position_in_consist){
  0: sw_KH181_JNR_gfx_frontback_flipcheck_posfront;

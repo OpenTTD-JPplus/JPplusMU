@@ -8,7 +8,11 @@ spriteset (spriteset_203_purchase,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     
 /*-Livery: jnr203-*/
 spriteset (spriteset_203_front_jnr203,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu203/203.png")     { tmpl_std(0, 0) }
 
+spriteset (spriteset_203_redlights_front_jnr203,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu203/203.png")     { tmpl_std(0, 25) }
+
 spriteset (spriteset_203_back_jnr203,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu203/203.png")     { tmpl_std_rev(0, 25) }
+
+spriteset (spriteset_203_redlights_back_jnr203,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu203/203.png")     { tmpl_std(0, 0) }
 
 spriteset (spriteset_203_mid_jnr203,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu203/203.png")     { tmpl_std_rev(0, 51) }
 
@@ -16,6 +20,12 @@ spriteset (spriteset_203_mid_panto_jnr203,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32B
 
 spriteset (spriteset_203_back_panto_jnr203,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu203/203.png")     { tmpl_std_rev(0, 25) }
 
+spriteset (spriteset_203_redlights_back_panto_jnr203,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JNR/emu203/203.png")     { tmpl_std(0, 0) }
+
+/*---END OF SECTION---*/
+
+
+/*---OVERRIDE SPRITES SWITCH BLOCK---*/
 /*---END OF SECTION---*/
 
 /*---CONSIST SWITCH BLOCK---*/
@@ -25,15 +35,33 @@ switch(FEAT_TRAINS, SELF, sw_203_gfx_pantograph_pos_jnr203, position_in_vehid_ch
 }
 /*---END OF SECTION---*/
 
-/*---FRONT/BACK CAR SWITCH BLOCK---*/
-switch(FEAT_TRAINS, SELF, sw_203_gfx_pantocheck_jnr203, position_in_vehid_chain){
-  0: spriteset_203_back_jnr203;
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_203_gfx_headlightcheck_front_jnr203, train_is_driving_backwards) {
+  1: spriteset_203_back_jnr203;
+  default: spriteset_203_front_jnr203;
+}
+switch(FEAT_TRAINS, PARENT, sw_203_gfx_headlightcheck_back_jnr203, train_is_driving_backwards) {
+  1: spriteset_203_front_jnr203;
+  default: spriteset_203_back_jnr203;
+}
+switch(FEAT_TRAINS, PARENT, sw_203_gfx_headlightcheck_back_panto_jnr203, train_is_driving_backwards) {
+  1: spriteset_203_redlights_back_panto_jnr203;
   default: spriteset_203_back_panto_jnr203;
 }
+/*---END OF SECTION---*/
+
+/*---FRONT/BACK CAR SWITCH BLOCK---*/
+switch(FEAT_TRAINS, SELF, sw_203_gfx_pantocheck_jnr203, position_in_vehid_chain){
+  0: sw_203_gfx_headlightcheck_back_jnr203;
+  default: sw_203_gfx_headlightcheck_back_panto_jnr203;
+}
 switch(FEAT_TRAINS, SELF, sw_203_gfx_frontback_flipcheck_jnr203, vehicle_is_flipped){
-  0: spriteset_203_front_jnr203;
+  0: sw_203_gfx_headlightcheck_front_jnr203;
   default: sw_203_gfx_pantocheck_jnr203;
 }
+/*---END OF SECTION---*/
+
+/*---MID CAR SWITCH BLOCK---*/
 /*---END OF SECTION---*/
 
 /*---LIVERY REFIT BLOCK---*/
@@ -108,7 +136,6 @@ item(FEAT_TRAINS, emu_203) {
         // string(STR_LIVERIES, string(LV_VARIOUS)));
         
         //cargo_subtype_text:           sw_203_subtypetext_main;
-        purchase_cargo_capacity:      param_capacity_local - param_capacity_local;
         can_attach_wagon:             sw_203_attach_vehid;
         //start_stop:                   ;
     }

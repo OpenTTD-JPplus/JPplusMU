@@ -183,6 +183,7 @@ JRW_227:227系 {WHITE}(電車){BLACK}
 
 JRW_271:281系 {WHITE}(電車){BLACK}
 JRW_281:281系 {WHITE}(電車){BLACK}
+JRW_287:287系 {WHITE}(電車){BLACK}
 
 JRW_323:323系 {WHITE}(電車){BLACK}
 
@@ -553,6 +554,8 @@ JRW223_5500_LV : -5500 JR West Beige Livery
 JRW223_6000_LV : -6000 JR West Beige Livery
 JRW223_1000_LV : -1000 JR West Beige Livery
 JRW223_1000as_LV   : -1000 JR West A-SEAT/Beige Livery
+JRW287_red_LV : Red Livery
+JRW287_blue_LV : Blue Livery
 JRW223_2000_LV : -2000 JR West Beige Livery
 
 JRW221_SP_LV   : JR West Beige (Single Pantograph)

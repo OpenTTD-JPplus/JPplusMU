@@ -7,101 +7,205 @@ alternative_sprites(spriteset_KH40_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,
 spriteset (spriteset_KH40_orange,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH40_orange,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JNR.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH40_orange_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH40_orange_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JNR.png")           {tmpl_std(0, 25)}
 
 //KH40 akita (-500)
 spriteset (spriteset_KH40_500_akita,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH40_500_akita,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRE_AK.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH40_500_akita_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH40_500_akita_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRE_AK.png")           {tmpl_std(0, 25)}
 
 //KH40 suigun (-2000)  
 spriteset (spriteset_KH40_2000_suigun,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH40_2000_suigun,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRE_SU.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH40_2000_suigun_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH40_2000_suigun_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRE_SU.png")           {tmpl_std(0, 25)}
 
 //KH40 hiroshima (-2000) 
 spriteset (spriteset_KH40_2000_hiroshima,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH40_2000_hiroshima,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRW_HR.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH40_2000_hiroshima_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH40_2000_hiroshima_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRW_HR.png")           {tmpl_std(0, 25)}
 
 //KH40 takaoka (-2000)
 spriteset (spriteset_KH40_2000_takaoka,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH40_2000_takaoka,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRW_TK.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH40_2000_takaoka_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH40_2000_takaoka_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRW_TK.png")           {tmpl_std(0, 25)}
 
 //KH40 jrh old (-700/-100)
 spriteset (spriteset_KH40_jrhgreen,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH40_jrhgreen,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH40_jrhgreen_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH40_jrhgreen_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH.png")           {tmpl_std(0, 25)}
 
 //KH40 jrh new (-700)
 spriteset (spriteset_KH40_700_jrh,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH40_700_jrh,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_700.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH40_700_jrh_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH40_700_jrh_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_700.png")           {tmpl_std(0, 25)}
 
 spriteset (spriteset_KH40_700_jrh2015,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH40_700_jrh2015,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_700_2015.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH40_700_jrh2015_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH40_700_jrh2015_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_700_2015.png")           {tmpl_std(0, 25)}
 
 //KH40 jrh new (-1700)
 spriteset (spriteset_KH40_1700_jrh,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH40_1700_jrh,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_1700.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH40_1700_jrh_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH40_1700_jrh_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_1700.png")           {tmpl_std(0, 25)}
 
 spriteset (spriteset_KH40_1700_jrh2003,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH40_1700_jrh2003,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_1700_2003.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH40_1700_jrh2003_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH40_1700_jrh2003_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_1700_2003.png")           {tmpl_std(0, 25)}
 
 spriteset (spriteset_KH40_1700_jrh2015,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH40_1700_jrh2015,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_1700_2015.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH40_1700_jrh2015_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH40_1700_jrh2015_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_1700_2015.png")           {tmpl_std(0, 25)}
 
 //KH40 sassho (-400)
 spriteset (spriteset_KH40_400_sassho,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH40_400_sassho,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_SH.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH40_400_sassho_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH40_400_sassho_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_SH.png")           {tmpl_std(0, 25)}
 
 //KH40 hidaka (-350)
 spriteset (spriteset_KH40_350_hidaka,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH40_350_hidaka,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_HD.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH40_350_hidaka_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH40_350_hidaka_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_HD.png")           {tmpl_std(0, 25)}
 
 //KH40 jrh express (-400)
 spriteset (spriteset_KH40_400_jrhex,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH40_400_jrhex,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_EX.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH40_400_jrhex_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH40_400_jrhex_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_EX.png")           {tmpl_std(0, 25)}
 
 //KH40 jrh kiha22 revival (-1700)
 spriteset (spriteset_KH40_1700_jrh22,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH40_1700_jrh22,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_RV22.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH40_1700_jrh22_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH40_1700_jrh22_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_RV22.png")           {tmpl_std(0, 25)}
 
 //KH40 jrh orange revival (-1700)
 spriteset (spriteset_KH40_1700_jrhorange,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH40_1700_jrhorange,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_RV.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH40_1700_jrhorange_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH40_1700_jrhorange_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_RV.png")           {tmpl_std(0, 25)}
 
 spriteset (spriteset_KH40_1700_jrhorange2016,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH40_1700_jrhorange2016,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_RV_2016.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH40_1700_jrhorange2016_drvback,    	   	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH40_1700_jrhorange2016_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JNR/dmuKH40/JRH_RV_2016.png")           {tmpl_std(0, 25)}
 
 /*---END OF SECTION---*/
 
 /*---GFX: Year Variation Switches---*/
-switch(FEAT_TRAINS, SELF, sw_KH40_700_jrh, [build_year>2015 || date_of_last_service>date(2015,1,1)] ){
-  1: spriteset_KH40_700_jrh2015;
+/*---DRIVING BACKWARDS HEADLIGHT CHECKS---*/
+switch(FEAT_TRAINS, PARENT, sw_KH40_orange_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH40_orange_drvback;
+  default: spriteset_KH40_orange;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH40_500_akita_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH40_500_akita_drvback;
+  default: spriteset_KH40_500_akita;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH40_2000_suigun_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH40_2000_suigun_drvback;
+  default: spriteset_KH40_2000_suigun;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH40_2000_hiroshima_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH40_2000_hiroshima_drvback;
+  default: spriteset_KH40_2000_hiroshima;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH40_2000_takaoka_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH40_2000_takaoka_drvback;
+  default: spriteset_KH40_2000_takaoka;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH40_jrhgreen_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH40_jrhgreen_drvback;
+  default: spriteset_KH40_jrhgreen;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH40_700_jrh_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH40_700_jrh_drvback;
   default: spriteset_KH40_700_jrh;
 }
-switch(FEAT_TRAINS, SELF, sw_KH40_1700_jrh_2003, [build_year>2003 || date_of_last_service>date(2003,1,1)] ){
-  1: spriteset_KH40_1700_jrh2003;
+switch(FEAT_TRAINS, PARENT, sw_KH40_700_jrh2015_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH40_700_jrh2015_drvback;
+  default: spriteset_KH40_700_jrh2015;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH40_1700_jrh_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH40_1700_jrh_drvback;
   default: spriteset_KH40_1700_jrh;
 }
+switch(FEAT_TRAINS, PARENT, sw_KH40_1700_jrh2003_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH40_1700_jrh2003_drvback;
+  default: spriteset_KH40_1700_jrh2003;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH40_1700_jrh2015_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH40_1700_jrh2015_drvback;
+  default: spriteset_KH40_1700_jrh2015;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH40_400_sassho_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH40_400_sassho_drvback;
+  default: spriteset_KH40_400_sassho;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH40_350_hidaka_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH40_350_hidaka_drvback;
+  default: spriteset_KH40_350_hidaka;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH40_400_jrhex_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH40_400_jrhex_drvback;
+  default: spriteset_KH40_400_jrhex;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH40_1700_jrh22_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH40_1700_jrh22_drvback;
+  default: spriteset_KH40_1700_jrh22;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH40_1700_jrhorange_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH40_1700_jrhorange_drvback;
+  default: spriteset_KH40_1700_jrhorange;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH40_1700_jrhorange2016_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH40_1700_jrhorange2016_drvback;
+  default: spriteset_KH40_1700_jrhorange2016;
+}
+/*---END OF SECTION---*/
+switch(FEAT_TRAINS, SELF, sw_KH40_700_jrh, [build_year>2015 || date_of_last_service>date(2015,1,1)] ){
+  1: sw_KH40_700_jrh2015_hlcheck;
+  default: sw_KH40_700_jrh_hlcheck;
+}
+switch(FEAT_TRAINS, SELF, sw_KH40_1700_jrh_2003, [build_year>2003 || date_of_last_service>date(2003,1,1)] ){
+  1: sw_KH40_1700_jrh2003_hlcheck;
+  default: sw_KH40_1700_jrh_hlcheck;
+}
 switch(FEAT_TRAINS, SELF, sw_KH40_1700_jrh, [build_year>2015 || date_of_last_service>date(2015,1,1)] ){
-  1: spriteset_KH40_1700_jrh2015;
+  1: sw_KH40_1700_jrh2015_hlcheck;
   default: sw_KH40_1700_jrh_2003;
 }
 switch(FEAT_TRAINS, SELF, sw_KH40_1700_jrhorange, [build_year>2016 || date_of_last_service>date(2016,1,1)] ){
-  1: spriteset_KH40_1700_jrhorange2016;
-  default: spriteset_KH40_1700_jrhorange;
+  1: sw_KH40_1700_jrhorange2016_hlcheck;
+  default: sw_KH40_1700_jrhorange_hlcheck;
 }
 /*---END OF SECTION---*/
 
@@ -112,18 +216,18 @@ switch(FEAT_TRAINS, SELF, sw_KH40_1700_jrhorange, [build_year>2016 || date_of_la
 /*---GFX: Livery Refitting Switches---*/
 //Main Switches
 switch(FEAT_TRAINS, SELF, sw_KH40_gfx_main, cargo_subtype) {
-  0: spriteset_KH40_orange;
-  1: spriteset_KH40_500_akita;
-  2: spriteset_KH40_2000_suigun;
-  3: spriteset_KH40_2000_hiroshima;
-  4: spriteset_KH40_2000_takaoka;
-  5: spriteset_KH40_jrhgreen;
+  0: sw_KH40_orange_hlcheck;
+  1: sw_KH40_500_akita_hlcheck;
+  2: sw_KH40_2000_suigun_hlcheck;
+  3: sw_KH40_2000_hiroshima_hlcheck;
+  4: sw_KH40_2000_takaoka_hlcheck;
+  5: sw_KH40_jrhgreen_hlcheck;
   6: sw_KH40_700_jrh;
   7: sw_KH40_1700_jrh;
-  8: spriteset_KH40_400_sassho;
-  9: spriteset_KH40_350_hidaka;
-  10: spriteset_KH40_400_jrhex;
-  11: spriteset_KH40_1700_jrh22;
+  8: sw_KH40_400_sassho_hlcheck;
+  9: sw_KH40_350_hidaka_hlcheck;
+  10: sw_KH40_400_jrhex_hlcheck;
+  11: sw_KH40_1700_jrh22_hlcheck;
   12: sw_KH40_1700_jrhorange;
 }
 //Menu Switches

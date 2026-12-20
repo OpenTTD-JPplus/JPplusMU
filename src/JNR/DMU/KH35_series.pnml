@@ -64,29 +64,95 @@ alternative_sprites(spriteset_KH35_revflip_red2,   ZOOM_LEVEL_NORMAL, BIT_DEPTH_
 
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //and draw the right thing by livery
-switch(FEAT_TRAINS, SELF, sw_KH35_revflip_lv, cargo_subtype) {
-  0: spriteset_KH35_revflip_redcream1;
+/*---DRIVING BACKWARDS HEADLIGHT CHECKS---*/
+switch(FEAT_TRAINS, PARENT, sw_KH35_redcream1_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH35_rev_redcream1;
+  default: spriteset_KH35_redcream1;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH35_frontflip_redcream1_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH35_revflip_redcream1;
+  default: spriteset_KH35_frontflip_redcream1;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH35_rev_redcream1_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH35_redcream1;
+  default: spriteset_KH35_rev_redcream1;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH35_revflip_redcream1_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH35_frontflip_redcream1;
+  default: spriteset_KH35_revflip_redcream1;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH35_redcream2_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH35_rev_redcream2;
+  default: spriteset_KH35_redcream2;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH35_frontflip_redcream2_hlcheck, train_is_driving_backwards) {
   1: spriteset_KH35_revflip_redcream2;
-  2: spriteset_KH35_revflip_red1;
-  3: spriteset_KH35_revflip_red2;
+  default: spriteset_KH35_frontflip_redcream2;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH35_rev_redcream2_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH35_redcream2;
+  default: spriteset_KH35_rev_redcream2;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH35_revflip_redcream2_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH35_frontflip_redcream2;
+  default: spriteset_KH35_revflip_redcream2;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH35_red1_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH35_rev_red1;
+  default: spriteset_KH35_red1;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH35_frontflip_red1_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH35_revflip_red1;
+  default: spriteset_KH35_frontflip_red1;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH35_rev_red1_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH35_red1;
+  default: spriteset_KH35_rev_red1;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH35_revflip_red1_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH35_frontflip_red1;
+  default: spriteset_KH35_revflip_red1;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH35_red2_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH35_rev_red2;
+  default: spriteset_KH35_red2;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH35_frontflip_red2_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH35_revflip_red2;
+  default: spriteset_KH35_frontflip_red2;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH35_rev_red2_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH35_red2;
+  default: spriteset_KH35_rev_red2;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH35_revflip_red2_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH35_frontflip_red2;
+  default: spriteset_KH35_revflip_red2;
+}
+/*---END OF SECTION---*/
+switch(FEAT_TRAINS, SELF, sw_KH35_revflip_lv, cargo_subtype) {
+  0: sw_KH35_revflip_redcream1_hlcheck;
+  1: sw_KH35_revflip_redcream2_hlcheck;
+  2: sw_KH35_revflip_red1_hlcheck;
+  3: sw_KH35_revflip_red2_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH35_rev_lv, cargo_subtype) {
-  0: spriteset_KH35_rev_redcream1;
-  1: spriteset_KH35_rev_redcream2;
-  2: spriteset_KH35_rev_red1;
-  3: spriteset_KH35_rev_red2;
+  0: sw_KH35_rev_redcream1_hlcheck;
+  1: sw_KH35_rev_redcream2_hlcheck;
+  2: sw_KH35_rev_red1_hlcheck;
+  3: sw_KH35_rev_red2_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH35_frontflip_lv, cargo_subtype) {
-  0: spriteset_KH35_frontflip_redcream1;
-  1: spriteset_KH35_frontflip_redcream2;
-  2: spriteset_KH35_frontflip_red1;
-  3: spriteset_KH35_frontflip_red2;
+  0: sw_KH35_frontflip_redcream1_hlcheck;
+  1: sw_KH35_frontflip_redcream2_hlcheck;
+  2: sw_KH35_frontflip_red1_hlcheck;
+  3: sw_KH35_frontflip_red2_hlcheck;
 }
 switch(FEAT_TRAINS, SELF, sw_KH35_front_lv, cargo_subtype) {
-  0: spriteset_KH35_redcream1;
-  1: spriteset_KH35_redcream2;
-  2: spriteset_KH35_red1;
-  3: spriteset_KH35_red2;
+  0: sw_KH35_redcream1_hlcheck;
+  1: sw_KH35_redcream2_hlcheck;
+  2: sw_KH35_red1_hlcheck;
+  3: sw_KH35_red2_hlcheck;
 }
 //KH35 JNR Red Cream 1
 switch(FEAT_TRAINS, SELF, sw_KH35_jnr_gfx_frontback_flipcheck_posback, vehicle_is_flipped){

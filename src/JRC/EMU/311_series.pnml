@@ -14,6 +14,14 @@ alternative_sprites(spriteset_311_back_darm, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,
 alternative_sprites(spriteset_311_back_sarm, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRC/emu311/311-1-3_32bpp.png")        {tmpl_std_rev(0, 26)}
 alternative_sprites(spriteset_311_mid,       ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRC/emu311/311-1-4_32bpp.png")        {tmpl_std(0, 1)}
 
+//311 Redlights
+spriteset (spriteset_311_redlights_front,     "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_311_redlights_back_darm, "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_311_redlights_back_sarm, "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_311_redlights_front,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRC/emu311/311-1-1_32bpp.png") {tmpl_std_rev(0, 26)}
+alternative_sprites(spriteset_311_redlights_back_darm, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRC/emu311/311-1-2_32bpp.png") {tmpl_std(0, 1)}
+alternative_sprites(spriteset_311_redlights_back_sarm, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRC/emu311/311-1-3_32bpp.png") {tmpl_std(0, 1)}
+
 
 
 /*---GFX: Year Dependent Graphics---*/
@@ -25,12 +33,31 @@ switch(FEAT_TRAINS, SELF, sw_311_gfx_year_back_pantograph, current_year){
 }
 /*---END OF SECTION---*/
 
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_311_gfx_headlightcheck_front, train_is_driving_backwards) {
+  1: spriteset_311_redlights_front;
+  default: spriteset_311_front;
+}
+switch(FEAT_TRAINS, PARENT, sw_311_gfx_headlightcheck_back_darm, train_is_driving_backwards) {
+  1: spriteset_311_redlights_back_darm;
+  default: spriteset_311_back_darm;
+}
+switch(FEAT_TRAINS, PARENT, sw_311_gfx_headlightcheck_back_sarm, train_is_driving_backwards) {
+  1: spriteset_311_redlights_back_sarm;
+  default: spriteset_311_back_sarm;
+}
+switch(FEAT_TRAINS, SELF, sw_311_gfx_headlightcheck_year_back, current_year) {
+  0..2007: sw_311_gfx_headlightcheck_back_darm;
+  default: sw_311_gfx_headlightcheck_back_sarm;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 
 //311 Tokai
 switch(FEAT_TRAINS, SELF, sw_311_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_311_front;
- default: sw_311_gfx_year_back_pantograph;
+ 0: sw_311_gfx_headlightcheck_front;
+ default: sw_311_gfx_headlightcheck_year_back;
 }
 /*---END OF SECTION---*/
 

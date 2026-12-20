@@ -3,7 +3,7 @@
 ##plural 0
 
 # GRF name and description definitions
-STR_GRF_NAME        :JP+ Multiple Units v0.5.5
+STR_GRF_NAME        :JP+ Multiple Units v0.5.5 [revfixes]
 STR_GRF_DESC		:{WHITE}JP{RED}+{WHITE}Set{BLACK}{}{}{WHITE}JP{RED}+{WHITE}Set{BLACK} adds more {WHITE}Ja{RED}p{WHITE}an{BLACK} to your Japanese scene.{}This JP+Set focuses on multiple units operated by JGR, JNR and JR. Trains require narrow gauge tracks.{}{COPYRIGHT}JP+Set Team{}Licence: GPLv2+{}{BLACK}{}Coded By{}{LTBLUE}Tintinfan{BLACK}{}{}{BLACK}Sprites By{}{GREEN}Tintinfan{}RIPper_KR{}Wicket-303{}Azusa{}ChuoSpecialRapid201{}Takamaro{}Erato{}StandUserLeon{}Yozora{}Emperor Jake{}John Franklin{}{}{TINYFONT}{BLACK}Thanks To{}{ORANGE}Romazoon{}Doorslammer{}Toni Babelony{}Gwyd{}JapanSet3 Team{}{}{}{BLACK}{}
 
 
@@ -209,6 +209,7 @@ JRW_227:227 Series {WHITE}(EMU){BLACK}
 
 JRW_271:271 Series {WHITE}(EMU){BLACK}
 JRW_281:281 Series {WHITE}(EMU){BLACK}
+JRW_287:287 Series {WHITE}(EMU){BLACK}
 
 JRW_323:323 Series {WHITE}(EMU){BLACK}
 
@@ -610,6 +611,8 @@ JRW223_5500_LV : -5500 JR West Beige Livery
 JRW223_6000_LV : -6000 JR West Beige Livery
 JRW223_1000_LV : -1000 JR West Beige Livery
 JRW223_1000as_LV   : -1000 JR West A-SEAT/Beige Livery
+JRW287_red_LV : Red Livery
+JRW287_blue_LV : Blue Livery
 JRW223_2000_LV : -2000 JR West Beige Livery
 
 JRW221_SP_LV   : JR West Beige (Single Pantograph)

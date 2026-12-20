@@ -28,6 +28,18 @@ alternative_sprites(spriteset_205_back_keto,            ZOOM_LEVEL_NORMAL, BIT_D
 alternative_sprites(spriteset_205_mid_keto,             ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JNR/emu205/205_0_KH_32bpp.png")        {tmpl_std(0, 75)}
 alternative_sprites(spriteset_205_midpan_keto,          ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JNR/emu205/205_0_KH_32bpp.png")        {tmpl_std(0, 100)}
 
+//205 Yamanote Redlights
+spriteset (spriteset_205_redlights_front_yama,   "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_205_redlights_back_yama,    "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_205_redlights_front_yama,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JNR/emu205/205_0_Yamanote_32bpp.png")  {tmpl_std_rev(0, 25)}
+alternative_sprites(spriteset_205_redlights_back_yama,   ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JNR/emu205/205_0_Yamanote_32bpp.png")  {tmpl_std(0, 0)}
+
+//205 Keto Redlights
+spriteset (spriteset_205_redlights_front_keto,   "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_205_redlights_back_keto,    "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_205_redlights_front_keto,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JNR/emu205/205_0_KH_32bpp.png")        {tmpl_std_rev(0, 25)}
+alternative_sprites(spriteset_205_redlights_back_keto,   ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,  "gfx/JNR/emu205/205_0_KH_32bpp.png")        {tmpl_std(0, 0)}
+
 /*---END OF SECTION---*/
 
 /*---GFX: Pantograph Positions---*/
@@ -50,17 +62,36 @@ switch(FEAT_TRAINS,SELF, sw_205_gfx_pantograph_pos_keto, position_in_vehid_chain
 
 /*---END OF SECTION---*/
 
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_205_gfx_headlightcheck_front_yama, train_is_driving_backwards) {
+  1: spriteset_205_redlights_front_yama;
+  default: spriteset_205_front_yama;
+}
+switch(FEAT_TRAINS, PARENT, sw_205_gfx_headlightcheck_back_yama, train_is_driving_backwards) {
+  1: spriteset_205_redlights_back_yama;
+  default: spriteset_205_back_yama;
+}
+switch(FEAT_TRAINS, PARENT, sw_205_gfx_headlightcheck_front_keto, train_is_driving_backwards) {
+  1: spriteset_205_redlights_front_keto;
+  default: spriteset_205_front_keto;
+}
+switch(FEAT_TRAINS, PARENT, sw_205_gfx_headlightcheck_back_keto, train_is_driving_backwards) {
+  1: spriteset_205_redlights_back_keto;
+  default: spriteset_205_back_keto;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //205 Yamanote
 switch(FEAT_TRAINS, SELF, sw_205_gfx_frontback_yama, vehicle_is_flipped) {
-  1: spriteset_205_back_yama;
- default: spriteset_205_front_yama;
+  1: sw_205_gfx_headlightcheck_back_yama;
+ default: sw_205_gfx_headlightcheck_front_yama;
 }
 
 //205 Keto
 switch(FEAT_TRAINS, SELF, sw_205_gfx_frontback_keto, vehicle_is_flipped) {
-  1: spriteset_205_back_keto;
- default: spriteset_205_front_keto;
+  1: sw_205_gfx_headlightcheck_back_keto;
+ default: sw_205_gfx_headlightcheck_front_keto;
 }
 /*---END OF SECTION---*/
 

@@ -4,12 +4,15 @@ spriteset(spriteset_KH150_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,        "
 
 //KH150 Asahikawa
 spriteset(spriteset_KH150_asa0,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRH/dmuKH150/0_asahikawa.png")           {tmpl_std(0, 25)}
+spriteset(spriteset_KH150_asa0_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRH/dmuKH150/0_asahikawa.png")           {tmpl_std(0, 0)}
 
 //KH150 Asahikawa -100
 spriteset(spriteset_KH150_asa100,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRH/dmuKH150/100.png")           {tmpl_std(0, 25)}
+spriteset(spriteset_KH150_asa100_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRH/dmuKH150/100.png")           {tmpl_std(0, 0)}
 
 //KH150 Naebo
 spriteset(spriteset_KH150_naebo0,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRH/dmuKH150/0_naebo.png")           {tmpl_std(0, 25)}
+spriteset(spriteset_KH150_naebo0_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRH/dmuKH150/0_naebo.png")           {tmpl_std(0, 0)}
 
 /*---END OF SECTION---*/
 
@@ -19,10 +22,24 @@ spriteset(spriteset_KH150_naebo0,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,   
 
 /*---GFX: Livery Refitting Switches---*/
 //Main Switches
+/*---DRIVING BACKWARDS HEADLIGHT CHECKS---*/
+switch(FEAT_TRAINS, PARENT, sw_KH150_asa0_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH150_asa0_drvback;
+  default: spriteset_KH150_asa0;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH150_asa100_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH150_asa100_drvback;
+  default: spriteset_KH150_asa100;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH150_naebo0_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH150_naebo0_drvback;
+  default: spriteset_KH150_naebo0;
+}
+/*---END OF SECTION---*/
 switch(FEAT_TRAINS, SELF, sw_KH150_gfx_main, cargo_subtype) {
-  2: spriteset_KH150_naebo0;
-  1: spriteset_KH150_asa100;
-  0: spriteset_KH150_asa0;
+  2: sw_KH150_naebo0_hlcheck;
+  1: sw_KH150_asa100_hlcheck;
+  0: sw_KH150_asa0_hlcheck;
 }
 
 //Menu Switches

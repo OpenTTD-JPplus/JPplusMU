@@ -5,19 +5,32 @@ spriteset(spriteset_6310_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,         "
 
 //6310 std
 spriteset(spriteset_6310_single,           ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JGR/emu6310/6310.png")        {tmpl_28px_7l_rev(0, 48)}
+spriteset(spriteset_6310_single_drvback,           ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JGR/emu6310/6310.png")        {tmpl_28px_7l_rev(0, 72)}
 
 //6310 new panto
 
 spriteset(spriteset_6310_newp_single,           ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JGR/emu6310/6310.png")        {tmpl_28px_7l_rev(0, 0)}
+spriteset(spriteset_6310_newp_single_drvback,           ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JGR/emu6310/6310.png")        {tmpl_28px_7l_rev(0, 24)}
 
+/*---END OF SECTION---*/
+
+/*---DRIVING BACKWARDS HEADLIGHT CHECKS---*/
+switch(FEAT_TRAINS, PARENT, sw_6310_single_hlcheck, train_is_driving_backwards) {
+  1: spriteset_6310_single_drvback;
+  default: spriteset_6310_single;
+}
+switch(FEAT_TRAINS, PARENT, sw_6310_newp_single_hlcheck, train_is_driving_backwards) {
+  1: spriteset_6310_newp_single_drvback;
+  default: spriteset_6310_newp_single;
+}
 /*---END OF SECTION---*/
 
 /*---GFX: Livery Refitting Switches---*/
 
 //Main Switches
 switch(FEAT_TRAINS, SELF, sw_6310_gfx_main,  cargo_subtype) {
-  1: spriteset_6310_newp_single;
-  0: spriteset_6310_single;
+  1: sw_6310_newp_single_hlcheck;
+  0: sw_6310_single_hlcheck;
 }
 
 //Menu

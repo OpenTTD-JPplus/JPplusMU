@@ -9,8 +9,19 @@ spriteset(spriteset_7195000_back1_standard,     "gfx/OTHER/mucar.png")      {tmp
 spriteset(spriteset_7195000_back2_standard,     "gfx/OTHER/mucar.png")      {tmpl_std(0, 0)}
 
 alternative_sprites(spriteset_7195000_front_standard,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu719/Standard5000/719-2-1.png")      {tmpl_std(0, 1)}
+
+spriteset(spriteset_7195000_redlights_front_standard,     "gfx/OTHER/mucar.png")      {tmpl_std(0, 0)}
+alternative_sprites(spriteset_7195000_redlights_front_standard,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu719/Standard5000/719-2-1.png")      {tmpl_std_rev(0, 26)}
 alternative_sprites(spriteset_7195000_back1_standard,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu719/Standard5000/719-2-2.png")      {tmpl_std_rev(0, 26)}
 alternative_sprites(spriteset_7195000_back2_standard,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu719/Standard5000/719-2-3.png")      {tmpl_std_rev(0, 26)}
+spriteset(spriteset_7195000_redlights_back1_standard,     "gfx/OTHER/mucar.png")      {tmpl_std(0, 0)}
+alternative_sprites(spriteset_7195000_redlights_back1_standard,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu719/Standard5000/719-2-2.png")      {tmpl_std_rev(0, 1)}
+spriteset(spriteset_7195000_redlights_back1_standard_flip,     "gfx/OTHER/mucar.png")      {tmpl_std_rev(0, 0)}
+alternative_sprites(spriteset_7195000_redlights_back1_standard_flip,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu719/Standard5000/719-2-2.png")      {tmpl_std(0, 1)}
+spriteset(spriteset_7195000_redlights_back2_standard,     "gfx/OTHER/mucar.png")      {tmpl_std(0, 0)}
+alternative_sprites(spriteset_7195000_redlights_back2_standard,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu719/Standard5000/719-2-3.png")      {tmpl_std_rev(0, 1)}
+spriteset(spriteset_7195000_redlights_back2_standard_flip,     "gfx/OTHER/mucar.png")      {tmpl_std_rev(0, 0)}
+alternative_sprites(spriteset_7195000_redlights_back2_standard_flip,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu719/Standard5000/719-2-3.png")      {tmpl_std(0, 1)}
 
 /*---END OF SECTION---*/
 
@@ -21,10 +32,29 @@ switch(FEAT_TRAINS, SELF, sw_7195000_gfx_spriteset_7195000_back_standard, [build
 }
 /*---END OF SECTION---*/
 
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, SELF, sw_7195000_gfx_spriteset_7195000_redlights_back_standard, [build_year>2002 || date_of_last_service>date(2002,1,1)] ){
+  1: spriteset_7195000_redlights_back2_standard;
+  default: spriteset_7195000_redlights_back1_standard;
+}
+switch(FEAT_TRAINS, SELF, sw_7195000_gfx_spriteset_7195000_redlights_back_standard_hlf1, [build_year>2002 || date_of_last_service>date(2002,1,1)] ){
+  1: spriteset_7195000_redlights_back2_standard_flip;
+  default: spriteset_7195000_redlights_back1_standard_flip;
+}
+switch(FEAT_TRAINS, PARENT, sw_7195000_gfx_headlightcheck_front_standard, train_is_driving_backwards) {
+  1: spriteset_7195000_redlights_front_standard;
+  default: spriteset_7195000_front_standard;
+}
+switch(FEAT_TRAINS, PARENT, sw_7195000_gfx_headlightcheck_back_standard, train_is_driving_backwards) {
+  1: sw_7195000_gfx_spriteset_7195000_redlights_back_standard_hlf1;
+  default: sw_7195000_gfx_spriteset_7195000_back_standard;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches---*/
 switch(FEAT_TRAINS, SELF, sw_7195000_gfx_frontback_flipcheck_standard, vehicle_is_flipped){
- 0: spriteset_7195000_front_standard;
- default: sw_7195000_gfx_spriteset_7195000_back_standard;
+ 0: sw_7195000_gfx_headlightcheck_front_standard;
+ default: sw_7195000_gfx_headlightcheck_back_standard;
 }
 /*---END OF SECTION---*/
 /*---GFX: Livery Refitting Switches---*/

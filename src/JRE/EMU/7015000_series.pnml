@@ -23,6 +23,22 @@ spriteset (spriteset_7015_front_2003_Sendai,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_3
 
 spriteset (spriteset_7015_back_2003_Sendai,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu701/701_5000_5500/701_5500_2003.png")     { tmpl_std_rev(0, 75) }
 
+/*-Redlights: Tazawako-*/
+spriteset (spriteset_7015_redlights_front_Tazawako,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu701/701_5000_5500/701_5000_init.png")     { tmpl_std(0, 25) }
+spriteset (spriteset_7015_redlights_front_Tazawako_flip,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu701/701_5000_5500/701_5000_init.png")     { tmpl_std_rev(0, 25) }
+spriteset (spriteset_7015_redlights_back_Tazawako,       ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu701/701_5000_5500/701_5000_init.png")     { tmpl_std(0, 50) }
+spriteset (spriteset_7015_redlights_front_2008_Tazawako, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu701/701_5000_5500/701_5000_2008.png")     { tmpl_std(0, 25) }
+spriteset (spriteset_7015_redlights_front_2008_Tazawako_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu701/701_5000_5500/701_5000_2008.png")     { tmpl_std_rev(0, 25) }
+spriteset (spriteset_7015_redlights_back_2008_Tazawako,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu701/701_5000_5500/701_5000_2008.png")     { tmpl_std(0, 50) }
+
+/*-Redlights: Sendai-*/
+spriteset (spriteset_7015_redlights_front_Sendai,        ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu701/701_5000_5500/701_5500_init.png")     { tmpl_std(0, 25) }
+spriteset (spriteset_7015_redlights_front_Sendai_flip,        ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu701/701_5000_5500/701_5500_init.png")     { tmpl_std_rev(0, 25) }
+spriteset (spriteset_7015_redlights_back_Sendai,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu701/701_5000_5500/701_5500_init.png")     { tmpl_std(0, 50) }
+spriteset (spriteset_7015_redlights_front_2003_Sendai,   ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu701/701_5000_5500/701_5500_2003.png")     { tmpl_std(0, 25) }
+spriteset (spriteset_7015_redlights_front_2003_Sendai_flip,   ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu701/701_5000_5500/701_5500_2003.png")     { tmpl_std_rev(0, 25) }
+spriteset (spriteset_7015_redlights_back_2003_Sendai,    ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emu701/701_5000_5500/701_5500_2003.png")     { tmpl_std(0, 50) }
+
 /*---END OF SECTION---*/
 
 /*---OVERRIDE SPRITES SWITCH BLOCK---*/
@@ -42,17 +58,62 @@ switch(FEAT_TRAINS, SELF, sw_7015_back_Sendai, [build_year>2003 || date_of_last_
   1: spriteset_7015_back_2003_Sendai;
   default: spriteset_7015_back_Sendai;
 }
+
+/*-Redlights Era Selection-*/
+switch(FEAT_TRAINS, SELF, sw_7015_redlights_front_Tazawako, [build_year>2008 || date_of_last_service>date(2008,1,1)] ){
+  1: spriteset_7015_redlights_front_2008_Tazawako;
+  default: spriteset_7015_redlights_front_Tazawako;
+}
+switch(FEAT_TRAINS, SELF, sw_7015_redlights_front_Tazawako_hlf1, [build_year>2008 || date_of_last_service>date(2008,1,1)] ){
+  1: spriteset_7015_redlights_front_2008_Tazawako_flip;
+  default: spriteset_7015_redlights_front_Tazawako_flip;
+}
+switch(FEAT_TRAINS, SELF, sw_7015_redlights_back_Tazawako, [build_year>2008 || date_of_last_service>date(2008,1,1)] ){
+  1: spriteset_7015_redlights_back_2008_Tazawako;
+  default: spriteset_7015_redlights_back_Tazawako;
+}
+switch(FEAT_TRAINS, SELF, sw_7015_redlights_front_Sendai, [build_year>2003 || date_of_last_service>date(2003,1,1)] ){
+  1: spriteset_7015_redlights_front_2003_Sendai;
+  default: spriteset_7015_redlights_front_Sendai;
+}
+switch(FEAT_TRAINS, SELF, sw_7015_redlights_front_Sendai_hlf2, [build_year>2003 || date_of_last_service>date(2003,1,1)] ){
+  1: spriteset_7015_redlights_front_2003_Sendai_flip;
+  default: spriteset_7015_redlights_front_Sendai_flip;
+}
+switch(FEAT_TRAINS, SELF, sw_7015_redlights_back_Sendai, [build_year>2003 || date_of_last_service>date(2003,1,1)] ){
+  1: spriteset_7015_redlights_back_2003_Sendai;
+  default: spriteset_7015_redlights_back_Sendai;
+}
+/*---END OF SECTION---*/
+
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_7015_gfx_headlightcheck_front_Tazawako, train_is_driving_backwards) {
+  1: sw_7015_redlights_front_Tazawako_hlf1;
+  default: sw_7015_front_Tazawako;
+}
+switch(FEAT_TRAINS, PARENT, sw_7015_gfx_headlightcheck_back_Tazawako, train_is_driving_backwards) {
+  1: sw_7015_redlights_back_Tazawako;
+  default: sw_7015_back_Tazawako;
+}
+switch(FEAT_TRAINS, PARENT, sw_7015_gfx_headlightcheck_front_Sendai, train_is_driving_backwards) {
+  1: sw_7015_redlights_front_Sendai_hlf2;
+  default: sw_7015_front_Sendai;
+}
+switch(FEAT_TRAINS, PARENT, sw_7015_gfx_headlightcheck_back_Sendai, train_is_driving_backwards) {
+  1: sw_7015_redlights_back_Sendai;
+  default: sw_7015_back_Sendai;
+}
 /*---END OF SECTION---*/
 
 /*---FRONT/BACK CAR SWITCH BLOCK---*/
 switch(FEAT_TRAINS, SELF, sw_7015_gfx_frontback__flipcheck_Tazawako, vehicle_is_flipped){
-  0: sw_7015_front_Tazawako;
-  default: sw_7015_back_Tazawako;
+  0: sw_7015_gfx_headlightcheck_front_Tazawako;
+  default: sw_7015_gfx_headlightcheck_back_Tazawako;
 }
 
 switch(FEAT_TRAINS, SELF, sw_7015_gfx_frontback__flipcheck_Sendai, vehicle_is_flipped){
-  0: sw_7015_front_Sendai;
-  default: sw_7015_back_Sendai;
+  0: sw_7015_gfx_headlightcheck_front_Sendai;
+  default: sw_7015_gfx_headlightcheck_back_Sendai;
 }
 /*---END OF SECTION---*/
 

@@ -6,10 +6,18 @@ alternative_sprites(spriteset_373_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, 
 spriteset(spriteset_373_front_std,     "gfx/JRC/EMU373/373.png")      {tmpl_rpstd_rev(1, 31)}
 spriteset(spriteset_373_back_std,     "gfx/JRC/EMU373/373.png")      {tmpl_rpstd_panto25_rev(1, 91)}
 spriteset(spriteset_373_mid_std,     "gfx/JRC/EMU373/373.png")      {tmpl_rpstd(1, 61)}
+spriteset(spriteset_373_redlights_front_std,     "gfx/JRC/EMU373/373.png")      {tmpl_rpstd_rev(1, 121)}
+spriteset(spriteset_373_redlights_back_std,     "gfx/JRC/EMU373/373.png")      {tmpl_rpstd_panto25_rev(1, 1)}
 
 /*
 alternative_sprites(spriteset_373_front_std,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/COMPANY_REF/emu373/LIVERY_REF/373-REF_LV-REF_CR.png")      {tmpl_std(1, 1)}
+
+spriteset(spriteset_373_redlights_front_std,     "gfx/JRC/EMU373/373.png")      {tmpl_rpstd_rev(1, 121)}
+alternative_sprites(spriteset_373_redlights_front_std,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/COMPANY_REF/emu373/LIVERY_REF/373-REF_LV-REF_CR.png")      {tmpl_std_rev(1, 26)}
 alternative_sprites(spriteset_373_back_std,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/COMPANY_REF/emu373/LIVERY_REF/373-REF_LV-REF_CR.png")      {tmpl_std_rev(1, 26)}
+
+spriteset(spriteset_373_redlights_back_std,     "gfx/JRC/EMU373/373.png")      {tmpl_rpstd_panto25_rev(1, 1)}
+alternative_sprites(spriteset_373_redlights_back_std,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/COMPANY_REF/emu373/LIVERY_REF/373-REF_LV-REF_CR.png")      {tmpl_std_rev(1, 1)}
 alternative_sprites(spriteset_373_mid_std,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/COMPANY_REF/emu373/LIVERY_REF/373-REF_LV-REF_CR.png")      {tmpl_std(1, 1)}
 
 */
@@ -23,13 +31,24 @@ switch(FEAT_TRAINS, SELF, sw_373_gfx_pantograph_pos_std, num_vehs_in_vehid_chain
   default : sw_373_gfx_pantograph_pos_std_sw1;
 }
 /*---END OF SECTION---*/
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_373_gfx_headlightcheck_front_std, train_is_driving_backwards) {
+  1: spriteset_373_redlights_front_std;
+  default: spriteset_373_front_std;
+}
+switch(FEAT_TRAINS, PARENT, sw_373_gfx_headlightcheck_back_std, train_is_driving_backwards) {
+  1: spriteset_373_redlights_back_std;
+  default: spriteset_373_back_std;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches---*/
 switch(FEAT_TRAINS, SELF, sw_373_gfx_pantocheck_std, position_in_vehid_chain){
- 0: spriteset_373_back_std;
-default: spriteset_373_back_std;
+ 0: sw_373_gfx_headlightcheck_back_std;
+default: sw_373_gfx_headlightcheck_back_std;
 }
 switch(FEAT_TRAINS, SELF, sw_373_gfx_frontback_flipcheck_std, vehicle_is_flipped){
- 0: spriteset_373_front_std;
+ 0: sw_373_gfx_headlightcheck_front_std;
  default: sw_373_gfx_pantocheck_std;
 }
 /*---END OF SECTION---*/

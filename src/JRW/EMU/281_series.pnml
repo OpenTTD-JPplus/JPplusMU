@@ -9,13 +9,22 @@ spriteset (spriteset_281_front_Haruka,      "gfx/OTHER/mucar.png")     { tmpl_st
 
 alternative_sprites (spriteset_281_front_Haruka,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu281/281.png")     { tmpl_std(0, 50) }
 
+spriteset (spriteset_281_redlights_front_Haruka,      "gfx/OTHER/mucar.png")     { tmpl_std_rev(0, 0) }
+alternative_sprites (spriteset_281_redlights_front_Haruka,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu281/281.png")     { tmpl_std(0, 25) }
+
 spriteset (spriteset_281_front_gr_Haruka,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
 
 alternative_sprites (spriteset_281_front_gr_Haruka,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu281/281.png")     { tmpl_std(0, 0) }
 
+spriteset (spriteset_281_redlights_front_gr_Haruka,      "gfx/OTHER/mucar.png")     { tmpl_std_rev(0, 0) }
+alternative_sprites (spriteset_281_redlights_front_gr_Haruka,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu281/281.png")     { tmpl_std(0, 25) }
+
 spriteset (spriteset_281_back_Haruka,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
 
 alternative_sprites (spriteset_281_back_Haruka,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu281/281.png")     { tmpl_std(0, 75) }
+
+spriteset (spriteset_281_redlights_back_Haruka,      "gfx/OTHER/mucar.png")     { tmpl_std_rev(0, 0) }
+alternative_sprites (spriteset_281_redlights_back_Haruka,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu281/281.png")     { tmpl_std(0, 50) }
 
 spriteset (spriteset_281_mid_Haruka,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
 
@@ -32,6 +41,9 @@ alternative_sprites (spriteset_281_mid_panto_Haruka,      ZOOM_LEVEL_NORMAL, BIT
 spriteset (spriteset_281_back_panto_Haruka,      "gfx/OTHER/mucar.png")     { tmpl_std(0, 0) }
 
 alternative_sprites (spriteset_281_back_panto_Haruka,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu281/281.png")     { tmpl_std(0, 125) }
+
+spriteset (spriteset_281_redlights_back_panto_Haruka,      "gfx/OTHER/mucar.png")     { tmpl_std_rev(0, 0) }
+alternative_sprites (spriteset_281_redlights_back_panto_Haruka,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRW/emu281/281.png")     { tmpl_std(0, 100) }
 
 /*---JpyNML2 Generated---*/
 
@@ -57,18 +69,37 @@ switch(FEAT_TRAINS, SELF, sw_281_gfx_backcarpanto_Haruka,
 [STORE_TEMP(position_in_vehid_chain-2, 0x10F), var[0x61, 0, 0x0000FFFF, 0xC6]]){
   1000: spriteset_281_back_Haruka;
   2066: spriteset_281_back_panto_Haruka;
+  default: spriteset_281_back_Haruka;
 }
 switch(FEAT_TRAINS, SELF, sw_281_gfx_frontcargr_Haruka, position_in_consist){
   0: spriteset_281_front_gr_Haruka;
   default: spriteset_281_front_Haruka;
 }
-
-switch(FEAT_TRAINS, SELF, sw_281_gfx_pantocheck_Haruka, position_in_vehid_chain){
-  0: sw_281_gfx_backcarpanto_Haruka;
+switch(FEAT_TRAINS, PARENT, sw_281_gfx_headlightcheck_front_Haruka, train_is_driving_backwards) {
+  1: spriteset_281_redlights_front_Haruka;
+  default: sw_281_gfx_frontcargr_Haruka;
+}
+switch(FEAT_TRAINS, SELF, sw_281_gfx_redlights_backcarpanto_Haruka,
+[STORE_TEMP(position_in_vehid_chain-2, 0x10F), var[0x61, 0, 0x0000FFFF, 0xC6]]){
+  1000: spriteset_281_redlights_back_Haruka;
+  2066: spriteset_281_redlights_back_panto_Haruka;
+  default: spriteset_281_redlights_back_Haruka;
+}
+switch(FEAT_TRAINS, PARENT, sw_281_gfx_headlightcheck_back_Haruka, train_is_driving_backwards) {
+  1: sw_281_gfx_redlights_backcarpanto_Haruka;
+  default: sw_281_gfx_backcarpanto_Haruka;
+}
+switch(FEAT_TRAINS, PARENT, sw_281_gfx_headlightcheck_back_panto_Haruka, train_is_driving_backwards) {
+  1: spriteset_281_redlights_back_panto_Haruka;
   default: spriteset_281_back_panto_Haruka;
 }
+
+switch(FEAT_TRAINS, SELF, sw_281_gfx_pantocheck_Haruka, position_in_vehid_chain){
+  0: sw_281_gfx_headlightcheck_back_Haruka;
+  default: sw_281_gfx_headlightcheck_back_panto_Haruka;
+}
 switch(FEAT_TRAINS, SELF, sw_281_gfx_frontback_flipcheck_Haruka, vehicle_is_flipped){
-  0: sw_281_gfx_frontcargr_Haruka;
+  0: sw_281_gfx_headlightcheck_front_Haruka;
   default: sw_281_gfx_pantocheck_Haruka;
 }
 /*---END OF SECTION---*/
@@ -92,7 +123,7 @@ switch(FEAT_TRAINS, SELF, sw_281_subtypetext_main, cargo_subtype) {
 /*---END OF SECTION---*/
 
 /*---COUPLING BLOCK---*/
-switch(FEAT_TRAINS, SELF, sw_281_attach_vehid, [vehicle_type_id == 2066 || vehicle_type_id == 2065 ||vehicle_type_id == mu_car]) {
+switch(FEAT_TRAINS, SELF, sw_281_attach_vehid, [vehicle_type_id == 2066 || vehicle_type_id == 2065 || vehicle_type_id == emu_287 || vehicle_type_id == mu_car]) {
   0: return string(MU_UNIQUE);
 }
 /*---END OF SECTION---*/

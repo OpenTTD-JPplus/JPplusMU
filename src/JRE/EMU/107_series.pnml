@@ -28,31 +28,84 @@ spriteset (spriteset_107_back_nikko,	 	"gfx/JRE/emu107/emu107.png")   	{ tmpl_st
 alternative_sprites(spriteset_107_front_nikko, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRE/emu107/emu107_32bpp.png") {tmpl_std(0, 150)}
 alternative_sprites(spriteset_107_back_nikko, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRE/emu107/emu107_32bpp.png") {tmpl_std_rev(0, 175)}
 
+//107 Redlights
+spriteset (spriteset_107_redlights_front_std,      "gfx/JRE/emu107/emu107_rev.png") { tmpl_std(0, 0) }
+spriteset (spriteset_107_redlights_back_std,       "gfx/JRE/emu107/emu107_rev.png") { tmpl_std_rev(0, 25) }
+spriteset (spriteset_107_redlights_front_joshin,   "gfx/JRE/emu107/emu107_rev.png") { tmpl_std(0, 50) }
+spriteset (spriteset_107_redlights_back_joshin,    "gfx/JRE/emu107/emu107_rev.png") { tmpl_std_rev(0, 75) }
+spriteset (spriteset_107_redlights_front_nikkored, "gfx/JRE/emu107/emu107_rev.png") { tmpl_std(0, 100) }
+spriteset (spriteset_107_redlights_back_nikkored,  "gfx/JRE/emu107/emu107_rev.png") { tmpl_std_rev(0, 125) }
+spriteset (spriteset_107_redlights_front_nikko,    "gfx/JRE/emu107/emu107_rev.png") { tmpl_std(0, 150) }
+spriteset (spriteset_107_redlights_back_nikko,     "gfx/JRE/emu107/emu107_rev.png") { tmpl_std_rev(0, 175) }
+alternative_sprites(spriteset_107_redlights_front_std,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRE/emu107/emu107_rev_32bpp.png") {tmpl_std(0, 0)}
+alternative_sprites(spriteset_107_redlights_back_std,       ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRE/emu107/emu107_rev_32bpp.png") {tmpl_std_rev(0, 25)}
+alternative_sprites(spriteset_107_redlights_front_joshin,   ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRE/emu107/emu107_rev_32bpp.png") {tmpl_std(0, 50)}
+alternative_sprites(spriteset_107_redlights_back_joshin,    ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRE/emu107/emu107_rev_32bpp.png") {tmpl_std_rev(0, 75)}
+alternative_sprites(spriteset_107_redlights_front_nikkored, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRE/emu107/emu107_rev_32bpp.png") {tmpl_std(0, 100)}
+alternative_sprites(spriteset_107_redlights_back_nikkored,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRE/emu107/emu107_rev_32bpp.png") {tmpl_std_rev(0, 125)}
+alternative_sprites(spriteset_107_redlights_front_nikko,    ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRE/emu107/emu107_rev_32bpp.png") {tmpl_std(0, 150)}
+alternative_sprites(spriteset_107_redlights_back_nikko,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRE/emu107/emu107_rev_32bpp.png") {tmpl_std_rev(0, 175)}
+
+/*---END OF SECTION---*/
+
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_107_gfx_headlightcheck_front_std, train_is_driving_backwards) {
+  1: spriteset_107_redlights_front_std;
+  default: spriteset_107_front_std;
+}
+switch(FEAT_TRAINS, PARENT, sw_107_gfx_headlightcheck_back_std, train_is_driving_backwards) {
+  1: spriteset_107_redlights_back_std;
+  default: spriteset_107_back_std;
+}
+switch(FEAT_TRAINS, PARENT, sw_107_gfx_headlightcheck_front_joshin, train_is_driving_backwards) {
+  1: spriteset_107_redlights_front_joshin;
+  default: spriteset_107_front_joshin;
+}
+switch(FEAT_TRAINS, PARENT, sw_107_gfx_headlightcheck_back_joshin, train_is_driving_backwards) {
+  1: spriteset_107_redlights_back_joshin;
+  default: spriteset_107_back_joshin;
+}
+switch(FEAT_TRAINS, PARENT, sw_107_gfx_headlightcheck_front_nikkored, train_is_driving_backwards) {
+  1: spriteset_107_redlights_front_nikkored;
+  default: spriteset_107_front_nikkored;
+}
+switch(FEAT_TRAINS, PARENT, sw_107_gfx_headlightcheck_back_nikkored, train_is_driving_backwards) {
+  1: spriteset_107_redlights_back_nikkored;
+  default: spriteset_107_back_nikkored;
+}
+switch(FEAT_TRAINS, PARENT, sw_107_gfx_headlightcheck_front_nikko, train_is_driving_backwards) {
+  1: spriteset_107_redlights_front_nikko;
+  default: spriteset_107_front_nikko;
+}
+switch(FEAT_TRAINS, PARENT, sw_107_gfx_headlightcheck_back_nikko, train_is_driving_backwards) {
+  1: spriteset_107_redlights_back_nikko;
+  default: spriteset_107_back_nikko;
+}
 /*---END OF SECTION---*/
 
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //107 Standard "Sandwich Train" Livery
 switch(FEAT_TRAINS, SELF, sw_107_gfx_frontback_std, vehicle_is_flipped) {
-  1: spriteset_107_back_std;
- default: spriteset_107_front_std;
+  1: sw_107_gfx_headlightcheck_back_std;
+ default: sw_107_gfx_headlightcheck_front_std;
 }
 
 //107 Joshin Electric Railway
 switch(FEAT_TRAINS, SELF, sw_107_gfx_frontback_joshin, vehicle_is_flipped) {
-  1: spriteset_107_back_joshin;
- default: spriteset_107_front_joshin;
+  1: sw_107_gfx_headlightcheck_back_joshin;
+ default: sw_107_gfx_headlightcheck_front_joshin;
 }
 
 //107 Nikko Line Red
 switch(FEAT_TRAINS, SELF, sw_107_gfx_frontback_nikkored, vehicle_is_flipped) {
-  1: spriteset_107_back_nikkored;
- default: spriteset_107_front_nikkored;
+  1: sw_107_gfx_headlightcheck_back_nikkored;
+ default: sw_107_gfx_headlightcheck_front_nikkored;
 }
 
 //107 Nikko Line "N"
 switch(FEAT_TRAINS, SELF, sw_107_gfx_frontback_nikko, vehicle_is_flipped) {
-  1: spriteset_107_back_nikko;
- default: spriteset_107_front_nikko;
+  1: sw_107_gfx_headlightcheck_back_nikko;
+ default: sw_107_gfx_headlightcheck_front_nikko;
 }
 /*---END OF SECTION---*/
 

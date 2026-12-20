@@ -24,6 +24,16 @@ spriteset (spriteset_165_back_panto,                     "gfx/OTHER/mucar.png") 
 
 alternative_sprites(spriteset_165_back_panto,                 ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JNR/emu165_169/Shonan/165-1-extra.png")             {tmpl_std_rev(0, 26)}
 
+//165 Redlights
+spriteset (spriteset_165_redlights_front,      "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_165_redlights_back,       "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_165_redlights_back_panto, "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_165_redlights_front,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/emu165_169/Shonan/165-1-1.png")     {tmpl_std(0, 26)}
+spriteset (spriteset_165_redlights_front_flip,      "gfx/OTHER/mucar.png") { tmpl_std_rev(0, 0) }
+alternative_sprites(spriteset_165_redlights_front_flip,      ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/emu165_169/Shonan/165-1-1.png")     {tmpl_std_rev(0, 26)}
+alternative_sprites(spriteset_165_redlights_back,       ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/emu165_169/Shonan/165-1-1.png")     {tmpl_std(0, 1)}
+alternative_sprites(spriteset_165_redlights_back_panto, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JNR/emu165_169/Shonan/165-1-extra.png") {tmpl_std(0, 1)}
+
 /*---END OF SECTION---*/
 
 /*---GFX: Pantograph Positions---*/
@@ -83,14 +93,29 @@ switch(FEAT_TRAINS,SELF, sw_165_gfx_pantograph_pos, num_vehs_in_vehid_chain){
 
 /*---END OF SECTION---*/
 
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_165_gfx_headlightcheck_front, train_is_driving_backwards) {
+  1: spriteset_165_redlights_front_flip;
+  default: spriteset_165_front;
+}
+switch(FEAT_TRAINS, PARENT, sw_165_gfx_headlightcheck_back, train_is_driving_backwards) {
+  1: spriteset_165_redlights_back;
+  default: spriteset_165_back;
+}
+switch(FEAT_TRAINS, PARENT, sw_165_gfx_headlightcheck_back_panto, train_is_driving_backwards) {
+  1: spriteset_165_redlights_back_panto;
+  default: spriteset_165_back_panto;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //165 series shonan
 switch(FEAT_TRAINS, SELF, sw_165_gfx_pantocheck, position_in_vehid_chain){
- 0: spriteset_165_back;
- default: spriteset_165_back_panto;
+ 0: sw_165_gfx_headlightcheck_back;
+ default: sw_165_gfx_headlightcheck_back_panto;
 }
 switch(FEAT_TRAINS, SELF, sw_165_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_165_front;
+ 0: sw_165_gfx_headlightcheck_front;
  default: sw_165_gfx_pantocheck;
 }
 

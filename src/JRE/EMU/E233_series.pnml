@@ -11,7 +11,11 @@ spriteset (spriteset_E233_midpan_chou,		                                        
 spriteset (spriteset_E233_midpant_chou,	                                                 "gfx/JRE/emuE233/E233-0_v2.png")            	 {tmpl_std(0, 100)}
 spriteset (spriteset_E233_middd_chou,                                                    "gfx/JRE/emuE233/E233-0_v2.png")              {tmpl_std(0, 125)}
 alternative_sprites(spriteset_E233_front_chou, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRE/emuE233/E233-0_v2_32bpp.png")        {tmpl_std(0, 0)}
+spriteset (spriteset_E233_front_chou_flip,	  	                                               "gfx/JRE/emuE233/E233-0_v2.png")          	   {tmpl_std_rev(0, 0)}
+alternative_sprites(spriteset_E233_front_chou_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRE/emuE233/E233-0_v2_32bpp.png")        {tmpl_std_rev(0, 0)}
 alternative_sprites(spriteset_E233_back_chou, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,        "gfx/JRE/emuE233/E233-0_v2_32bpp.png")        {tmpl_std(0, 25)}
+spriteset (spriteset_E233_back_chou_flip,	  	                                               "gfx/JRE/emuE233/E233-0_v2.png")              {tmpl_std_rev(0, 25)}
+alternative_sprites(spriteset_E233_back_chou_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,        "gfx/JRE/emuE233/E233-0_v2_32bpp.png")        {tmpl_std_rev(0, 25)}
 alternative_sprites(spriteset_E233_middle_chou, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,      "gfx/JRE/emuE233/E233-0_v2_32bpp.png")        {tmpl_std(0, 50)}
 alternative_sprites(spriteset_E233_midpan_chou, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,      "gfx/JRE/emuE233/E233-0_v2_32bpp.png")        {tmpl_std(0, 75)}
 alternative_sprites(spriteset_E233_midpant_chou, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE233/E233-0_v2_32bpp.png")        {tmpl_std(0, 100)}
@@ -27,7 +31,11 @@ spriteset (spriteset_E233_middle_kt,		                                          
 spriteset (spriteset_E233_midpan_kt,		                                                    "gfx/JRE/emuE233/E233-1000_v2.png") 	        {tmpl_std(0, 75)}
 spriteset (spriteset_E233_midpant_kt,	                                                      "gfx/JRE/emuE233/E233-1000_v2.png")          	{tmpl_std(0, 100)}
 alternative_sprites(spriteset_E233_front_kt, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,            "gfx/JRE/emuE233/E233-1000_v2_32bpp.png")     {tmpl_std(0, 0)}
+spriteset (spriteset_E233_front_kt_flip,	  	                                                    "gfx/JRE/emuE233/E233-1000_v2.png")           {tmpl_std_rev(0, 0)}
+alternative_sprites(spriteset_E233_front_kt_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,            "gfx/JRE/emuE233/E233-1000_v2_32bpp.png")     {tmpl_std_rev(0, 0)}
 alternative_sprites(spriteset_E233_back_kt, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/emuE233/E233-1000_v2_32bpp.png")     {tmpl_std(0, 25)}
+spriteset (spriteset_E233_back_kt_flip,	  	                                                    "gfx/JRE/emuE233/E233-1000_v2.png")           {tmpl_std_rev(0, 25)}
+alternative_sprites(spriteset_E233_back_kt_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/emuE233/E233-1000_v2_32bpp.png")     {tmpl_std_rev(0, 25)}
 alternative_sprites(spriteset_E233_middle_kt, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,           "gfx/JRE/emuE233/E233-1000_v2_32bpp.png")     {tmpl_std(0, 50)}
 alternative_sprites(spriteset_E233_midpan_kt, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,           "gfx/JRE/emuE233/E233-1000_v2_32bpp.png")     {tmpl_std(0, 75)}
 alternative_sprites(spriteset_E233_midpant_kt, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,          "gfx/JRE/emuE233/E233-1000_v2_32bpp.png")     {tmpl_std(0, 100)}
@@ -37,7 +45,9 @@ alternative_sprites(spriteset_E233_backpan_kt, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BP
 
 //E233-2000 Joban
 spriteset(spriteset_E233_front_2000, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,            "gfx/JRE/emuE233/E233-2000.png")     {tmpl_std(0, 0)}
+spriteset(spriteset_E233_front_2000_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,            "gfx/JRE/emuE233/E233-2000.png")     {tmpl_std_rev(0, 0)}
 spriteset(spriteset_E233_back_2000, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/emuE233/E233-2000.png")     {tmpl_std_rev(0, 25)}
+spriteset(spriteset_E233_back_2000_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/emuE233/E233-2000.png")     {tmpl_std(0, 25)}
 spriteset(spriteset_E233_middle_2000, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,           "gfx/JRE/emuE233/E233-2000.png")     {tmpl_std_rev(0, 100)}
 spriteset(spriteset_E233_midpan_2000, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,           "gfx/JRE/emuE233/E233-2000.png")     {tmpl_std_rev(0, 50)}
 spriteset(spriteset_E233_midpant_2000, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,          "gfx/JRE/emuE233/E233-2000.png")     {tmpl_std_rev(0, 75)}
@@ -50,7 +60,11 @@ spriteset (spriteset_E233_midpan_tk,		                                          
 spriteset (spriteset_E233_midpant_tk,	                                                   "gfx/JRE/emuE233/E233-3000_v2.png")           {tmpl_std(0, 100)}
 spriteset (spriteset_E233_middd_tk,   	                                                 "gfx/JRE/emuE233/E233-3000_v2.png")           {tmpl_std(0, 125)}
 alternative_sprites(spriteset_E233_front_tk, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,         "gfx/JRE/emuE233/E233-3000_v2_32bpp.png")     {tmpl_std(0, 0)}
+spriteset (spriteset_E233_front_tk_flip,	                                                   	 "gfx/JRE/emuE233/E233-3000_v2.png")           {tmpl_std_rev(0, 0)}
+alternative_sprites(spriteset_E233_front_tk_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,         "gfx/JRE/emuE233/E233-3000_v2_32bpp.png")     {tmpl_std_rev(0, 0)}
 alternative_sprites(spriteset_E233_back_tk, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,          "gfx/JRE/emuE233/E233-3000_v2_32bpp.png")     {tmpl_std(0, 25)}
+spriteset (spriteset_E233_back_tk_flip,	  	                                                 "gfx/JRE/emuE233/E233-3000_v2.png")           {tmpl_std_rev(0, 25)}
+alternative_sprites(spriteset_E233_back_tk_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,          "gfx/JRE/emuE233/E233-3000_v2_32bpp.png")     {tmpl_std_rev(0, 25)}
 alternative_sprites(spriteset_E233_middle_tk, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,        "gfx/JRE/emuE233/E233-3000_v2_32bpp.png")     {tmpl_std(0, 50)}
 alternative_sprites(spriteset_E233_midpan_tk, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,        "gfx/JRE/emuE233/E233-3000_v2_32bpp.png")     {tmpl_std_rev(0, 75)}
 alternative_sprites(spriteset_E233_midpant_tk, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRE/emuE233/E233-3000_v2_32bpp.png")     {tmpl_std(0, 100)}
@@ -66,7 +80,11 @@ spriteset (spriteset_E233_middle_keiyo,		"gfx/JRE/emuE233/E233-5000_v2.png")    
 spriteset (spriteset_E233_midpan_keiyo,		"gfx/JRE/emuE233/E233-5000_v2.png") 	          { tmpl_std(0, 75) }
 spriteset (spriteset_E233_midpant_keiyo,	  "gfx/JRE/emuE233/E233-5000_v2.png")          	{ tmpl_std(0, 100) }
 alternative_sprites(spriteset_E233_front_keiyo, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRE/emuE233/E233-5000_v2_32bpp.png")        {tmpl_std(0, 0)}
+spriteset (spriteset_E233_front_keiyo_flip,	  	"gfx/JRE/emuE233/E233-5000_v2.png")          	{ tmpl_std_rev(0, 0) }
+alternative_sprites(spriteset_E233_front_keiyo_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRE/emuE233/E233-5000_v2_32bpp.png")        {tmpl_std_rev(0, 0)}
 alternative_sprites(spriteset_E233_back_keiyo, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,        "gfx/JRE/emuE233/E233-5000_v2_32bpp.png")        {tmpl_std(0, 25)}
+spriteset (spriteset_E233_back_keiyo_flip,	  	"gfx/JRE/emuE233/E233-5000_v2.png")            { tmpl_std_rev(0, 25) }
+alternative_sprites(spriteset_E233_back_keiyo_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,        "gfx/JRE/emuE233/E233-5000_v2_32bpp.png")        {tmpl_std_rev(0, 25)}
 alternative_sprites(spriteset_E233_middle_keiyo, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,      "gfx/JRE/emuE233/E233-5000_v2_32bpp.png")        {tmpl_std(0, 50)}
 alternative_sprites(spriteset_E233_midpan_keiyo, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,      "gfx/JRE/emuE233/E233-5000_v2_32bpp.png")        {tmpl_std(0, 75)}
 alternative_sprites(spriteset_E233_midpant_keiyo, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE233/E233-5000_v2_32bpp.png")        {tmpl_std(0, 100)}
@@ -81,7 +99,11 @@ spriteset (spriteset_E233_middle_yoko,		"gfx/JRE/emuE233/E233-6000_v2.png")     
 spriteset (spriteset_E233_midpan_yoko,		"gfx/JRE/emuE233/E233-6000_v2.png") 	          { tmpl_std(0, 75) }
 spriteset (spriteset_E233_midpant_yoko,	  "gfx/JRE/emuE233/E233-6000_v2.png")          	{ tmpl_std(0, 100) }
 alternative_sprites(spriteset_E233_front_yoko, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRE/emuE233/E233-6000_v2_32bpp.png")        {tmpl_std(0, 0)}
+spriteset (spriteset_E233_front_yoko_flip,	  	"gfx/JRE/emuE233/E233-6000_v2.png")          	{ tmpl_std_rev(0, 0) }
+alternative_sprites(spriteset_E233_front_yoko_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRE/emuE233/E233-6000_v2_32bpp.png")        {tmpl_std_rev(0, 0)}
 alternative_sprites(spriteset_E233_back_yoko, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,        "gfx/JRE/emuE233/E233-6000_v2_32bpp.png")        {tmpl_std(0, 25)}
+spriteset (spriteset_E233_back_yoko_flip,	  	"gfx/JRE/emuE233/E233-6000_v2.png")            { tmpl_std_rev(0, 25) }
+alternative_sprites(spriteset_E233_back_yoko_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,        "gfx/JRE/emuE233/E233-6000_v2_32bpp.png")        {tmpl_std_rev(0, 25)}
 alternative_sprites(spriteset_E233_middle_yoko, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,      "gfx/JRE/emuE233/E233-6000_v2_32bpp.png")        {tmpl_std(0, 50)}
 alternative_sprites(spriteset_E233_midpan_yoko, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,      "gfx/JRE/emuE233/E233-6000_v2_32bpp.png")        {tmpl_std(0, 75)}
 alternative_sprites(spriteset_E233_midpant_yoko, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE233/E233-6000_v2_32bpp.png")        {tmpl_std(0, 100)}
@@ -96,7 +118,11 @@ spriteset (spriteset_E233_middle_saikyo,		"gfx/JRE/emuE233/E233-7000_v2.png")   
 spriteset (spriteset_E233_midpan_saikyo,		"gfx/JRE/emuE233/E233-7000_v2.png") 	          { tmpl_std(0, 75) }
 spriteset (spriteset_E233_midpant_saikyo,	  "gfx/JRE/emuE233/E233-7000_v2.png")          	{ tmpl_std(0, 100) }
 alternative_sprites(spriteset_E233_front_saikyo, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRE/emuE233/E233-7000_v2_32bpp.png")        {tmpl_std(0, 0)}
+spriteset (spriteset_E233_front_saikyo_flip,	  	"gfx/JRE/emuE233/E233-7000_v2.png")          	{ tmpl_std_rev(0, 0) }
+alternative_sprites(spriteset_E233_front_saikyo_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRE/emuE233/E233-7000_v2_32bpp.png")        {tmpl_std_rev(0, 0)}
 alternative_sprites(spriteset_E233_back_saikyo, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,        "gfx/JRE/emuE233/E233-7000_v2_32bpp.png")        {tmpl_std(0, 25)}
+spriteset (spriteset_E233_back_saikyo_flip,	  	"gfx/JRE/emuE233/E233-7000_v2.png")            { tmpl_std_rev(0, 25) }
+alternative_sprites(spriteset_E233_back_saikyo_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,        "gfx/JRE/emuE233/E233-7000_v2_32bpp.png")        {tmpl_std_rev(0, 25)}
 alternative_sprites(spriteset_E233_middle_saikyo, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,      "gfx/JRE/emuE233/E233-7000_v2_32bpp.png")        {tmpl_std(0, 50)}
 alternative_sprites(spriteset_E233_midpan_saikyo, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,      "gfx/JRE/emuE233/E233-7000_v2_32bpp.png")        {tmpl_std(0, 75)}
 alternative_sprites(spriteset_E233_midpant_saikyo, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE233/E233-7000_v2_32bpp.png")        {tmpl_std(0, 100)}
@@ -111,7 +137,11 @@ spriteset (spriteset_E233_middle_nanbu,		"gfx/JRE/emuE233/E233-8000_v3.png")    
 spriteset (spriteset_E233_midpan_nanbu,		"gfx/JRE/emuE233/E233-8000_v3.png") 	          { tmpl_std(0, 75) }
 spriteset (spriteset_E233_midpant_nanbu,	  "gfx/JRE/emuE233/E233-8000_v3.png")          	{ tmpl_std(0, 100) }
 alternative_sprites(spriteset_E233_front_nanbu, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRE/emuE233/E233-8000_v3_32bpp.png")        {tmpl_std(0, 0)}
+spriteset (spriteset_E233_front_nanbu_flip,	  	"gfx/JRE/emuE233/E233-8000_v3.png")          	{ tmpl_std_rev(0, 0) }
+alternative_sprites(spriteset_E233_front_nanbu_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRE/emuE233/E233-8000_v3_32bpp.png")        {tmpl_std_rev(0, 0)}
 alternative_sprites(spriteset_E233_back_nanbu, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,        "gfx/JRE/emuE233/E233-8000_v3_32bpp.png")        {tmpl_std(0, 25)}
+spriteset (spriteset_E233_back_nanbu_flip,	  	"gfx/JRE/emuE233/E233-8000_v3.png")            { tmpl_std_rev(0, 25) }
+alternative_sprites(spriteset_E233_back_nanbu_flip, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,        "gfx/JRE/emuE233/E233-8000_v3_32bpp.png")        {tmpl_std_rev(0, 25)}
 alternative_sprites(spriteset_E233_middle_nanbu, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,      "gfx/JRE/emuE233/E233-8000_v3_32bpp.png")        {tmpl_std(0, 50)}
 alternative_sprites(spriteset_E233_midpan_nanbu, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,      "gfx/JRE/emuE233/E233-8000_v3_32bpp.png")        {tmpl_std(0, 75)}
 alternative_sprites(spriteset_E233_midpant_nanbu, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRE/emuE233/E233-8000_v3_32bpp.png")        {tmpl_std(0, 100)}
@@ -305,9 +335,17 @@ switch(FEAT_TRAINS, SELF, sw_E233_gfx_pantocheck_chou, position_in_vehid_chain){
  0: spriteset_E233_back_chou;
  default: spriteset_E233_backpan_chou;
 }
+switch(FEAT_TRAINS, PARENT, sw_E233_gfx_headlightcheck_front_chou, train_is_driving_backwards) {
+  1: spriteset_E233_back_chou_flip;
+  default: spriteset_E233_front_chou;
+}
+switch(FEAT_TRAINS, PARENT, sw_E233_gfx_headlightcheck_back_chou, train_is_driving_backwards) {
+  1: spriteset_E233_front_chou_flip;
+  default: sw_E233_gfx_pantocheck_chou;
+}
 switch(FEAT_TRAINS, SELF, sw_E233_gfx_frontback_flipcheck_chou, vehicle_is_flipped){
- 0: spriteset_E233_front_chou;
- default: sw_E233_gfx_pantocheck_chou;
+ 0: sw_E233_gfx_headlightcheck_front_chou;
+ default: sw_E233_gfx_headlightcheck_back_chou;
 }
 
 //E233-1000 Keihin-Touhoku Line
@@ -315,9 +353,17 @@ switch(FEAT_TRAINS, SELF, sw_E233_gfx_pantocheck_kt, position_in_vehid_chain){
  0: spriteset_E233_back_kt;
  default: spriteset_E233_backpan_kt;
 }
+switch(FEAT_TRAINS, PARENT, sw_E233_gfx_headlightcheck_front_kt, train_is_driving_backwards) {
+  1: spriteset_E233_back_kt_flip;
+  default: spriteset_E233_front_kt;
+}
+switch(FEAT_TRAINS, PARENT, sw_E233_gfx_headlightcheck_back_kt, train_is_driving_backwards) {
+  1: spriteset_E233_front_kt_flip;
+  default: sw_E233_gfx_pantocheck_kt;
+}
 switch(FEAT_TRAINS, SELF, sw_E233_gfx_frontback_flipcheck_kt, vehicle_is_flipped){
- 0: spriteset_E233_front_kt;
- default: sw_E233_gfx_pantocheck_kt;
+ 0: sw_E233_gfx_headlightcheck_front_kt;
+ default: sw_E233_gfx_headlightcheck_back_kt;
 }
 
 //2000 Joban
@@ -325,9 +371,17 @@ switch(FEAT_TRAINS, SELF, sw_E233_gfx_pantocheck_2000, position_in_vehid_chain){
  0: spriteset_E233_back_2000;
  default: spriteset_E233_back_2000;
 }
+switch(FEAT_TRAINS, PARENT, sw_E233_gfx_headlightcheck_front_2000, train_is_driving_backwards) {
+  1: spriteset_E233_back_2000_flip;
+  default: spriteset_E233_front_2000;
+}
+switch(FEAT_TRAINS, PARENT, sw_E233_gfx_headlightcheck_back_2000, train_is_driving_backwards) {
+  1: spriteset_E233_front_2000_flip;
+  default: sw_E233_gfx_pantocheck_2000;
+}
 switch(FEAT_TRAINS, SELF, sw_E233_gfx_frontback_flipcheck_2000, vehicle_is_flipped){
- 0: spriteset_E233_front_2000;
- default: sw_E233_gfx_pantocheck_2000;
+ 0: sw_E233_gfx_headlightcheck_front_2000;
+ default: sw_E233_gfx_headlightcheck_back_2000;
 }
 
 //E233-3000 Tokaido
@@ -335,9 +389,17 @@ switch(FEAT_TRAINS, SELF, sw_E233_gfx_pantocheck_tk, position_in_vehid_chain){
  0: spriteset_E233_back_tk;
  default: spriteset_E233_backpan_tk;
 }
+switch(FEAT_TRAINS, PARENT, sw_E233_gfx_headlightcheck_front_tk, train_is_driving_backwards) {
+  1: spriteset_E233_back_tk_flip;
+  default: spriteset_E233_front_tk;
+}
+switch(FEAT_TRAINS, PARENT, sw_E233_gfx_headlightcheck_back_tk, train_is_driving_backwards) {
+  1: spriteset_E233_front_tk_flip;
+  default: sw_E233_gfx_pantocheck_tk;
+}
 switch(FEAT_TRAINS, SELF, sw_E233_gfx_frontback_flipcheck_tk, vehicle_is_flipped){
- 0: spriteset_E233_front_tk;
- default: sw_E233_gfx_pantocheck_tk;
+ 0: sw_E233_gfx_headlightcheck_front_tk;
+ default: sw_E233_gfx_headlightcheck_back_tk;
 }
 
 //E233-5000 Keiyo Line
@@ -345,9 +407,17 @@ switch(FEAT_TRAINS, SELF, sw_E233_gfx_pantocheck_keiyo, position_in_vehid_chain)
  0: spriteset_E233_back_keiyo;
  default: spriteset_E233_backpan_keiyo;
 }
+switch(FEAT_TRAINS, PARENT, sw_E233_gfx_headlightcheck_front_keiyo, train_is_driving_backwards) {
+  1: spriteset_E233_back_keiyo_flip;
+  default: spriteset_E233_front_keiyo;
+}
+switch(FEAT_TRAINS, PARENT, sw_E233_gfx_headlightcheck_back_keiyo, train_is_driving_backwards) {
+  1: spriteset_E233_front_keiyo_flip;
+  default: sw_E233_gfx_pantocheck_keiyo;
+}
 switch(FEAT_TRAINS, SELF, sw_E233_gfx_frontback_flipcheck_keiyo, vehicle_is_flipped){
- 0: spriteset_E233_front_keiyo;
- default: sw_E233_gfx_pantocheck_keiyo;
+ 0: sw_E233_gfx_headlightcheck_front_keiyo;
+ default: sw_E233_gfx_headlightcheck_back_keiyo;
 }
 
 //E233-6000 Yokoyama Line
@@ -355,9 +425,17 @@ switch(FEAT_TRAINS, SELF, sw_E233_gfx_pantocheck_yoko, position_in_vehid_chain){
  0: spriteset_E233_back_yoko;
  default: spriteset_E233_backpan_yoko;
 }
+switch(FEAT_TRAINS, PARENT, sw_E233_gfx_headlightcheck_front_yoko, train_is_driving_backwards) {
+  1: spriteset_E233_back_yoko_flip;
+  default: spriteset_E233_front_yoko;
+}
+switch(FEAT_TRAINS, PARENT, sw_E233_gfx_headlightcheck_back_yoko, train_is_driving_backwards) {
+  1: spriteset_E233_front_yoko_flip;
+  default: sw_E233_gfx_pantocheck_yoko;
+}
 switch(FEAT_TRAINS, SELF, sw_E233_gfx_frontback_flipcheck_yoko, vehicle_is_flipped){
- 0: spriteset_E233_front_yoko;
- default: sw_E233_gfx_pantocheck_yoko;
+ 0: sw_E233_gfx_headlightcheck_front_yoko;
+ default: sw_E233_gfx_headlightcheck_back_yoko;
 }
 
 //E233-7000 Saikyo Line
@@ -365,9 +443,17 @@ switch(FEAT_TRAINS, SELF, sw_E233_gfx_pantocheck_saikyo, position_in_vehid_chain
  0: spriteset_E233_back_saikyo;
  default: spriteset_E233_backpan_saikyo;
 }
+switch(FEAT_TRAINS, PARENT, sw_E233_gfx_headlightcheck_front_saikyo, train_is_driving_backwards) {
+  1: spriteset_E233_back_saikyo_flip;
+  default: spriteset_E233_front_saikyo;
+}
+switch(FEAT_TRAINS, PARENT, sw_E233_gfx_headlightcheck_back_saikyo, train_is_driving_backwards) {
+  1: spriteset_E233_front_saikyo_flip;
+  default: sw_E233_gfx_pantocheck_saikyo;
+}
 switch(FEAT_TRAINS, SELF, sw_E233_gfx_frontback_flipcheck_saikyo, vehicle_is_flipped){
- 0: spriteset_E233_front_saikyo;
- default: sw_E233_gfx_pantocheck_saikyo;
+ 0: sw_E233_gfx_headlightcheck_front_saikyo;
+ default: sw_E233_gfx_headlightcheck_back_saikyo;
 }
 
 //E233-8000 Nannbu Line
@@ -375,9 +461,17 @@ switch(FEAT_TRAINS, SELF, sw_E233_gfx_pantocheck_nanbu, position_in_vehid_chain)
  0: spriteset_E233_back_nanbu;
  default: spriteset_E233_backpan_nanbu;
 }
+switch(FEAT_TRAINS, PARENT, sw_E233_gfx_headlightcheck_front_nanbu, train_is_driving_backwards) {
+  1: spriteset_E233_back_nanbu_flip;
+  default: spriteset_E233_front_nanbu;
+}
+switch(FEAT_TRAINS, PARENT, sw_E233_gfx_headlightcheck_back_nanbu, train_is_driving_backwards) {
+  1: spriteset_E233_front_nanbu_flip;
+  default: sw_E233_gfx_pantocheck_nanbu;
+}
 switch(FEAT_TRAINS, SELF, sw_E233_gfx_frontback_flipcheck_nanbu, vehicle_is_flipped){
- 0: spriteset_E233_front_nanbu;
- default: sw_E233_gfx_pantocheck_nanbu;
+ 0: sw_E233_gfx_headlightcheck_front_nanbu;
+ default: sw_E233_gfx_headlightcheck_back_nanbu;
 }
 
 /*---END OF SECTION---*/

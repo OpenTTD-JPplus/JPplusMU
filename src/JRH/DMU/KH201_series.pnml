@@ -8,7 +8,15 @@ spriteset(spriteset_KH201_back_std,     "gfx/OTHER/mucar.png")      {tmpl_std(0,
 spriteset(spriteset_KH201_mid_std,     "gfx/OTHER/mucar.png")      {tmpl_std(0, 0)}
 
 alternative_sprites(spriteset_KH201_front_std,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRH/dmuKH201/201.png")      {tmpl_std(0, 1)}
+
+spriteset(spriteset_KH201_redlights_front_std,     "gfx/OTHER/mucar.png")      {tmpl_std(0, 0)}
+alternative_sprites(spriteset_KH201_redlights_front_std,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRH/dmuKH201/201.png")      {tmpl_std_rev(0, 26)}
 alternative_sprites(spriteset_KH201_back_std,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRH/dmuKH201/201.png")      {tmpl_std_rev(0, 26)}
+
+spriteset(spriteset_KH201_redlights_back_std,     "gfx/OTHER/mucar.png")      {tmpl_std(0, 0)}
+alternative_sprites(spriteset_KH201_redlights_back_std,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRH/dmuKH201/201.png")      {tmpl_std_rev(0, 1)}
+spriteset(spriteset_KH201_redlights_back_std_flip,     "gfx/OTHER/mucar.png")      {tmpl_std_rev(0, 0)}
+alternative_sprites(spriteset_KH201_redlights_back_std_flip,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRH/dmuKH201/201.png")      {tmpl_std(0, 1)}
 alternative_sprites(spriteset_KH201_mid_std,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,     "gfx/JRH/dmuKH201/201.png")      {tmpl_std(0, 51)}
 
 /*---END OF SECTION---*/
@@ -21,13 +29,24 @@ switch(FEAT_TRAINS, SELF, sw_KH201_gfx_pantograph_pos_std, num_vehs_in_vehid_cha
   default : sw_KH201_gfx_pantograph_pos_std_sw1;
 }
 /*---END OF SECTION---*/
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_KH201_gfx_headlightcheck_front_std, train_is_driving_backwards) {
+  1: spriteset_KH201_redlights_front_std;
+  default: spriteset_KH201_front_std;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH201_gfx_headlightcheck_back_std, train_is_driving_backwards) {
+  1: spriteset_KH201_redlights_back_std_flip;
+  default: spriteset_KH201_back_std;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches---*/
 switch(FEAT_TRAINS, SELF, sw_KH201_gfx_pantocheck_std, position_in_vehid_chain){
- 0: spriteset_KH201_back_std;
-default: spriteset_KH201_back_std;
+ 0: sw_KH201_gfx_headlightcheck_back_std;
+default: sw_KH201_gfx_headlightcheck_back_std;
 }
 switch(FEAT_TRAINS, SELF, sw_KH201_gfx_frontback_flipcheck_std, vehicle_is_flipped){
- 0: spriteset_KH201_front_std;
+ 0: sw_KH201_gfx_headlightcheck_front_std;
  default: sw_KH201_gfx_pantocheck_std;
 }
 /*---END OF SECTION---*/

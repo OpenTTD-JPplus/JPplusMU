@@ -8,12 +8,27 @@ spriteset(spriteset_6340_front,           ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,   
 spriteset(spriteset_6340_back,            ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JGR/emu6340/6340.png")        {tmpl_dh_28px_7l_rev(0, 96)}
 spriteset(spriteset_6340_mid,             ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JGR/emu6340/6340.png")        {tmpl_dh_28px_7l(0, 48)}
 
+//6340 Redlights
+spriteset(spriteset_6340_redlights_front, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JGR/emu6340/6340.png") {tmpl_dh_28px_7l_rev(0, 24)}
+spriteset(spriteset_6340_redlights_back,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JGR/emu6340/6340.png") {tmpl_dh_28px_7l_rev(0, 72)}
+
+/*---END OF SECTION---*/
+
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_6340_gfx_headlightcheck_front, train_is_driving_backwards) {
+  1: spriteset_6340_redlights_front;
+  default: spriteset_6340_front;
+}
+switch(FEAT_TRAINS, PARENT, sw_6340_gfx_headlightcheck_back, train_is_driving_backwards) {
+  1: spriteset_6340_redlights_back;
+  default: spriteset_6340_back;
+}
 /*---END OF SECTION---*/
 
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 switch(FEAT_TRAINS, SELF, sw_6340_gfx_frontback, vehicle_is_flipped) {
-  1: spriteset_6340_back;
- default: spriteset_6340_front;
+  1: sw_6340_gfx_headlightcheck_back;
+ default: sw_6340_gfx_headlightcheck_front;
 }
 /*---END OF SECTION---*/
 

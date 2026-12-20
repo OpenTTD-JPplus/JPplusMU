@@ -7,11 +7,15 @@ alternative_sprites(spriteset_KHE120_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BP
 spriteset (spriteset_KHE120_orange,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KHE120_orange,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKHE120/kihaE120.png")           {tmpl_std(0, 25)}
+spriteset (spriteset_KHE120_orange_drvback,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KHE120_orange_drvback,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKHE120/kihaE120.png")           {tmpl_std(0, 0)}
 
 //KHE120 New Green
 spriteset (spriteset_KHE120_green,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KHE120_green,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKHE120/kihaE120.png")           {tmpl_std(0, 75)}
+spriteset (spriteset_KHE120_green_drvback,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KHE120_green_drvback,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKHE120/kihaE120.png")           {tmpl_std(0, 50)}
 
 
 
@@ -22,9 +26,19 @@ alternative_sprites(spriteset_KHE120_green,         ZOOM_LEVEL_NORMAL, BIT_DEPTH
 
 /*---GFX: Livery Refitting Switches---*/
 //Main Switches
+/*---DRIVING BACKWARDS HEADLIGHT CHECKS---*/
+switch(FEAT_TRAINS, PARENT, sw_KHE120_orange_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KHE120_orange_drvback;
+  default: spriteset_KHE120_orange;
+}
+switch(FEAT_TRAINS, PARENT, sw_KHE120_green_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KHE120_green_drvback;
+  default: spriteset_KHE120_green;
+}
+/*---END OF SECTION---*/
 switch(FEAT_TRAINS, SELF, sw_KHE120_gfx_main, cargo_subtype) {
-  1: spriteset_KHE120_green;
-  0: spriteset_KHE120_orange;
+  1: sw_KHE120_green_hlcheck;
+  0: sw_KHE120_orange_hlcheck;
 }
 
 //Menu Switches

@@ -48,33 +48,97 @@ alternative_sprites(spriteset_811_front_spaceworldnew,         ZOOM_LEVEL_NORMAL
 alternative_sprites(spriteset_811_back_spaceworldnew,          ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRK/emu811/spaceworldnew/811-3-2.png")        {tmpl_std_rev(0, 26)}
 alternative_sprites(spriteset_811_mid_spaceworldnew,           ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRK/emu811/spaceworldnew/811-3-3.png")           {tmpl_std_rev(0, 1)}
 
+spriteset (spriteset_811_redlights_front,             "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_811_redlights_front,    ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRK/emu811/Initial/811-1-1.png") {tmpl_std_rev(0, 26)}
+spriteset (spriteset_811_redlights_back,              "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_811_redlights_back,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRK/emu811/Initial/811-1-2.png") {tmpl_std(0, 1)}
+spriteset (spriteset_811_redlights_front_renewal,     "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_811_redlights_front_renewal, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRK/emu811/Renewal/811-5-1.png") {tmpl_std_rev(0, 26)}
+spriteset (spriteset_811_redlights_back_renewal,      "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_811_redlights_back_renewal, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRK/emu811/Renewal/811-5-2.png") {tmpl_std(0, 1)}
+spriteset (spriteset_811_redlights_front_greenland,   "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_811_redlights_front_greenland, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRK/emu811/greenland/811-4-1.png") {tmpl_std_rev(0, 26)}
+spriteset (spriteset_811_redlights_back_greenland,    "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_811_redlights_back_greenland, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRK/emu811/greenland/811-4-2.png") {tmpl_std(0, 1)}
+spriteset (spriteset_811_redlights_front_spaceworld,  "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_811_redlights_front_spaceworld, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRK/emu811/spaceworld/811-2-1.png") {tmpl_std_rev(0, 26)}
+spriteset (spriteset_811_redlights_back_spaceworld,   "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_811_redlights_back_spaceworld, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRK/emu811/spaceworld/811-2-2.png") {tmpl_std(0, 1)}
+spriteset (spriteset_811_redlights_front_spaceworldnew, "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_811_redlights_front_spaceworldnew, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRK/emu811/spaceworldnew/811-3-1.png") {tmpl_std_rev(0, 26)}
+spriteset (spriteset_811_redlights_back_spaceworldnew, "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_811_redlights_back_spaceworldnew, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRK/emu811/spaceworldnew/811-3-2.png") {tmpl_std(0, 1)}
+
+/*---END OF SECTION---*/
+
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_811_gfx_headlightcheck_front, train_is_driving_backwards) {
+  1: spriteset_811_redlights_front;
+  default: spriteset_811_front;
+}
+switch(FEAT_TRAINS, PARENT, sw_811_gfx_headlightcheck_back, train_is_driving_backwards) {
+  1: spriteset_811_redlights_back;
+  default: spriteset_811_back;
+}
+switch(FEAT_TRAINS, PARENT, sw_811_gfx_headlightcheck_front_renewal, train_is_driving_backwards) {
+  1: spriteset_811_redlights_front_renewal;
+  default: spriteset_811_front_renewal;
+}
+switch(FEAT_TRAINS, PARENT, sw_811_gfx_headlightcheck_back_renewal, train_is_driving_backwards) {
+  1: spriteset_811_redlights_back_renewal;
+  default: spriteset_811_back_renewal;
+}
+switch(FEAT_TRAINS, PARENT, sw_811_gfx_headlightcheck_front_greenland, train_is_driving_backwards) {
+  1: spriteset_811_redlights_front_greenland;
+  default: spriteset_811_front_greenland;
+}
+switch(FEAT_TRAINS, PARENT, sw_811_gfx_headlightcheck_back_greenland, train_is_driving_backwards) {
+  1: spriteset_811_redlights_back_greenland;
+  default: spriteset_811_back_greenland;
+}
+switch(FEAT_TRAINS, PARENT, sw_811_gfx_headlightcheck_front_spaceworld, train_is_driving_backwards) {
+  1: spriteset_811_redlights_front_spaceworld;
+  default: spriteset_811_front_spaceworld;
+}
+switch(FEAT_TRAINS, PARENT, sw_811_gfx_headlightcheck_back_spaceworld, train_is_driving_backwards) {
+  1: spriteset_811_redlights_back_spaceworld;
+  default: spriteset_811_back_spaceworld;
+}
+switch(FEAT_TRAINS, PARENT, sw_811_gfx_headlightcheck_front_spaceworldnew, train_is_driving_backwards) {
+  1: spriteset_811_redlights_front_spaceworldnew;
+  default: spriteset_811_front_spaceworldnew;
+}
+switch(FEAT_TRAINS, PARENT, sw_811_gfx_headlightcheck_back_spaceworldnew, train_is_driving_backwards) {
+  1: spriteset_811_redlights_back_spaceworldnew;
+  default: spriteset_811_back_spaceworldnew;
+}
 /*---END OF SECTION---*/
 
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //811 Orginal
 switch(FEAT_TRAINS, SELF, sw_811_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_811_front;
- default: spriteset_811_back;
+ 0: sw_811_gfx_headlightcheck_front;
+ default: sw_811_gfx_headlightcheck_back;
 }
 //811 Renewal
 switch(FEAT_TRAINS, SELF, sw_811_renewal_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_811_front_renewal;
- default: spriteset_811_back_renewal;
+ 0: sw_811_gfx_headlightcheck_front_renewal;
+ default: sw_811_gfx_headlightcheck_back_renewal;
 }
 //811 Greenland
 switch(FEAT_TRAINS, SELF, sw_811_greenland_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_811_front_greenland;
- default: spriteset_811_back_greenland;
+ 0: sw_811_gfx_headlightcheck_front_greenland;
+ default: sw_811_gfx_headlightcheck_back_greenland;
 }
 //811 Spaceworld
 switch(FEAT_TRAINS, SELF, sw_811_spaceworld_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_811_front_spaceworld;
- default: spriteset_811_back_spaceworld;
+ 0: sw_811_gfx_headlightcheck_front_spaceworld;
+ default: sw_811_gfx_headlightcheck_back_spaceworld;
 }
 //811 Spaceworld New
 switch(FEAT_TRAINS, SELF, sw_811_spaceworldnew_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_811_front_spaceworldnew;
- default: spriteset_811_back_spaceworldnew;
+ 0: sw_811_gfx_headlightcheck_front_spaceworldnew;
+ default: sw_811_gfx_headlightcheck_back_spaceworldnew;
 }
 /*---END OF SECTION---*/
 

@@ -62,24 +62,51 @@ switch(FEAT_TRAINS,SELF, sw_E235_gfx_pantograph_pos_yoko, num_vehs_in_vehid_chai
 }
 /*---END OF SECTION---*/
 
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_E235_gfx_headlightcheck_front_yama, train_is_driving_backwards) {
+  1: spriteset_E235_back_yama;
+  default: spriteset_E235_front_yama;
+}
+switch(FEAT_TRAINS, PARENT, sw_E235_gfx_headlightcheck_back_yama, train_is_driving_backwards) {
+  1: spriteset_E235_front_yama;
+  default: spriteset_E235_back_yama;
+}
+switch(FEAT_TRAINS, PARENT, sw_E235_gfx_headlightcheck_back_panto_yama, train_is_driving_backwards) {
+  1: spriteset_E235_front_yama;
+  default: spriteset_E235_backpant_yama;
+}
+switch(FEAT_TRAINS, PARENT, sw_E235_gfx_headlightcheck_front_yoko, train_is_driving_backwards) {
+  1: spriteset_E235_back_yoko;
+  default: spriteset_E235_front_yoko;
+}
+switch(FEAT_TRAINS, PARENT, sw_E235_gfx_headlightcheck_back_yoko, train_is_driving_backwards) {
+  1: spriteset_E235_front_yoko;
+  default: spriteset_E235_back_yoko;
+}
+switch(FEAT_TRAINS, PARENT, sw_E235_gfx_headlightcheck_back_panto_yoko, train_is_driving_backwards) {
+  1: spriteset_E235_front_yoko;
+  default: spriteset_E235_backpant_yoko;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //E235-0 Yamanote
 switch(FEAT_TRAINS, SELF, sw_E235_gfx_pantocheck_yama, position_in_vehid_chain){
- 0: spriteset_E235_back_yama;
- default: spriteset_E235_backpant_yama;
+ 0: sw_E235_gfx_headlightcheck_back_yama;
+ default: sw_E235_gfx_headlightcheck_back_panto_yama;
 }
 switch(FEAT_TRAINS, SELF, sw_E235_gfx_frontback_flipcheck_yama, vehicle_is_flipped){
- 0: spriteset_E235_front_yama;
+ 0: sw_E235_gfx_headlightcheck_front_yama;
  default: sw_E235_gfx_pantocheck_yama;
 }
 
 //E235-1000 Yokosuka
 switch(FEAT_TRAINS, SELF, sw_E235_gfx_pantocheck_yoko, position_in_vehid_chain){
- 0: spriteset_E235_back_yoko;
- default: spriteset_E235_backpant_yoko;
+ 0: sw_E235_gfx_headlightcheck_back_yoko;
+ default: sw_E235_gfx_headlightcheck_back_panto_yoko;
 }
 switch(FEAT_TRAINS, SELF, sw_E235_gfx_frontback_flipcheck_yoko, vehicle_is_flipped){
- 0: spriteset_E235_front_yoko;
+ 0: sw_E235_gfx_headlightcheck_front_yoko;
  default: sw_E235_gfx_pantocheck_yoko;
 }
 /*---END OF SECTION---*/

@@ -4,6 +4,7 @@ spriteset(spriteset_H100_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,          
 
 //H100 JR
 spriteset(spriteset_H100_inital,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRH/dmuH100/h100.png")           {tmpl_std(0, 0)}
+spriteset(spriteset_H100_inital_drvback,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRH/dmuH100/h100.png")           {tmpl_std_rev(0, 25)}
 
 /*---END OF SECTION---*/
 
@@ -13,8 +14,14 @@ spriteset(spriteset_H100_inital,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,    
 
 /*---GFX: Livery Refitting Switches---*/
 //Main Switches
+/*---DRIVING BACKWARDS HEADLIGHT CHECKS---*/
+switch(FEAT_TRAINS, PARENT, sw_H100_inital_hlcheck, train_is_driving_backwards) {
+  1: spriteset_H100_inital_drvback;
+  default: spriteset_H100_inital;
+}
+/*---END OF SECTION---*/
 switch(FEAT_TRAINS, SELF, sw_H100_gfx_main, cargo_subtype) {
-  0: spriteset_H100_inital;
+  0: sw_H100_inital_hlcheck;
 }
 
 //Menu Switches

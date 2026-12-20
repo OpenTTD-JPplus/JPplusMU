@@ -17,6 +17,14 @@ alternative_sprites(spriteset_221_back_dp,          ZOOM_LEVEL_NORMAL, BIT_DEPTH
 alternative_sprites(spriteset_221_mid,           ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRW/emu221/221-1-4.png")           {tmpl_std_rev(0, 1)}
 alternative_sprites(spriteset_221_mid_panto,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JRW/emu221/221-1-5.png")           {tmpl_std_rev(0, 1)}
 
+//221 Redlights
+spriteset (spriteset_221_redlights_front,    "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_221_redlights_back_sp,  "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_221_redlights_back_dp,  "gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_221_redlights_front,    ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRW/emu221/221-1-1.png") {tmpl_std_rev(0, 26)}
+alternative_sprites(spriteset_221_redlights_back_sp,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRW/emu221/221-1-2.png") {tmpl_std(0, 1)}
+alternative_sprites(spriteset_221_redlights_back_dp,  ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP, "gfx/JRW/emu221/221-1-3.png") {tmpl_std(0, 1)}
+
 
 
 /*---GFX: Pantograph Positions---*/
@@ -36,16 +44,31 @@ switch(FEAT_TRAINS,SELF, sw_221_gfx_pantograph_pos, num_vehs_in_vehid_chain){
 }
 /*---END OF SECTION---*/
 
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, PARENT, sw_221_gfx_headlightcheck_front, train_is_driving_backwards) {
+  1: spriteset_221_redlights_front;
+  default: spriteset_221_front;
+}
+switch(FEAT_TRAINS, PARENT, sw_221_gfx_headlightcheck_back_sp, train_is_driving_backwards) {
+  1: spriteset_221_redlights_back_sp;
+  default: spriteset_221_back_sp;
+}
+switch(FEAT_TRAINS, PARENT, sw_221_gfx_headlightcheck_back_dp, train_is_driving_backwards) {
+  1: spriteset_221_redlights_back_dp;
+  default: spriteset_221_back_dp;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //221 Sinlge-Pantograph
 switch(FEAT_TRAINS, SELF, sw_221_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_221_front;
- default: spriteset_221_back_sp;
+ 0: sw_221_gfx_headlightcheck_front;
+ default: sw_221_gfx_headlightcheck_back_sp;
 }
 //221 Dual-Pantograph
 switch(FEAT_TRAINS, SELF, sw_221dp_gfx_frontback_flipcheck, vehicle_is_flipped){
- 0: spriteset_221_front;
- default: spriteset_221_back_dp;
+ 0: sw_221_gfx_headlightcheck_front;
+ default: sw_221_gfx_headlightcheck_back_dp;
 }
 /*---END OF SECTION---*/
 

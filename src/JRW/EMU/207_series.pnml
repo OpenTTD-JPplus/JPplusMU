@@ -19,16 +19,20 @@ spriteset (spriteset_207_mid_jrw,	      	"gfx/JRW/emu207/jrw207_original.png")  
 //207 Repaint
 spriteset (spriteset_207_front_tp_repaint,	  "gfx/JRW/emu207/jrw207_repaint.png")          	{ tmpl_std_panto25(0, 0) }
 spriteset (spriteset_207_front_np_repaint,	 	"gfx/JRW/emu207/jrw207_repaint.png")           	{ tmpl_std(0, 102) }
+spriteset (spriteset_207_front_np_repaint_flip,	 	"gfx/JRW/emu207/jrw207_repaint.png")           	{ tmpl_std_rev(0, 102) }
 spriteset (spriteset_207_back_tp_repaint,	  	"gfx/JRW/emu207/jrw207_repaint.png")          	{ tmpl_std_panto25(0, 127) }
 spriteset (spriteset_207_back_np_repaint,	  	"gfx/JRW/emu207/jrw207_repaint.png")           	{ tmpl_std(0, 77) }
+spriteset (spriteset_207_back_np_repaint_flip,	  	"gfx/JRW/emu207/jrw207_repaint.png")           	{ tmpl_std_rev(0, 77) }
 spriteset (spriteset_207_mid_tp_repaint,	  	"gfx/JRW/emu207/jrw207_repaint.png")           	{ tmpl_std_panto25(0, 26) }
 spriteset (spriteset_207_mid_repaint,	       	"gfx/JRW/emu207/jrw207_repaint.png")           	{ tmpl_std(0, 52) }
 
 //207 Refurb
 spriteset (spriteset_207_front_tp_refurb,	  "gfx/JRW/emu207/jrw207_refurb.png")          	{ tmpl_std_panto25(0, 0) }
 spriteset (spriteset_207_front_np_refurb,	 	"gfx/JRW/emu207/jrw207_refurb.png")           	{ tmpl_std(0, 102) }
+spriteset (spriteset_207_front_np_refurb_flip,	 	"gfx/JRW/emu207/jrw207_refurb.png")           	{ tmpl_std_rev(0, 102) }
 spriteset (spriteset_207_back_tp_refurb,	  	"gfx/JRW/emu207/jrw207_refurb.png")          	{ tmpl_std_panto25(0, 127) }
 spriteset (spriteset_207_back_np_refurb,	  	"gfx/JRW/emu207/jrw207_refurb.png")           	{ tmpl_std(0, 77) }
+spriteset (spriteset_207_back_np_refurb_flip,	  	"gfx/JRW/emu207/jrw207_refurb.png")           	{ tmpl_std_rev(0, 77) }
 spriteset (spriteset_207_mid_tp_refurb,	  	"gfx/JRW/emu207/jrw207_refurb.png")           	{ tmpl_std_panto25(0, 26) }
 spriteset (spriteset_207_mid_refurb,	       	"gfx/JRW/emu207/jrw207_refurb.png")           	{ tmpl_std(0, 52) }
 
@@ -90,61 +94,130 @@ switch(FEAT_TRAINS,SELF, sw_207_gfx_pantograph_pos_jrwref_end, num_vehs_in_vehid
 }
 /*---END OF SECTION---*/
 
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+//207 JRWest dual panto type
+switch(FEAT_TRAINS, PARENT, sw_207_gfx_headlightcheck_front_jrw_dp, train_is_driving_backwards) {
+  1: spriteset_207_back_np_jrw;
+  default: spriteset_207_front_np_jrw;
+}
+switch(FEAT_TRAINS, PARENT, sw_207_gfx_headlightcheck_back_jrw_dp, train_is_driving_backwards) {
+  1: spriteset_207_front_np_jrw;
+  default: spriteset_207_back_np_jrw;
+}
+switch(FEAT_TRAINS, PARENT, sw_207_gfx_headlightcheck_back_panto_jrw_dp, train_is_driving_backwards) {
+  1: spriteset_207_front_sp_jrw;
+  default: spriteset_207_back_sp_jrw;
+}
+//207 JRWest single panto type
+switch(FEAT_TRAINS, PARENT, sw_207_gfx_headlightcheck_front_jrw_sp, train_is_driving_backwards) {
+  1: spriteset_207_back_np_jrw;
+  default: spriteset_207_front_np_jrw;
+}
+switch(FEAT_TRAINS, PARENT, sw_207_gfx_headlightcheck_back_jrw_sp, train_is_driving_backwards) {
+  1: spriteset_207_front_sp_jrw;
+  default: spriteset_207_back_sp_jrw;
+}
+//207 Repaint cab panto
+switch(FEAT_TRAINS, PARENT, sw_207_gfx_headlightcheck_front_jrwnew_cabp, train_is_driving_backwards) {
+  1: spriteset_207_back_np_repaint_flip;
+  default: spriteset_207_front_np_repaint;
+}
+switch(FEAT_TRAINS, PARENT, sw_207_gfx_headlightcheck_back_jrwnew_cabp, train_is_driving_backwards) {
+  1: spriteset_207_front_tp_repaint;
+  default: spriteset_207_back_tp_repaint;
+}
+//207 Repaint mid panto
+switch(FEAT_TRAINS, PARENT, sw_207_gfx_headlightcheck_front_jrwnew_midp, train_is_driving_backwards) {
+  1: spriteset_207_back_np_repaint_flip;
+  default: spriteset_207_front_np_repaint;
+}
+switch(FEAT_TRAINS, PARENT, sw_207_gfx_headlightcheck_back_jrwnew_midp, train_is_driving_backwards) {
+  1: spriteset_207_front_np_repaint_flip;
+  default: spriteset_207_back_np_repaint;
+}
+switch(FEAT_TRAINS, PARENT, sw_207_gfx_headlightcheck_back_panto_jrwnew_midp, train_is_driving_backwards) {
+  1: spriteset_207_front_tp_repaint;
+  default: spriteset_207_back_tp_repaint;
+}
+//207 Refurb cab panto
+switch(FEAT_TRAINS, PARENT, sw_207_gfx_headlightcheck_front_jrwref_cabp, train_is_driving_backwards) {
+  1: spriteset_207_back_np_refurb_flip;
+  default: spriteset_207_front_np_refurb;
+}
+switch(FEAT_TRAINS, PARENT, sw_207_gfx_headlightcheck_back_jrwref_cabp, train_is_driving_backwards) {
+  1: spriteset_207_front_tp_refurb;
+  default: spriteset_207_back_tp_refurb;
+}
+//207 Refurb mid panto
+switch(FEAT_TRAINS, PARENT, sw_207_gfx_headlightcheck_front_jrwref_midp, train_is_driving_backwards) {
+  1: spriteset_207_back_np_refurb_flip;
+  default: spriteset_207_front_np_refurb;
+}
+switch(FEAT_TRAINS, PARENT, sw_207_gfx_headlightcheck_back_jrwref_midp, train_is_driving_backwards) {
+  1: spriteset_207_front_np_refurb_flip;
+  default: spriteset_207_back_np_refurb;
+}
+switch(FEAT_TRAINS, PARENT, sw_207_gfx_headlightcheck_back_panto_jrwref_midp, train_is_driving_backwards) {
+  1: spriteset_207_front_tp_refurb;
+  default: spriteset_207_back_tp_refurb;
+}
+/*---END OF SECTION---*/
+
 /*---GFX: Front/Back Cab Car Switches + DUAL_HEADED fix---*/
 //207 JRWest dual panto type
 switch(FEAT_TRAINS, SELF, sw_207_gfx_pantocheck_jrw_dp, position_in_vehid_chain){
- 0: spriteset_207_back_np_jrw;
- default: spriteset_207_back_sp_jrw;
+ 0: sw_207_gfx_headlightcheck_back_jrw_dp;
+ default: sw_207_gfx_headlightcheck_back_panto_jrw_dp;
 }
 switch(FEAT_TRAINS, SELF, sw_207_gfx_frontback_flipcheck_jrw_dp, vehicle_is_flipped){
- 0: spriteset_207_front_np_jrw;
+ 0: sw_207_gfx_headlightcheck_front_jrw_dp;
  default: sw_207_gfx_pantocheck_jrw_dp;
 }
 //207 JRWest single panto type
 switch(FEAT_TRAINS, SELF, sw_207_gfx_pantocheck_jrw_sp, position_in_vehid_chain){
- 0: spriteset_207_back_sp_jrw;
- default: spriteset_207_back_sp_jrw;
+ 0: sw_207_gfx_headlightcheck_back_jrw_sp;
+ default: sw_207_gfx_headlightcheck_back_jrw_sp;
 }
 switch(FEAT_TRAINS, SELF, sw_207_gfx_frontback_flipcheck_jrw_sp, vehicle_is_flipped){
- 0: spriteset_207_front_np_jrw;
+ 0: sw_207_gfx_headlightcheck_front_jrw_sp;
  default: sw_207_gfx_pantocheck_jrw_sp;
 }
 
 //207 Repaint cab panto
 switch(FEAT_TRAINS, SELF, sw_207_gfx_pantocheck_jrwnew_cabp, position_in_vehid_chain){
- 0: spriteset_207_back_tp_repaint;
- default: spriteset_207_back_tp_repaint;
+ 0: sw_207_gfx_headlightcheck_back_jrwnew_cabp;
+ default: sw_207_gfx_headlightcheck_back_jrwnew_cabp;
 }
 switch(FEAT_TRAINS, SELF, sw_207_gfx_frontback_flipcheck_jrwnew_cabp, vehicle_is_flipped){
- 0: spriteset_207_front_np_repaint;
+ 0: sw_207_gfx_headlightcheck_front_jrwnew_cabp;
  default: sw_207_gfx_pantocheck_jrwnew_cabp;
 }
 //207 Repaint mid panto
 switch(FEAT_TRAINS, SELF, sw_207_gfx_pantocheck_jrwnew_midp, position_in_vehid_chain){
- 0: spriteset_207_back_np_repaint;
- default: spriteset_207_back_tp_repaint;
+ 0: sw_207_gfx_headlightcheck_back_jrwnew_midp;
+ default: sw_207_gfx_headlightcheck_back_panto_jrwnew_midp;
 }
 switch(FEAT_TRAINS, SELF, sw_207_gfx_frontback_flipcheck_jrwnew_midp, vehicle_is_flipped){
- 0: spriteset_207_front_np_repaint;
+ 0: sw_207_gfx_headlightcheck_front_jrwnew_midp;
  default: sw_207_gfx_pantocheck_jrwnew_midp;
 }
 
 //207 Refurb cab panto
 switch(FEAT_TRAINS, SELF, sw_207_gfx_pantocheck_jrwref_cabp, position_in_vehid_chain){
- 0: spriteset_207_back_tp_refurb;
- default: spriteset_207_back_tp_refurb;
+ 0: sw_207_gfx_headlightcheck_back_jrwref_cabp;
+ default: sw_207_gfx_headlightcheck_back_jrwref_cabp;
 }
 switch(FEAT_TRAINS, SELF, sw_207_gfx_frontback_flipcheck_jrwref_cabp, vehicle_is_flipped){
- 0: spriteset_207_front_np_refurb;
+ 0: sw_207_gfx_headlightcheck_front_jrwref_cabp;
  default: sw_207_gfx_pantocheck_jrwref_cabp;
 }
 //207 Refurb mid panto
 switch(FEAT_TRAINS, SELF, sw_207_gfx_pantocheck_jrwref_midp, position_in_vehid_chain){
- 0: spriteset_207_back_np_refurb;
- default: spriteset_207_back_tp_refurb;
+ 0: sw_207_gfx_headlightcheck_back_jrwref_midp;
+ default: sw_207_gfx_headlightcheck_back_panto_jrwref_midp;
 }
 switch(FEAT_TRAINS, SELF, sw_207_gfx_frontback_flipcheck_jrwref_midp, vehicle_is_flipped){
- 0: spriteset_207_front_np_refurb;
+ 0: sw_207_gfx_headlightcheck_front_jrwref_midp;
  default: sw_207_gfx_pantocheck_jrwref_midp;
 }
 /*---END OF SECTION---*/

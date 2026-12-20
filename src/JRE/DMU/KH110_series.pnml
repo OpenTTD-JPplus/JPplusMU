@@ -7,31 +7,43 @@ alternative_sprites(spriteset_KH110_purchase, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP
 spriteset (spriteset_KH110_green,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH110_green,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKH110/110-2.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH110_green_drvback,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH110_green_drvback,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKH110/110-2.png")           {tmpl_std(0, 25)}
 
 //KH110 JR Green Black Front
 spriteset (spriteset_KH110_greenblack,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH110_greenblack,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKH110/110-1.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH110_greenblack_drvback,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH110_greenblack_drvback,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKH110/110-1.png")           {tmpl_std(0, 25)}
 
 //KH110 Rikku East Line
 spriteset (spriteset_KH110_rikku,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH110_rikku,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKH110/110-3.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH110_rikku_drvback,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH110_rikku_drvback,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKH110/110-3.png")           {tmpl_std(0, 25)}
 
 //KH110 Akita Relay
 spriteset (spriteset_KH110_akita,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH110_akita,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKH110/110-4.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH110_akita_drvback,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH110_akita_drvback,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKH110/110-4.png")           {tmpl_std(0, 25)}
 
 //KH110 VOITURE AMITIE
 spriteset (spriteset_KH110_voitami,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH110_voitami,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKH110/110-5.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH110_voitami_drvback,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH110_voitami_drvback,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKH110/110-5.png")           {tmpl_std(0, 25)}
 
 //KH110 Metropolitan Koumi Line Special
 spriteset (spriteset_KH110_metrored,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
 
 alternative_sprites(spriteset_KH110_metrored,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKH110/110-6.png")           {tmpl_std(0, 0)}
+spriteset (spriteset_KH110_metrored_drvback,    	      	"gfx/OTHER/mucar.png")      	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_KH110_metrored_drvback,         ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,             "gfx/JRE/dmuKH110/110-6.png")           {tmpl_std(0, 25)}
 
 
 
@@ -46,13 +58,39 @@ alternative_sprites(spriteset_KH110_metrored,         ZOOM_LEVEL_NORMAL, BIT_DEP
 
 /*---GFX: Livery Refitting Switches---*/
 //Main Switches
+/*---DRIVING BACKWARDS HEADLIGHT CHECKS---*/
+switch(FEAT_TRAINS, PARENT, sw_KH110_green_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH110_green_drvback;
+  default: spriteset_KH110_green;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH110_greenblack_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH110_greenblack_drvback;
+  default: spriteset_KH110_greenblack;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH110_rikku_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH110_rikku_drvback;
+  default: spriteset_KH110_rikku;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH110_akita_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH110_akita_drvback;
+  default: spriteset_KH110_akita;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH110_voitami_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH110_voitami_drvback;
+  default: spriteset_KH110_voitami;
+}
+switch(FEAT_TRAINS, PARENT, sw_KH110_metrored_hlcheck, train_is_driving_backwards) {
+  1: spriteset_KH110_metrored_drvback;
+  default: spriteset_KH110_metrored;
+}
+/*---END OF SECTION---*/
 switch(FEAT_TRAINS, SELF, sw_KH110_gfx_main, cargo_subtype) {
-  5: spriteset_KH110_metrored;
-  4: spriteset_KH110_voitami;
-  3: spriteset_KH110_akita;
-  2: spriteset_KH110_rikku;
-  1: spriteset_KH110_greenblack;
-  0: spriteset_KH110_green;
+  5: sw_KH110_metrored_hlcheck;
+  4: sw_KH110_voitami_hlcheck;
+  3: sw_KH110_akita_hlcheck;
+  2: sw_KH110_rikku_hlcheck;
+  1: sw_KH110_greenblack_hlcheck;
+  0: sw_KH110_green_hlcheck;
 }
 
 //Menu Switches

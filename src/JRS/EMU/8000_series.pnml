@@ -44,6 +44,18 @@ alternative_sprites(spriteset_8000_gablerear_renewal,ZOOM_LEVEL_NORMAL,BIT_DEPTH
 alternative_sprites(spriteset_8000_gablefront_renewal,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP,"gfx/JRS/emu8000/8000-2-8.png") {tmpl_std(0, 1)}
 alternative_sprites(spriteset_8000_midnonrev_renewal,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP,"gfx/JRS/emu8000/8000-2-9.png") {tmpl_std(0, 1)}
 
+//8000_original Redlights
+spriteset (spriteset_8000_redlights_front_original,"gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_8000_redlights_rear_original,"gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_8000_redlights_front_original,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP,"gfx/JRS/emu8000/8000-1-1.png") {tmpl_std(0, 26)}
+alternative_sprites(spriteset_8000_redlights_rear_original,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP,"gfx/JRS/emu8000/8000-1-2.png") {tmpl_std(0, 26)}
+
+//8000_renewal Redlights
+spriteset (spriteset_8000_redlights_front_renewal,"gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+spriteset (spriteset_8000_redlights_rear_renewal,"gfx/OTHER/mucar.png") { tmpl_std(0, 0) }
+alternative_sprites(spriteset_8000_redlights_front_renewal,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP,"gfx/JRS/emu8000/8000-2-1.png") {tmpl_std(0, 26)}
+alternative_sprites(spriteset_8000_redlights_rear_renewal,ZOOM_LEVEL_NORMAL,BIT_DEPTH_32BPP,"gfx/JRS/emu8000/8000-2-2.png") {tmpl_std(0, 26)}
+
 /*---GFX: Train Spritesets Engine Switches---*/
 switch(FEAT_TRAINS, SELF, sw_en8000_original_following, position_in_consist_from_end){
 	0 : spriteset_8000_rear_original;
@@ -65,9 +77,28 @@ switch(FEAT_TRAINS, SELF, sw_en8000_renewal_reversing, position_in_consist){
 	spriteset_8000_front_renewal;
 }
 
+/*---HEADLIGHT CHECK SWITCH BLOCK---*/
+switch(FEAT_TRAINS, SELF, sw_en8000_original_redlights_reversing, position_in_consist) {
+	0: spriteset_8000_redlights_rear_original;
+	default: spriteset_8000_redlights_front_original;
+}
+switch(FEAT_TRAINS, SELF, sw_en8000_renewal_redlights_reversing, position_in_consist) {
+	0: spriteset_8000_redlights_rear_renewal;
+	default: spriteset_8000_redlights_front_renewal;
+}
+switch(FEAT_TRAINS, PARENT, sw_en8000_original_headlightcheck, train_is_driving_backwards) {
+	1: sw_en8000_original_redlights_reversing;
+	default: sw_en8000_original_following;
+}
+switch(FEAT_TRAINS, PARENT, sw_en8000_renewal_headlightcheck, train_is_driving_backwards) {
+	1: sw_en8000_renewal_redlights_reversing;
+	default: sw_en8000_renewal_following;
+}
+/*---END OF SECTION---*/
+
 switch(FEAT_TRAINS, SELF, sw_en8000_main, cargo_subtype){
-	0 : sw_en8000_original_following;
-	1 : sw_en8000_renewal_following;
+	0 : sw_en8000_original_headlightcheck;
+	1 : sw_en8000_renewal_headlightcheck;
 }
 
 /*---GFX: Train Spritesets MU Switches---*/
