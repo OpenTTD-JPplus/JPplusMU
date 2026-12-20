@@ -13,6 +13,12 @@ alternative_sprites(spriteset_21156_front,     ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BP
 alternative_sprites(spriteset_21156_back_darm, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JNR/emu211/tokai/211-5-2_32bpp.png")        {tmpl_std_rev(0, 26)}
 alternative_sprites(spriteset_21156_back_sarm, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JNR/emu211/tokai/211-5-3_32bpp.png")        {tmpl_std_rev(0, 26)}
 alternative_sprites(spriteset_21156_mid,       ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JNR/emu211/tokai/211-5-4_32bpp.png")        {tmpl_std(0, 1)}
+spriteset (spriteset_21156_redlights_front,  "gfx/OTHER/mucar.png") 	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_21156_redlights_front, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JNR/emu211/tokai/211-5-1_32bpp.png")        {tmpl_std_rev(0, 26)}
+spriteset (spriteset_21156_redlights_back_darm,  "gfx/OTHER/mucar.png") 	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_21156_redlights_back_darm, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JNR/emu211/tokai/211-5-2_32bpp.png")        {tmpl_std(0, 1)}
+spriteset (spriteset_21156_redlights_back_sarm,  "gfx/OTHER/mucar.png") 	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_21156_redlights_back_sarm, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JNR/emu211/tokai/211-5-3_32bpp.png")        {tmpl_std(0, 1)}
 //211-56 Sangi Railway
 spriteset (spriteset_21156_front_sangi,      "gfx/OTHER/mucar.png") 	{ tmpl_std(0, 0) }
 spriteset (spriteset_21156_back_darm_sangi,  "gfx/OTHER/mucar.png") 	{ tmpl_std(0, 0) }
@@ -23,6 +29,12 @@ alternative_sprites(spriteset_21156_front_sangi,     ZOOM_LEVEL_NORMAL, BIT_DEPT
 alternative_sprites(spriteset_21156_back_darm_sangi, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JNR/emu211/Sangi/211-6-2_32bpp.png")        {tmpl_std_rev(0, 26)}
 alternative_sprites(spriteset_21156_back_sarm_sangi, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JNR/emu211/Sangi/211-6-3_32bpp.png")        {tmpl_std_rev(0, 26)}
 alternative_sprites(spriteset_21156_mid_sangi,       ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JNR/emu211/Sangi/211-6-4_32bpp.png")        {tmpl_std(0, 1)}
+spriteset (spriteset_21156_redlights_front_sangi,  "gfx/OTHER/mucar.png") 	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_21156_redlights_front_sangi, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JNR/emu211/Sangi/211-6-1_32bpp.png")        {tmpl_std_rev(0, 26)}
+spriteset (spriteset_21156_redlights_back_darm_sangi,  "gfx/OTHER/mucar.png") 	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_21156_redlights_back_darm_sangi, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JNR/emu211/Sangi/211-6-2_32bpp.png")        {tmpl_std(0, 1)}
+spriteset (spriteset_21156_redlights_back_sarm_sangi,  "gfx/OTHER/mucar.png") 	{ tmpl_std(0, 0) }
+alternative_sprites(spriteset_21156_redlights_back_sarm_sangi, ZOOM_LEVEL_NORMAL, BIT_DEPTH_32BPP,       "gfx/JNR/emu211/Sangi/211-6-3_32bpp.png")        {tmpl_std(0, 1)}
 
 
 
@@ -39,16 +51,34 @@ switch(FEAT_TRAINS, SELF, sw_21156_gfx_year_back_pantograph_sangi, current_year)
  0..2005: spriteset_21156_back_darm_sangi;
  default: spriteset_21156_back_sarm_sangi;
 }
+//211-56 Tokai (driving backwards)
+switch(FEAT_TRAINS, SELF, sw_21156_gfx_year_redlights_back_pantograph, current_year){
+ 0..2005: spriteset_21156_redlights_back_darm;
+ default: spriteset_21156_redlights_back_sarm;
+}
+//211-56 Sangi Railway (driving backwards)
+switch(FEAT_TRAINS, SELF, sw_21156_gfx_year_redlights_back_pantograph_sangi, current_year){
+ 0..2005: spriteset_21156_redlights_back_darm_sangi;
+ default: spriteset_21156_redlights_back_sarm_sangi;
+}
 /*---END OF SECTION---*/
 
 /*---HEADLIGHT CHECK SWITCH BLOCK---*/
 switch(FEAT_TRAINS, PARENT, sw_21156_gfx_headlightcheck_front, train_is_driving_backwards) {
-  1: sw_21156_gfx_year_back_pantograph;
+  1: spriteset_21156_redlights_front;
   default: spriteset_21156_front;
 }
 switch(FEAT_TRAINS, PARENT, sw_21156_gfx_headlightcheck_back, train_is_driving_backwards) {
-  1: spriteset_21156_front;
+  1: sw_21156_gfx_year_redlights_back_pantograph;
   default: sw_21156_gfx_year_back_pantograph;
+}
+switch(FEAT_TRAINS, PARENT, sw_21156_gfx_headlightcheck_front_sangi, train_is_driving_backwards) {
+  1: spriteset_21156_redlights_front_sangi;
+  default: spriteset_21156_front_sangi;
+}
+switch(FEAT_TRAINS, PARENT, sw_21156_gfx_headlightcheck_back_sangi, train_is_driving_backwards) {
+  1: sw_21156_gfx_year_redlights_back_pantograph_sangi;
+  default: sw_21156_gfx_year_back_pantograph_sangi;
 }
 /*---END OF SECTION---*/
 
@@ -62,8 +92,8 @@ switch(FEAT_TRAINS, SELF, sw_21156_gfx_frontback_flipcheck, vehicle_is_flipped){
 
 //211-56 Sangi Railway
 switch(FEAT_TRAINS, SELF, sw_21156_gfx_frontback_flipcheck_sangi, vehicle_is_flipped){
- 0: spriteset_21156_front_sangi;
- default: sw_21156_gfx_year_back_pantograph_sangi;
+ 0: sw_21156_gfx_headlightcheck_front_sangi;
+ default: sw_21156_gfx_headlightcheck_back_sangi;
 }
 /*---END OF SECTION---*/
 
